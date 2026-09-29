@@ -169,7 +169,7 @@ const Contact: React.FC = () => {
               <FaLinkedin aria-hidden="true" />
             </a>
             <a
-              href="https://github.com/MCodecreeper"
+              href="https://github.com/hamzakamran01"
               target="_blank"
               rel="noopener noreferrer"
               className={styles.socialLink}

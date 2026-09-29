@@ -518,7 +518,7 @@ export const projects: Project[] = [
 
     links: {
       live: 'https://zaaric-ai.com',
-      github: 'https://github.com/MCodecreeper/Zaaric-Website.git',
+      github: 'https://github.com/hamzakamran01/Zaaric-Website.git',
     },
 
     stats: [
