@@ -62,7 +62,7 @@ const Statement: React.FC = () => {
             viewport={{ once: true, amount: 0.6 }}
             transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1], delay: 1.1 }}
           >
-            I sell your <span className="em">time back.</span>
+            I sell your <span className="em">time back to you.</span>
           </motion.span>
         </h2>
 
@@ -90,7 +90,19 @@ const Statement: React.FC = () => {
               <span> hours</span>
             </p>
             <p className={styles.caption}>
-              back for your team every year. That is <strong>{daysBack.toLocaleString('en-US')} working days</strong> of
+              back for your team{' '}
+              <span className={styles.marker}>
+                <motion.span
+                  className={styles.markerInk}
+                  aria-hidden="true"
+                  initial={{ scaleX: 0, rotate: -2.5, skewX: -10 }}
+                  whileInView={{ scaleX: 1, rotate: -2.5, skewX: -10 }}
+                  viewport={{ once: true, amount: 1 }}
+                  transition={{ duration: 0.6, ease: [0.65, 0, 0.35, 1], delay: 0.3 }}
+                />
+                every year
+              </span>
+              . That is <strong>{daysBack.toLocaleString('en-US')} working days</strong> of
               people doing the work only they can do.
             </p>
           </div>
