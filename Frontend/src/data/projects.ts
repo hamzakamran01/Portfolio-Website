@@ -108,7 +108,7 @@ export const projects: Project[] = [
     client: 'Multi-branch service operations',
     result: '45% lower average wait time across 5,000+ daily tokens at 99.99% uptime.',
     title: 'DigiQMS',
-    subtitle: 'AI-Powered Enterprise Queue Intelligence & Analytics',
+    subtitle: 'AI-Powered Queue Intelligence & Analytics',
     tagline: 'Intelligent Queues. Predictive Operations. Real-Time Insight.',
     description: 'AI-powered digital queueing platform with intelligent analytics, behavioral insights, and automated service optimization for enterprise operations.',
     longDescription: 'DigiQMS AI is an enterprise-grade, AI-powered queue management system. It automates token generation and uses intelligent data analytics to surface patterns, predict bottlenecks, and recommend operational improvements.',
@@ -206,9 +206,9 @@ export const projects: Project[] = [
     client: 'US founder · Creative marketplace',
     result: '200+ beta users and 50+ communities on an MVP built from a founder’s idea.',
     title: 'United by Art',
-    subtitle: 'US Client · Enterprise Creative Networking Platform',
+    subtitle: 'Creative Networking Platform & Talent Marketplace',
     tagline: 'Connecting Creatives, Amplifying Talent',
-    description: 'US client MVP: enterprise-grade networking platform for artists with communities, collaborations, and a secure talent marketplace.',
+    description: 'US client MVP: a networking platform for artists with communities, collaborations, and a secure talent marketplace.',
     longDescription: 'United by Art is a sophisticated networking ecosystem built for a US-based client in the creative industry—facilitating collaboration, portfolio showcases, and trusted service exchange at scale.',
     overview: 'Delivered for a US client, United by Art bridges creative professionals with collaboration tools, community building, and monetization. The platform combines social networking with a secure marketplace so artists can showcase work, connect with peers, and grow their businesses.',
     challenge: 'Creative professionals lacked a dedicated platform that combined networking, collaboration tools, and a trusted marketplace for services. Existing solutions were either too generic or lacked the community features artists needed to thrive.',
@@ -560,7 +560,7 @@ export const projects: Project[] = [
     title: 'CleanPro CRM',
     subtitle: 'Automated Proposal & Follow-up System for US Cleaning Companies',
     tagline: 'Win More Jobs. Automate Follow-ups. Scale Your Business.',
-    description: 'Enterprise-grade CRM platform with AI-powered proposal generation and automated follow-up workflows specifically designed for US cleaning companies.',
+    description: 'CRM platform with AI-powered proposal generation and automated follow-up workflows specifically designed for US cleaning companies.',
     longDescription: 'CleanPro CRM is a comprehensive business automation platform built for US cleaning companies to streamline their entire sales pipeline—from initial lead capture to automated proposal generation, intelligent follow-up scheduling, and client relationship management.',
     overview: 'The cleaning industry in the US operates on thin margins and high competition. CleanPro CRM addresses this by automating the most time-consuming parts of the sales process: creating professional proposals, scheduling follow-ups, and managing client communications. The platform uses AI to generate customized proposals based on client requirements and automatically schedules follow-up sequences to maximize conversion rates.',
     challenge: 'US cleaning companies struggle with manual proposal creation, inconsistent follow-up processes, and fragmented client management. Small business owners spend hours on administrative tasks instead of growing their business, leading to lost opportunities and inefficient operations.',
@@ -581,7 +581,7 @@ export const projects: Project[] = [
       hero: {
         url: '',
         alt: 'CleanPro CRM - Automated Proposal System',
-        caption: 'Enterprise CRM for US cleaning companies',
+        caption: 'CRM for US cleaning companies',
       },
       screenshots: [
         {

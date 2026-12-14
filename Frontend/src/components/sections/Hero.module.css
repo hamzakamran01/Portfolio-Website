@@ -1,6 +1,6 @@
 .hero {
   position: relative;
-  padding-top: calc(var(--nav-h) + clamp(3rem, 8vh, 6rem));
+  padding-top: calc(var(--nav-h) + clamp(2rem, 6vh, 4.5rem));
   padding-bottom: clamp(4rem, 8vw, 7rem);
   overflow: hidden;
   border-bottom: 1px solid var(--line);
@@ -39,7 +39,7 @@
   align-items: center;
   gap: var(--space-3);
   padding: 0.4rem 0.85rem 0.4rem 0.75rem;
-  margin-bottom: var(--space-6);
+  margin-bottom: var(--space-5);
   border: 1px solid var(--line-strong);
   border-radius: var(--r-full);
   font-family: var(--font-mono);
@@ -50,11 +50,11 @@
 }
 
 .title {
-  font-size: var(--fs-4xl);
+  font-size: clamp(2.6rem, 1.4rem + 3.5vw, 4.6rem);
   font-weight: 500;
   line-height: var(--lh-display);
   letter-spacing: var(--tracking-display);
-  max-width: 14ch;
+  max-width: 15ch;
 }
 
 .title :global(.em) {
@@ -63,7 +63,7 @@
 }
 
 .lede {
-  margin-top: var(--space-6);
+  margin-top: var(--space-5);
   max-width: 52ch;
   font-size: var(--fs-lg);
   line-height: 1.55;
@@ -74,7 +74,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-3);
-  margin-top: var(--space-8);
+  margin-top: var(--space-6);
 }
 
 .proof {

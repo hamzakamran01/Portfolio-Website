@@ -54,7 +54,7 @@
 
 .logo:hover .logoMark { border-color: var(--signal); background: var(--signal-faint); }
 
-.logoName { color: var(--text); }
+.logoName { color: var(--text); white-space: nowrap; }
 
 /* ── Desktop links ── */
 .navLinks {
@@ -89,7 +89,7 @@
 .navCta { min-height: 40px; padding-inline: 1.1rem; font-size: var(--fs-xs); }
 
 @media (max-width: 899px) {
-  .navCta { display: none; }
+  .actions > .navCta { display: none; }
 }
 
 /* ── Mobile toggle ── */
