@@ -1,18 +1,38 @@
-// ============================================================================
-// PROJECT DETAIL PAGE - Elite Enterprise Project Showcase
-// ============================================================================
-
-import React, { useEffect } from 'react';
-import { motion } from 'framer-motion';
-import { getAllProjects } from '../../data/projects';
+import { useEffect } from 'react';
+import { MotionConfig } from 'framer-motion';
+import { Analytics } from '@vercel/analytics/react';
+import { getAllProjects, getProjectById, projectHref } from '../../data/projects';
+import { TESTIMONIALS } from '../../data/testimonials';
+import { PROFILE } from '../../data/profile';
+import { track } from '../../lib/track';
 import SEO from '../seo/SEO';
+import Navigation from '../navigation';
+import Footer from '../sections/Footer';
+import Reveal from '../ui/Reveal';
+import ProjectCover from './ProjectCover';
+import { useLenis } from '../../hooks/useLenis';
 import styles from './ProjectDetail.module.css';
 
+/**
+ * Case study.
+ *
+ * Previously: no site nav, a stock photo, and a page that ended on a bullet
+ * list with no next step. Now: shared nav, a TL;DR a founder can read in ten
+ * seconds, the narrative (context → approach → outcome), and a closing CTA.
+ *
+ * URL: /work/<slug> (Vercel rewrites to this entry). The legacy
+ * /project-detail.html?id=<id> form still resolves.
+ */
+const resolveId = (): string | null => {
+  const match = window.location.pathname.match(/^\/work\/([^/]+)\/?$/);
+  if (match) return decodeURIComponent(match[1]);
+  return new URLSearchParams(window.location.search).get('id');
+};
+
 const ProjectDetail: React.FC = () => {
-  // Get project ID from URL query parameter
-  const urlParams = new URLSearchParams(window.location.search);
-  const id = urlParams.get('id');
-  const project = getAllProjects().find((p) => p.id === id);
+  useLenis();
+  const id = resolveId();
+  const project = id ? getProjectById(id) : undefined;
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -20,380 +40,270 @@ const ProjectDetail: React.FC = () => {
 
   if (!project) {
     return (
-      <div className={styles.notFound}>
-        <SEO
-          title="Project not found — Hamza Kamran"
-          description="This project does not exist."
-          canonical="/project-detail.html"
-        />
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          className={styles.notFoundContent}
-        >
-          <h1>Project Not Found</h1>
-          <p>The project you're looking for doesn't exist.</p>
-          <button onClick={() => window.location.href = '/#projects'} className={styles.backButton}>
-            Back to Projects
-          </button>
-        </motion.div>
-      </div>
+      <>
+        <SEO title="Case study not found | Hamza Kamran" description="This case study does not exist." canonical="/" />
+        <Navigation variant="page" />
+        <main className={styles.notFound}>
+          <p className="mono">404</p>
+          <h1>That case study doesn’t exist.</h1>
+          <a href="/#work" className="btn btn-ghost">
+            See all work <span className="arrow arrow-right" aria-hidden="true">&rarr;</span>
+          </a>
+        </main>
+      </>
     );
   }
 
-  const canonical = `/project-detail.html?id=${project.id}`;
-  const ogImage = project.images?.hero?.url ?? project.images?.thumbnail?.url;
+  const all = getAllProjects();
+  const idx = all.findIndex(p => p.id === project.id);
+  const next = all[(idx + 1) % all.length];
+  const heroImg = project.images.hero.url || project.images.thumbnail.url;
+  const shots = project.images.screenshots.filter(s => s.url && s.url !== heroImg);
+  const quote = TESTIMONIALS.find(t => t.verified && t.projectHref === projectHref(project.id));
+  const canonical = projectHref(project.id);
+
+  const liveLabel = project.links.live?.includes('youtu') ? 'Watch demo' : 'Visit live product';
 
   return (
-    <>
+    <MotionConfig reducedMotion="user">
       <SEO
-        title={`${project.title} — ${project.subtitle} | Hamza Kamran`}
-        description={project.description}
+        title={`${project.title}: ${project.subtitle} | Case study by Hamza Kamran`}
+        description={project.result ?? project.description}
         canonical={canonical}
-        ogImage={ogImage}
+        ogImage={heroImg || undefined}
         structuredData={{
           '@context': 'https://schema.org',
           '@type': 'CreativeWork',
           name: project.title,
           headline: project.subtitle,
-          description: project.description,
+          description: project.result ?? project.description,
           url: `https://hamzakamran.tech${canonical}`,
-          keywords: project.techStack?.join(', '),
+          keywords: project.techStack.join(', '),
           author: { '@type': 'Person', '@id': 'https://hamzakamran.tech/#person' },
-          ...(ogImage ? { image: ogImage.startsWith('http') ? ogImage : 'https://hamzakamran.tech' + ogImage } : {}),
-          ...(project.createdAt ? { dateCreated: project.createdAt } : {}),
+          ...(heroImg ? { image: heroImg.startsWith('http') ? heroImg : 'https://hamzakamran.tech' + encodeURI(heroImg) } : {}),
+          dateCreated: project.createdAt,
         }}
       />
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      className={styles.container}
-    >
-      {/* Back Button */}
-      <motion.button
-        initial={{ opacity: 0, x: -20 }}
-        animate={{ opacity: 1, x: 0 }}
-        onClick={() => window.location.href = '/#projects'}
-        className={styles.backButton}
-      >
-        <svg
-          width="20"
-          height="20"
-          viewBox="0 0 20 20"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <path
-            d="M10 4L4 10L10 16M4 10H16"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </svg>
-        Back to Projects
-      </motion.button>
 
-      {/* Hero Section */}
-      <motion.div
-        initial={{ opacity: 0, y: 30 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6 }}
-        className={styles.hero}
-      >
-        <div className={styles.heroContent}>
-          {/* Category Badge */}
-          <div className={styles.categoryBadge}>
-            {project.category.join(' • ')}
-          </div>
+      <a className="skip-link" href="#main">
+        Skip to content
+      </a>
+      <Navigation variant="page" />
 
-          {/* Title */}
+      <main id="main" className={styles.page}>
+        {/* ── Header ───────────────────────────────────────────────── */}
+        <header className={`container ${styles.header}`}>
+          <nav className={styles.crumbs} aria-label="Breadcrumb">
+            <a href="/#work">Work</a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">{project.title}</span>
+          </nav>
+
           <h1 className={styles.title}>{project.title}</h1>
-
-          {/* Subtitle */}
           <p className={styles.subtitle}>{project.subtitle}</p>
 
-          {/* Tagline */}
-          <p className={styles.tagline}>{project.tagline}</p>
+          {project.result && <p className={styles.result}>{project.result}</p>}
 
-          {/* Meta Info */}
-          <div className={styles.metaInfo}>
-            <div className={styles.metaItem}>
-              <span className={styles.metaLabel}>Role</span>
-              <span className={styles.metaValue}>{project.role}</span>
-            </div>
-            <div className={styles.metaItem}>
-              <span className={styles.metaLabel}>Timeline</span>
-              <span className={styles.metaValue}>{project.timeline}</span>
-            </div>
-          </div>
-
-          {/* CTA Buttons */}
-          <div className={styles.ctaButtons}>
-            {project.links.live && (
-              <motion.a
-                href={project.links.live}
-                target="_blank"
-                rel="noopener noreferrer"
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
-                className={styles.primaryButton}
-              >
-                <span>Live Demo</span>
-                <svg
-                  width="16"
-                  height="16"
-                  viewBox="0 0 16 16"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path
-                    d="M3 8H13M13 8L9 4M13 8L9 12"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-              </motion.a>
+          <dl className={styles.tldr}>
+            {project.client && (
+              <div>
+                <dt>Client</dt>
+                <dd>{project.client}</dd>
+              </div>
             )}
-            {project.links.github && (
-              <motion.a
-                href={project.links.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
-                className={styles.secondaryButton}
-              >
-                <span>View Code</span>
-                <svg
-                  width="16"
-                  height="16"
-                  viewBox="0 0 16 16"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path
-                    d="M8 3V13M8 13L4 9M8 13L12 9"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-              </motion.a>
+            {project.role && (
+              <div>
+                <dt>My role</dt>
+                <dd>{project.role}</dd>
+              </div>
+            )}
+            {project.timeline && (
+              <div>
+                <dt>Timeline</dt>
+                <dd>{project.timeline}</dd>
+              </div>
+            )}
+            <div>
+              <dt>Links</dt>
+              <dd className={styles.links}>
+                {project.links.live ? (
+                  <a
+                    href={project.links.live}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => track('live_demo_click', { project: project.id })}
+                  >
+                    {liveLabel} <span aria-hidden="true">&#8599;</span>
+                  </a>
+                ) : (
+                  <span className={styles.muted}>Demo available on request</span>
+                )}
+                {project.links.github && (
+                  <a href={project.links.github} target="_blank" rel="noopener noreferrer">
+                    Source <span aria-hidden="true">&#8599;</span>
+                  </a>
+                )}
+              </dd>
+            </div>
+          </dl>
+        </header>
+
+        {/* ── Hero media ───────────────────────────────────────────── */}
+        <Reveal className={`container ${styles.heroMedia}`}>
+          <div className={styles.frame}>
+            {heroImg ? (
+              <img src={heroImg} alt={project.images.hero.alt} />
+            ) : (
+              <ProjectCover project={project} />
             )}
           </div>
-        </div>
+        </Reveal>
 
-        {/* Hero Image */}
-        {project.images.hero && (
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className={styles.heroImage}
-          >
-            <img
-              src={project.images.hero.url}
-              alt={project.images.hero.alt}
-              className={styles.heroImg}
-            />
-            {project.images.hero.caption && (
-              <p className={styles.imageCaption}>{project.images.hero.caption}</p>
-            )}
-          </motion.div>
-        )}
-      </motion.div>
-
-      {/* Content Sections */}
-      <div className={styles.content}>
-        {/* Overview */}
-        <motion.section
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className={styles.section}
-        >
-          <h2 className={styles.sectionTitle}>Overview</h2>
-          <p className={styles.sectionText}>{project.overview}</p>
-        </motion.section>
-
-        {/* Challenge */}
-        <motion.section
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.1 }}
-          className={styles.section}
-        >
-          <h2 className={styles.sectionTitle}>Challenge</h2>
-          <p className={styles.sectionText}>{project.challenge}</p>
-        </motion.section>
-
-        {/* Solution */}
-        <motion.section
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          className={styles.section}
-        >
-          <h2 className={styles.sectionTitle}>Solution</h2>
-          <p className={styles.sectionText}>{project.solution}</p>
-        </motion.section>
-
-        {/* Impact */}
-        {project.impact && (
-          <motion.section
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.3 }}
-            className={styles.section}
-          >
-            <h2 className={styles.sectionTitle}>Impact</h2>
-            <p className={styles.sectionText}>{project.impact}</p>
-          </motion.section>
-        )}
-
-        {/* Tech Stack */}
-        <motion.section
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.4 }}
-          className={styles.section}
-        >
-          <h2 className={styles.sectionTitle}>Tech Stack</h2>
-          <div className={styles.techStack}>
-            {project.techStack.map((tech) => (
-              <span key={tech} className={styles.techBadge}>
-                {tech}
-              </span>
-            ))}
-          </div>
-        </motion.section>
-
-        {/* Tags */}
-        <motion.section
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.5 }}
-          className={styles.section}
-        >
-          <h2 className={styles.sectionTitle}>Tags</h2>
-          <div className={styles.tags}>
-            {project.tags.map((tag) => (
-              <span key={tag} className={styles.tag}>
-                {tag}
-              </span>
-            ))}
-          </div>
-        </motion.section>
-
-        {/* Screenshots Gallery */}
-        {project.images.screenshots && project.images.screenshots.length > 0 && (
-          <motion.section
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.6 }}
-            className={styles.section}
-          >
-            <h2 className={styles.sectionTitle}>Gallery</h2>
-            <div className={styles.gallery}>
-              {project.images.screenshots.map((screenshot, index) => (
-                <motion.div
-                  key={index}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.4, delay: index * 0.1 }}
-                  className={styles.galleryItem}
-                >
-                  <img
-                    src={screenshot.url}
-                    alt={screenshot.alt}
-                    className={styles.galleryImage}
-                  />
-                  {screenshot.caption && (
-                    <p className={styles.galleryCaption}>{screenshot.caption}</p>
-                  )}
-                </motion.div>
-              ))}
-            </div>
-          </motion.section>
-        )}
-
-        {/* Stats */}
+        {/* ── Results ──────────────────────────────────────────────── */}
         {project.stats && project.stats.length > 0 && (
-          <motion.section
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.7 }}
-            className={styles.section}
-          >
-            <h2 className={styles.sectionTitle}>Key Metrics</h2>
-            <div className={styles.statsGrid}>
-              {project.stats.map((stat, index) => (
-                <motion.div
-                  key={index}
-                  initial={{ opacity: 0, scale: 0.9 }}
-                  whileInView={{ opacity: 1, scale: 1 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.4, delay: index * 0.1 }}
-                  className={styles.statCard}
-                  style={{ borderColor: stat.color }}
-                >
-                  {stat.icon && (
-                    <div className={styles.statIcon} style={{ color: stat.color }}>
-                      {stat.icon}
-                    </div>
-                  )}
-                  <div className={styles.statValue}>{stat.value}</div>
-                  <div className={styles.statLabel}>{stat.label}</div>
-                </motion.div>
+          <div className="container">
+            <dl className={styles.stats}>
+              {project.stats.map(s => (
+                <div key={s.label}>
+                  <dt>{s.value}</dt>
+                  <dd>{s.label}</dd>
+                </div>
               ))}
-            </div>
-          </motion.section>
+            </dl>
+          </div>
         )}
 
-        {/* Features */}
-        {project.features && project.features.length > 0 && (
-          <motion.section
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.8 }}
-            className={styles.section}
-          >
-            <h2 className={styles.sectionTitle}>Key Features</h2>
-            <ul className={styles.featuresList}>
-              {project.features.map((feature, index) => (
-                <motion.li
-                  key={index}
-                  initial={{ opacity: 0, x: -20 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.4, delay: index * 0.1 }}
-                  className={styles.featureItem}
-                >
-                  <span className={styles.featureBullet}>•</span>
-                  {feature}
-                </motion.li>
+        {/* ── Narrative ────────────────────────────────────────────── */}
+        <div className={`container ${styles.body}`}>
+          {project.challenge && (
+            <Reveal as="article" className={styles.block}>
+              <h2>
+                <span className="mono">01</span> Context
+              </h2>
+              <div>
+                <p>{project.challenge}</p>
+              </div>
+            </Reveal>
+          )}
+
+          {project.solution && (
+            <Reveal as="article" className={styles.block}>
+              <h2>
+                <span className="mono">02</span> Approach
+              </h2>
+              <div>
+                <p>{project.solution}</p>
+                {project.overview && <p>{project.overview}</p>}
+              </div>
+            </Reveal>
+          )}
+
+          {project.features && project.features.length > 0 && (
+            <Reveal as="article" className={styles.block}>
+              <h2>
+                <span className="mono">03</span> What I built
+              </h2>
+              <ul className={styles.features}>
+                {project.features.map(f => (
+                  <li key={f}>{f}</li>
+                ))}
+              </ul>
+            </Reveal>
+          )}
+
+          {project.impact && (
+            <Reveal as="article" className={styles.block}>
+              <h2>
+                <span className="mono">04</span> Outcome
+              </h2>
+              <div>
+                <p className={styles.impact}>{project.impact}</p>
+              </div>
+            </Reveal>
+          )}
+
+          <Reveal as="article" className={styles.block}>
+            <h2>
+              <span className="mono">05</span> Stack
+            </h2>
+            <ul className={styles.stack}>
+              {project.techStack.map(t => (
+                <li key={t}>{t}</li>
               ))}
             </ul>
-          </motion.section>
+          </Reveal>
+        </div>
+
+        {/* ── Client quote ─────────────────────────────────────────── */}
+        {quote && (
+          <Reveal className="container">
+            <figure className={styles.quote}>
+              <blockquote>“{quote.quote}”</blockquote>
+              <figcaption>
+                <strong>{quote.author}</strong>
+                {quote.location ? ` · ${quote.location}` : ''}
+                {quote.source ? ` · via ${quote.source}` : ''}
+              </figcaption>
+            </figure>
+          </Reveal>
         )}
-      </div>
-    </motion.div>
-    </>
+
+        {/* ── Gallery ──────────────────────────────────────────────── */}
+        {shots.length > 0 && (
+          <section className={`container ${styles.gallery}`} aria-label="Screens">
+            <p className="mono">Screens</p>
+            <div className={styles.galleryGrid}>
+              {shots.map(s => (
+                <Reveal as="article" key={s.url} className={styles.shot}>
+                  <img src={s.url} alt={s.alt} loading="lazy" decoding="async" />
+                  {s.caption && <p>{s.caption}</p>}
+                </Reveal>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {/* ── Closing CTA + next ───────────────────────────────────── */}
+        <section className={`container ${styles.cta}`} aria-labelledby="cta-heading">
+          <div className={styles.ctaCard}>
+            <div>
+              <p className={styles.ctaLabel}>
+                <span className="status-dot" aria-hidden="true" />
+                {PROFILE.availability}
+              </p>
+              <h2 id="cta-heading">
+                Building something <span className="em">like this?</span>
+              </h2>
+              <p>30 minutes on what you’re building. You leave with a plan either way.</p>
+            </div>
+            <a
+              href={PROFILE.calendly}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-primary"
+              onClick={() => track('book_call_click', { location: `case_${project.id}` })}
+            >
+              Book a 30-min call <span className="arrow" aria-hidden="true">&#8599;</span>
+            </a>
+          </div>
+
+          <a
+            href={projectHref(next.id)}
+            className={styles.next}
+            onClick={() => track('case_study_open', { project: next.id, from: 'next' })}
+          >
+            <span className="mono">Next case study</span>
+            <span className={styles.nextTitle}>
+              {next.title} <span aria-hidden="true">&rarr;</span>
+            </span>
+            <span className={styles.nextResult}>{next.result}</span>
+          </a>
+        </section>
+      </main>
+
+      <Footer />
+      <Analytics />
+    </MotionConfig>
   );
 };
 
