@@ -140,13 +140,13 @@ export const projects: Project[] = [
 
     images: {
       thumbnail: {
-        url: '/assets/digital-queueing-system/landing.webp',
-        alt: 'DigiQMS visitor app: "Skip the line. Keep your place." with live queues per service',
+        url: '/assets/digital-queueing-system/banner.webp',
+        alt: 'DigiQMS peak-hours analytics on desktop beside a visitor\'s live token on a phone',
       },
       hero: {
-        url: '/assets/digital-queueing-system/landing.webp',
-        alt: 'DigiQMS visitor landing page with live queue lengths and waits',
-        caption: 'Visitor app: take a token from your phone and follow your live position',
+        url: '/assets/digital-queueing-system/banner.webp',
+        alt: 'DigiQMS admin peak-hours analytics and the visitor live-token screen',
+        caption: 'Operations analytics for staff, a live place in line for visitors',
       },
       screenshots: [
         {

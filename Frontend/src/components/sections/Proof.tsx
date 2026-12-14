@@ -39,11 +39,11 @@ const SELECTIONS = [
   },
   {
     org: 'National Youth Summit, Quetta 2025',
-    stat: 'Punjab',
-    statSub: 'provincial delegation',
-    title: 'Represented the province',
-    detail: 'Chosen for Punjab’s delegation to the inter-provincial summit, and pitched on the main stage.',
-    short: 'Pitched on the main stage for Punjab.',
+    stat: 'NYS ’25',
+    statSub: 'government-selected delegate',
+    title: 'Selected by the Government of Punjab',
+    detail: 'Chosen for the province’s official delegation to the National Youth Summit, and pitched on the main stage.',
+    short: 'Official provincial delegate; pitched on the main stage.',
     img: '/assets/NYS_Quetta/award_pic.jpg',
   },
 ];
