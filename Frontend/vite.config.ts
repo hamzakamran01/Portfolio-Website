@@ -9,9 +9,12 @@ const __dirname = dirname(__filename)
 
 /** Serve /work/<slug> from the case-study entry in dev and preview, mirroring
  *  the Vercel rewrite in vercel.json. */
+const SERVICE_ROUTE = /^\/(ai-agent-development|healthcare-ai-agents|ai-automation-small-business|ai-for-law-firms|rag-development)\/?(\?.*)?$/
+
 const caseStudyRoutes = (): Plugin => {
   const rewrite = (req: { url?: string }, _res: unknown, next: () => void) => {
     if (req.url && /^\/work\/[^/?#]+\/?(\?.*)?$/.test(req.url)) req.url = '/project-detail.html'
+    else if (req.url && SERVICE_ROUTE.test(req.url)) req.url = '/service.html'
     next()
   }
   return {
@@ -29,6 +32,9 @@ export default defineConfig({
       '@': resolve(__dirname, './src'),
     },
   },
+  // The build-time renderer bundles these, so Node never has to resolve their
+  // CommonJS/ESM exports at prerender time.
+  ssr: { noExternal: ['react-helmet-async', 'framer-motion', '@studio-freight/lenis', '@vercel/analytics'] },
   server: {
     port: 5173,
     host: true,
@@ -47,6 +53,7 @@ export default defineConfig({
       input: {
         main: resolve(__dirname, 'index.html'),
         'project-detail': resolve(__dirname, 'project-detail.html'),
+        service: resolve(__dirname, 'service.html'),
       },
       output: {
         // React gets its own long-cached vendor chunk.

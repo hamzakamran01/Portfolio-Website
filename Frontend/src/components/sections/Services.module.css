@@ -156,3 +156,9 @@
 }
 
 .cta { margin-top: var(--space-6); width: 100%; }
+
+.specialist { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: clamp(2rem, 4vw, 3rem); font-size: var(--fs-sm); color: var(--text-3); }
+.specialist a { padding: 0.45rem 0.85rem; border-radius: var(--r-full); box-shadow: inset 0 0 0 1px var(--line-strong); color: var(--text-2); transition: color var(--dur-fast), box-shadow var(--dur-fast); }
+.specialist a:hover { color: var(--text); box-shadow: inset 0 0 0 1px var(--signal); }
+.specialist a span { color: var(--signal); }
+@media (max-width: 640px) { .specialist > span { width: 100%; } }

@@ -41,7 +41,7 @@ const About: React.FC = () => {
             <img
               className={styles.portrait}
               src="/assets/ceo_image.png"
-              alt="Hamza Kamran"
+              alt="Hamza Kamran, AI engineer and AI agent developer"
               width={575}
               height={584}
               loading="lazy"
@@ -58,12 +58,12 @@ const About: React.FC = () => {
           <Reveal className={styles.story} delay={0.08}>
             <p className={styles.lead}>
               <span className="hide-sm">
-                I’m Hamza, an AI engineer. I build AI agents and products end to end: assistants that read medical
+                I’m Muhammad Hamza Kamran (Hamza to most people), an AI engineer. I build AI agents and products end to end: assistants that read medical
                 records, multi-agent systems that draft legal documents, and the dependable infrastructure that
                 keeps them running.
               </span>
               <span className="show-sm">
-                I’m Hamza. I build AI agents and products end to end, and I stay accountable for the result.
+                I’m Hamza Kamran. I build AI agents and products end to end, and I stay accountable for the result.
               </span>
             </p>
             <p className="hide-sm">

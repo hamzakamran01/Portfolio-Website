@@ -1,0 +1,29 @@
+# Hamza Kamran (Muhammad Hamza Kamran)
+
+> Senior AI engineer who designs, builds and runs custom AI agents and AI solutions for businesses in the US, UK and Europe. Founder of the Zaaric studio. Based in Lahore, Pakistan, working US and EU hours.
+
+Hamza builds AI agents that do whole tasks (reading documents, answering questions, writing proposals, watching data), check their own work, and hand anything risky to a person for approval. Every engagement has a fixed scope and fixed price, is built in the client's own cloud, and is fully owned by the client.
+
+Recognition: selected for the Harvard Conference (HCONF '27, Harvard Project for Asian and International Relations); Qimam Fellow 2025 (one of 38 selected from 11,000+ applicants); Government of Punjab delegation, National Youth Summit 2025.
+
+Contact: book a 30-minute call or send a message at https://hamzakamran.tech/#contact
+
+## Services
+- [AI agent development](https://hamzakamran.tech/ai-agent-development): custom AI agents for business workflows
+- [AI agents for healthcare](https://hamzakamran.tech/healthcare-ai-agents): records, intake, scheduling and billing support for clinics and health-tech
+- [AI automation for small businesses](https://hamzakamran.tech/ai-automation-small-business): quotes, follow-ups, inbox and data entry
+- [AI agents for law firms](https://hamzakamran.tech/ai-for-law-firms): intake, research and drafting with a lawyer in control
+- [RAG development](https://hamzakamran.tech/rag-development): AI that answers accurately from your own documents
+
+## Case studies
+- [AI HealthDost](https://hamzakamran.tech/work/ai-health-dost): turns scattered paper medical records into one searchable health memory, in Urdu or English
+- [DigiQMS](https://hamzakamran.tech/work/digiqms): 45% lower average patient wait across 5,000+ daily tokens at 99.99% uptime
+- [CleanPro CRM](https://hamzakamran.tech/work/cleanpro-crm): 80% less time per sales proposal for US cleaning companies
+- [LegalBridge AI](https://hamzakamran.tech/work/legalbridge-ai): multi-agent pipeline that drafts the right legal document from a plain-language problem
+- [MedConnect Rx](https://hamzakamran.tech/work/medconnect-rx): HIPAA-grade pharmacy commerce with encrypted records and audit trails
+- [United by Art](https://hamzakamran.tech/work/united-by-art): 200+ beta users on an MVP built from a US founder's idea
+
+## Profiles
+- [LinkedIn](https://www.linkedin.com/in/hamza-kamran-7b1a85294/)
+- [GitHub](https://github.com/hamzakamran01)
+- [Zaaric](https://zaaric-ai.com)

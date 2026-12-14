@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import SectionBg from '../fx/SectionBg';
 import { PROFILE } from '../../data/profile';
+import { SERVICES, serviceHref } from '../../data/services';
 import { track } from '../../lib/track';
 import SectionHeader from '../ui/SectionHeader';
 import Reveal from '../ui/Reveal';
@@ -136,6 +137,15 @@ const Services: React.FC = () => {
           </Reveal>
         ))}
       </ul>
+
+      <nav className={styles.specialist} aria-label="Specialist services">
+        <span>Specialist work:</span>
+        {SERVICES.map(s => (
+          <a key={s.slug} href={serviceHref(s.slug)}>
+            {s.label} <span aria-hidden="true">&rarr;</span>
+          </a>
+        ))}
+      </nav>
     </div>
   </section>
   );

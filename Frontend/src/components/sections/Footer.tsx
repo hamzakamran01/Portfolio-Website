@@ -1,4 +1,5 @@
 import { PROFILE } from '../../data/profile';
+import { SERVICES, serviceHref } from '../../data/services';
 import { useLocalTime } from '../../hooks/useLocalTime';
 import { track } from '../../lib/track';
 import styles from './Footer.module.css';
@@ -40,6 +41,16 @@ const Footer: React.FC = () => {
                 {LINKS.map(l => (
                   <li key={l.href}>
                     <a href={l.href}>{l.label}</a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <p className="mono">Services</p>
+              <ul>
+                {SERVICES.map(s => (
+                  <li key={s.slug}>
+                    <a href={serviceHref(s.slug)}>{s.label}</a>
                   </li>
                 ))}
               </ul>
