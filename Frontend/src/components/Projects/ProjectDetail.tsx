@@ -10,6 +10,7 @@ import Navigation from '../navigation';
 import Footer from '../sections/Footer';
 import Reveal from '../ui/Reveal';
 import ProjectCover from './ProjectCover';
+import Backdrop from '../fx/Backdrop';
 import { useLenis } from '../../hooks/useLenis';
 import styles from './ProjectDetail.module.css';
 
@@ -88,6 +89,7 @@ const ProjectDetail: React.FC = () => {
       <a className="skip-link" href="#main">
         Skip to content
       </a>
+      <Backdrop />
       <Navigation variant="page" />
 
       <main id="main" className={styles.page}>
