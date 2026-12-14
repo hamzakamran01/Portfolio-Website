@@ -217,7 +217,7 @@ export const projects: Project[] = [
     isFeatured: true,
     isMajor: true,
     isNDA: false,
-    order: 2,
+    order: 1,
     createdAt: '2024-08-01',
   },
 
@@ -315,7 +315,7 @@ export const projects: Project[] = [
     isFeatured: true,
     isMajor: true,
     isNDA: false,
-    order: 1,
+    order: 2,
     createdAt: '2024-06-01',
   },
 
