@@ -1,3 +1,4 @@
+import SectionBg from '../fx/SectionBg';
 import { PROFILE } from '../../data/profile';
 import { track } from '../../lib/track';
 import SectionHeader from '../ui/SectionHeader';
@@ -65,22 +66,24 @@ const ENGAGEMENTS: Engagement[] = [
 
 const Services: React.FC = () => (
   <section id="services" className={styles.section} aria-labelledby="services-heading">
+    <SectionBg variant={['horizon', 'grid']} side="center" />
     <div className="container">
       <SectionHeader
         id="services-heading"
         index="02"
         label="Services"
-        title={
+        title={[
+          'Three ways to',
           <>
-            Three ways to <span className="em">work</span> together.
-          </>
-        }
+            <span className="em">work</span> together.
+          </>,
+        ]}
         intro="Every engagement starts with a fixed scope and a fixed price, agreed before any work begins. No open-ended hourly billing."
       />
 
       <ul className={styles.grid}>
         {ENGAGEMENTS.map((e, i) => (
-          <Reveal as="li" key={e.id} delay={i * 0.08} className={`${styles.card} ${e.highlight ? styles.highlight : ''}`}>
+          <Reveal as="li" key={e.id} delay={i * 0.08} className={`glass ${styles.card} ${e.highlight ? styles.highlight : ''}`}>
             <div className={styles.cardHead}>
               <span className={styles.duration}>{e.duration}</span>
               {e.highlight && <span className={styles.badge}>Core offer</span>}

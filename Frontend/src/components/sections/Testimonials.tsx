@@ -1,3 +1,4 @@
+import SectionBg from '../fx/SectionBg';
 import SectionHeader from '../ui/SectionHeader';
 import Reveal from '../ui/Reveal';
 import { TESTIMONIALS } from '../../data/testimonials';
@@ -21,6 +22,7 @@ const Testimonials: React.FC = () => {
 
   return (
     <section id="testimonials" className={styles.section} aria-labelledby="testimonials-heading">
+      <SectionBg variant="dots" side="right" />
       <div className="container">
         <SectionHeader
           id="testimonials-heading"
@@ -36,7 +38,7 @@ const Testimonials: React.FC = () => {
 
         <div className={styles.grid}>
           {items.map((t, i) => (
-            <Reveal as="article" key={t.id} delay={i * 0.08} className={styles.card}>
+            <Reveal as="article" key={t.id} delay={i * 0.08} className={`glass ${styles.card}`}>
               <span className={styles.mark} aria-hidden="true">
                 &ldquo;
               </span>

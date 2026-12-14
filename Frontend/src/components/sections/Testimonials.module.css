@@ -1,6 +1,5 @@
 .section {
   padding-block: var(--section-y);
-  border-top: 1px solid var(--line);
 }
 
 .grid {

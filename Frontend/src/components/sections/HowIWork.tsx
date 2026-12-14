@@ -1,3 +1,4 @@
+import SectionBg from '../fx/SectionBg';
 import { useCallback, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import SectionHeader from '../ui/SectionHeader';
@@ -115,6 +116,7 @@ const HowIWork: React.FC = () => {
 
   return (
     <section id="process" className={styles.section} aria-labelledby="process-heading">
+      <SectionBg variant="contours" side="left" />
       <div className="container">
         <SectionHeader
           id="process-heading"
@@ -195,7 +197,7 @@ const HowIWork: React.FC = () => {
               id={`phase-panel-${phase.id}`}
               role="tabpanel"
               aria-labelledby={`phase-tab-${phase.id}`}
-              className={styles.panel}
+              className={`glass ${styles.panel}`}
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -12 }}

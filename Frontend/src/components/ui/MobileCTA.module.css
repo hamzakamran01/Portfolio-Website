@@ -11,7 +11,7 @@
   padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4);
   border: 1px solid var(--line-strong);
   border-radius: var(--r-full);
-  background: rgba(17, 17, 19, 0.88);
+  background: rgba(4, 30, 26, 0.82);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   box-shadow: var(--shadow-pop);

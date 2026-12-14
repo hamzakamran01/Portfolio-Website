@@ -1,4 +1,6 @@
+import SectionBg from '../fx/SectionBg';
 import { PROFILE } from '../../data/profile';
+import { track } from '../../lib/track';
 import SectionHeader from '../ui/SectionHeader';
 import Reveal from '../ui/Reveal';
 import styles from './FAQ.module.css';
@@ -44,20 +46,33 @@ const QUESTIONS = [
 
 const FAQ: React.FC = () => (
   <section id="faq" className={styles.section} aria-labelledby="faq-heading">
+    <SectionBg variant="horizon" side="left" />
     <div className="container">
       <div className={styles.layout}>
-        <SectionHeader
-          id="faq-heading"
-          index="06"
-          label="FAQ"
-          title={
-            <>
-              Questions, <span className="em">answered.</span>
-            </>
-          }
-        />
+        <div className={styles.aside}>
+          <SectionHeader
+            id="faq-heading"
+            index="06"
+            label="FAQ"
+            align="stack"
+            title={['Questions,', <span className="em">answered.</span>]}
+          />
+          <Reveal className={`glass ${styles.ask}`} delay={0.1}>
+            <p className={styles.askTitle}>Still wondering?</p>
+            <p className={styles.askBody}>Ask me directly on a free 30-minute call. No pitch deck needed.</p>
+            <a
+              href={PROFILE.calendly}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-primary"
+              onClick={() => track('book_call_click', { location: 'faq' })}
+            >
+              Book a call <span className="arrow" aria-hidden="true">&#8599;</span>
+            </a>
+          </Reveal>
+        </div>
 
-        <Reveal className={styles.list}>
+        <Reveal className={`glass ${styles.list}`}>
           {QUESTIONS.map(item => (
             <details key={item.q} className={styles.item}>
               <summary className={styles.q}>

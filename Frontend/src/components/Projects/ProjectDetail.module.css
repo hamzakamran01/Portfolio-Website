@@ -196,7 +196,7 @@
   gap: var(--space-6);
   align-items: end;
   padding: clamp(2rem, 5vw, 3.5rem);
-  border: 1px solid rgba(201, 242, 95, 0.3);
+  border: 1px solid rgba(52, 227, 172, 0.3);
   border-radius: var(--r-lg);
   background: radial-gradient(100% 120% at 0% 0%, var(--signal-faint), transparent 60%), var(--bg-raised);
 }

@@ -1,4 +1,8 @@
+import SectionBg from '../fx/SectionBg';
+import { useRef } from 'react';
+import { motion, useScroll, useTransform, type MotionValue } from 'framer-motion';
 import { getAllProjects, projectHref } from '../../data/projects';
+import type { Project } from '../../types';
 import { track } from '../../lib/track';
 import SectionHeader from '../ui/SectionHeader';
 import Reveal from '../ui/Reveal';
@@ -6,95 +10,108 @@ import ProjectCover from './ProjectCover';
 import styles from './Work.module.css';
 
 /**
- * Selected work.
- *
- * Previously: ten equal cards in a 4,000px grid with filters that sorted
- * nothing ("Web Applications 9/10"). Now: three flagship case studies given
- * real space, each led by its outcome, then a compact index of everything
- * else — the pattern founders scan fastest.
+ * Selected work. The three flagship case studies are large glass cards that
+ * pin and stack as you scroll, each settling back as the next arrives; then a
+ * compact index of everything else.
  */
+interface StackCardProps {
+  project: Project;
+  i: number;
+  total: number;
+  progress: MotionValue<number>;
+}
+
+const StackCard: React.FC<StackCardProps> = ({ project: p, i, total, progress }) => {
+  const scale = useTransform(progress, [i / total, 1], [1, 1 - (total - 1 - i) * 0.045]);
+  const dim = useTransform(progress, [i / total, 1], [0, (total - 1 - i) * 0.22]);
+  const img = p.images.thumbnail.url;
+  const open = () => track('case_study_open', { project: p.id, from: 'featured' });
+
+  return (
+    <div className={styles.slot} style={{ '--i': i } as React.CSSProperties}>
+      <motion.article className={`glass ${styles.card}`} style={{ scale }}>
+        <a href={projectHref(p.id)} className={styles.media} onClick={open} aria-label={`Read the ${p.title} case study`}>
+          {img ? (
+            <img src={img} alt={p.images.thumbnail.alt} loading={i === 0 ? 'eager' : 'lazy'} decoding="async" />
+          ) : (
+            <ProjectCover project={p} />
+          )}
+        </a>
+
+        <div className={styles.body}>
+          <div className={styles.meta}>
+            <span className={styles.num}>
+              {String(i + 1).padStart(2, '0')}
+              <span> / {String(total).padStart(2, '0')}</span>
+            </span>
+            <span className={styles.client}>{p.client}</span>
+          </div>
+
+          <h3 className={styles.title}>
+            <a href={projectHref(p.id)} onClick={open}>
+              {p.title}
+            </a>
+          </h3>
+          <p className={styles.sub}>{p.subtitle}</p>
+          <p className={styles.result}>{p.result}</p>
+
+          {p.stats && p.stats.length > 0 && (
+            <dl className={styles.stats}>
+              {p.stats.slice(0, 3).map(s => (
+                <div key={s.label}>
+                  <dt>{s.value}</dt>
+                  <dd>{s.label}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
+
+          <div className={styles.foot}>
+            <span className={styles.stack}>{p.techStack.slice(0, 4).join(' · ')}</span>
+            <a href={projectHref(p.id)} className="btn btn-ghost" onClick={open}>
+              Read case study <span className="arrow arrow-right" aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+        </div>
+        <motion.span className={styles.shade} style={{ opacity: dim }} aria-hidden="true" />
+      </motion.article>
+    </div>
+  );
+};
+
 const Work: React.FC = () => {
   const all = getAllProjects();
   const featured = all.filter(p => p.isFeatured);
   const rest = all.filter(p => !p.isFeatured);
+  const stackRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: stackRef, offset: ['start start', 'end end'] });
 
   return (
     <section id="work" className={styles.section} aria-labelledby="work-heading">
+      <SectionBg variant={['horizon', 'dots']} side="left" />
       <div className="container">
         <SectionHeader
           id="work-heading"
           index="01"
           label="Selected work"
-          title={
+          title={[
+            'Systems in production,',
             <>
-              Systems in production, <span className="em">not</span> demos.
-            </>
-          }
-          intro="Three case studies in depth, then the rest of the index. Each one lists who it was for, what I owned, and what changed."
+              <span className="em">not</span> demos.
+            </>,
+          ]}
+          intro="Three case studies in depth, then the rest of the index. Each one says who it was for, what I owned and what changed."
         />
 
-        <div className={styles.featured}>
-          {featured.map((p, i) => {
-            const img = p.images.thumbnail.url;
-            return (
-              <Reveal as="article" key={p.id} className={styles.feature}>
-                <a
-                  href={projectHref(p.id)}
-                  className={styles.media}
-                  onClick={() => track('case_study_open', { project: p.id, from: 'featured' })}
-                  aria-label={`Read the ${p.title} case study`}
-                >
-                  {img ? (
-                    <img src={img} alt={p.images.thumbnail.alt} loading={i === 0 ? 'eager' : 'lazy'} decoding="async" />
-                  ) : (
-                    <ProjectCover project={p} />
-                  )}
-                </a>
-
-                <div className={styles.featureBody}>
-                  <div className={styles.featureMeta}>
-                    <span className={styles.num}>{String(i + 1).padStart(2, '0')}</span>
-                    <span>{p.client}</span>
-                  </div>
-
-                  <h3 className={styles.featureTitle}>
-                    <a href={projectHref(p.id)} onClick={() => track('case_study_open', { project: p.id, from: 'featured' })}>
-                      {p.title}
-                    </a>
-                  </h3>
-                  <p className={styles.featureSub}>{p.subtitle}</p>
-                  <p className={styles.result}>{p.result}</p>
-
-                  {p.stats && p.stats.length > 0 && (
-                    <dl className={styles.stats}>
-                      {p.stats.slice(0, 3).map(s => (
-                        <div key={s.label}>
-                          <dt>{s.value}</dt>
-                          <dd>{s.label}</dd>
-                        </div>
-                      ))}
-                    </dl>
-                  )}
-
-                  <div className={styles.featureFoot}>
-                    <span className={styles.stack}>{p.techStack.slice(0, 4).join(' · ')}</span>
-                    <a
-                      href={projectHref(p.id)}
-                      className={styles.readMore}
-                      onClick={() => track('case_study_open', { project: p.id, from: 'featured' })}
-                    >
-                      Read case study <span aria-hidden="true">&rarr;</span>
-                    </a>
-                  </div>
-                </div>
-              </Reveal>
-            );
-          })}
+        <div ref={stackRef} className={styles.stackWrap}>
+          {featured.map((p, i) => (
+            <StackCard key={p.id} project={p} i={i} total={featured.length} progress={scrollYProgress} />
+          ))}
         </div>
 
         <Reveal className={styles.indexWrap}>
           <div className={styles.indexHead}>
-            <span className="mono">More work</span>
+            <span className="eyebrow">More work</span>
             <span className="mono">{rest.length} projects</span>
           </div>
           <ul className={styles.index}>
@@ -110,7 +127,7 @@ const Work: React.FC = () => {
                   <span className={styles.rowClient}>{p.client}</span>
                   <span className={styles.rowYear}>{p.createdAt.slice(0, 4)}</span>
                   <span className={styles.rowArrow} aria-hidden="true">
-                    &rarr;
+                    &#8599;
                   </span>
                 </a>
               </li>

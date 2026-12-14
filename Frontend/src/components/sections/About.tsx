@@ -1,3 +1,4 @@
+import SectionBg from '../fx/SectionBg';
 import { PROFILE, STACK_LINE } from '../../data/profile';
 import { useLocalTime } from '../../hooks/useLocalTime';
 import SectionHeader from '../ui/SectionHeader';
@@ -23,6 +24,7 @@ const About: React.FC = () => {
 
   return (
     <section id="about" className={styles.section} aria-labelledby="about-heading">
+      <SectionBg variant="contours" side="right" />
       <div className="container">
         <SectionHeader
           id="about-heading"

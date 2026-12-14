@@ -1,3 +1,4 @@
+import SectionBg from '../fx/SectionBg';
 import { useState } from 'react';
 import { PROFILE } from '../../data/profile';
 import { track } from '../../lib/track';
@@ -89,6 +90,7 @@ const Contact: React.FC = () => {
 
   return (
     <section id="contact" className={styles.section} aria-labelledby="contact-heading">
+      <SectionBg variant={['contours', 'grid']} side="center" />
       <div className="container">
         <div className={styles.grid}>
           <Reveal className={styles.left}>
@@ -133,7 +135,7 @@ const Contact: React.FC = () => {
             </p>
           </Reveal>
 
-          <Reveal className={styles.formCard} delay={0.08}>
+          <Reveal className={`glass ${styles.formCard}`} delay={0.08}>
             <div className={styles.formHead}>
               <span className="mono">Or write it down</span>
               <span className="mono">{PROFILE.replyTime}</span>
