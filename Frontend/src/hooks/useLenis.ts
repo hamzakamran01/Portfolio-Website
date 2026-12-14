@@ -1,37 +1,27 @@
 import { useEffect } from 'react';
 import Lenis from '@studio-freight/lenis';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 let lenisInstance: Lenis | null = null;
 
 export const getLenis = (): Lenis | null => lenisInstance;
 
+/** Smooth scrolling on pointer devices only; native scroll for reduced motion. */
 export const useLenis = (): void => {
   useEffect(() => {
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-    gsap.registerPlugin(ScrollTrigger);
-
-    const lenis = new Lenis({
-      duration: 1.15,
-      smoothWheel: true,
-      touchMultiplier: 1.5,
-    });
-
+    const lenis = new Lenis({ duration: 1.1, smoothWheel: true });
     lenisInstance = lenis;
 
-    lenis.on('scroll', ScrollTrigger.update);
-
+    let frame = 0;
     const raf = (time: number) => {
       lenis.raf(time);
-      requestAnimationFrame(raf);
+      frame = requestAnimationFrame(raf);
     };
-
-    requestAnimationFrame(raf);
+    frame = requestAnimationFrame(raf);
 
     return () => {
+      cancelAnimationFrame(frame);
       lenis.destroy();
       lenisInstance = null;
     };

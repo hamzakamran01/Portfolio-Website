@@ -1,4 +1,4 @@
-/* ── SIGNAL — Global Reset & Base Styles ──────────────────────────────── */
+/* ── Reset & base ─────────────────────────────────────────────────────── */
 *,
 *::before,
 *::after {
@@ -8,198 +8,88 @@
 }
 
 html {
-  font-size: var(--fs-base);
-  scroll-behavior: auto;
-  /* Lenis handles smooth scroll */
+  font-size: 100%;
   -webkit-text-size-adjust: 100%;
-  text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
+  text-rendering: optimizeLegibility;
+  background: var(--bg);
+  color-scheme: dark;
 }
 
 body {
   min-width: 320px;
-  min-height: 100vh;
-  min-height: 100dvh; /* iOS: 100vh overshoots the visible viewport */
-  overflow-x: hidden;
-  /* Elite enterprise unified background */
-  background:
-    /* Base deep gradient */
-    linear-gradient(165deg,
-      var(--bg-base) 0%,
-      var(--bg-surface) 25%,
-      var(--bg-surface) 50%,
-      var(--bg-base) 75%,
-      var(--bg-base) 100%
-    ),
-    /* Ambient glow layer */
-    radial-gradient(ellipse 80% 50% at 20% 40%,
-      rgba(0, 212, 255, 0.05) 0%,
-      transparent 50%
-    ),
-    radial-gradient(ellipse 60% 40% at 80% 60%,
-      rgba(167, 139, 250, 0.04) 0%,
-      transparent 50%
-    ),
-    radial-gradient(ellipse 50% 30% at 50% 80%,
-      rgba(0, 212, 255, 0.03) 0%,
-      transparent 50%
-    );
-  background-color: var(--bg-base);
-  color: var(--text-primary);
-  font-family: var(--font-body);
-  font-weight: 400;
-  line-height: 1.5;
+  min-height: 100dvh;
+  overflow-x: clip;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: var(--fs-base);
+  line-height: var(--lh-body);
+  font-feature-settings: 'ss01', 'cv11';
   font-synthesis: none;
 }
 
-/* Remove Vite default h1 override that breaks hero name size */
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
+h1, h2, h3, h4, h5, h6 {
   font-weight: inherit;
   font-size: inherit;
   line-height: inherit;
+  text-wrap: balance;
 }
 
-/* Remove Vite default link color that overrides hero CTA colors */
-a {
-  color: inherit;
-  text-decoration: none;
-}
+p { text-wrap: pretty; }
 
-img,
-video,
-canvas,
-svg {
-  display: block;
-  max-width: 100%;
-}
+a { color: inherit; text-decoration: none; }
 
-button,
-input,
-select,
-textarea {
-  font: inherit;
-}
+img, video, canvas, svg { display: block; max-width: 100%; }
 
-button {
-  cursor: pointer;
-  background: none;
-  border: none;
-  padding: 0;
-}
+button, input, select, textarea { font: inherit; color: inherit; }
 
-ul,
-ol {
-  list-style: none;
-}
+button { cursor: pointer; background: none; border: none; }
 
-/* Scrollbar styling */
-::-webkit-scrollbar {
-  width: 4px;
-}
+ul, ol { list-style: none; }
 
-::-webkit-scrollbar-track {
-  background: var(--bg-base);
-}
+::selection { background: var(--signal); color: var(--text-on-signal); }
 
-::-webkit-scrollbar-thumb {
-  background: rgba(0, 212, 255, 0.2);
-  border-radius: var(--r-sm);
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: rgba(0, 212, 255, 0.4);
-}
-
-/* ── Selection & scrollbar ────────────────────────────────────────────── */
-::selection {
-  background: var(--accent-dim);
-  color: var(--text-primary);
+/* Subtle film grain gives the flat black some material. Pure CSS, no image. */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 /* ── Focus ────────────────────────────────────────────────────────────── */
-/* Was a single 0.5-alpha cyan ring — weak on near-black, and the custom
-   cursor hides the native pointer, so this is the only affordance keyboard
-   users get. Solid accent + offset + a dark halo so it reads on any surface. */
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--signal);
   outline-offset: 3px;
   border-radius: var(--r-sm);
 }
 
 /* ── Skip link ────────────────────────────────────────────────────────── */
-/* There was no skip link anywhere. With a fixed nav and ten long sections,
-   keyboard users had to tab through everything. */
 .skip-link {
-  position: absolute;
+  position: fixed;
   left: var(--space-4);
   top: var(--space-4);
-  z-index: 200;
+  z-index: 300;
   transform: translateY(-200%);
   padding: var(--space-3) var(--space-5);
   background: var(--bg-elevated);
-  color: var(--text-primary);
-  border: 1px solid var(--border-strong);
+  border: 1px solid var(--line-strong);
   border-radius: var(--r-md);
-  font-family: var(--font-body);
   font-size: var(--fs-sm);
   transition: transform var(--dur-fast) var(--ease-out);
 }
+.skip-link:focus-visible { transform: translateY(0); }
 
-.skip-link:focus-visible {
-  transform: translateY(0);
-}
-
-/* ── Error boundary fallback ──────────────────────────────────────────── */
-.error-fallback {
-  max-width: var(--container-content);
-  margin-inline: auto;
-  padding: var(--space-10) var(--gutter);
-  text-align: center;
-  color: var(--text-secondary);
-}
-
-.error-fallback h2 {
-  font-family: var(--font-display);
-  font-size: var(--fs-xl);
-  color: var(--text-primary);
-  margin-bottom: var(--space-3);
-}
-
-.error-fallback a {
-  color: var(--accent);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-.error-fallback button {
-  margin-top: var(--space-5);
-  padding: var(--space-3) var(--space-6);
-  border: 1px solid var(--border-strong);
-  border-radius: var(--r-md);
-  color: var(--text-primary);
-  font-size: var(--fs-sm);
-}
-
-/* ── Prevent horizontal scroll ────────────────────────────────────────── */
-.app,
-main {
-  overflow-x: hidden;
-  width: 100%;
-}
-
-/* ── Visually hidden (for form labels that the design hides) ──────────── */
+/* ── Utilities ────────────────────────────────────────────────────────── */
 .visually-hidden {
   position: absolute;
   width: 1px;
   height: 1px;
-  padding: 0;
   margin: -1px;
   overflow: hidden;
   clip-path: inset(50%);
@@ -207,27 +97,121 @@ main {
   border: 0;
 }
 
-/* ── Touch targets ────────────────────────────────────────────────────── */
-/* Applies at every width, not only <=768px, and covers link-buttons too. */
-@media (pointer: coarse) {
-  button,
-  a[class*='utton'],
-  a[class*='Cta'],
-  a[class*='cta'],
-  [role='button'] {
-    min-height: 44px;
-    min-width: 44px;
-  }
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
 }
 
-/* ── Reduced motion — global CSS baseline ─────────────────────────────── */
-/* Note: this does NOT reach framer-motion, which animates via rAF/WAAPI.
-   That is handled by <MotionConfig reducedMotion="user"> in App.tsx. */
-@media (prefers-reduced-motion: reduce) {
+/* Serif italic emphasis inside sans headlines. */
+.em {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
 
-  *,
-  *::before,
-  *::after {
+/* Mono annotation — the diagram-label voice used across the site. */
+.mono {
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono);
+  letter-spacing: var(--tracking-mono);
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+/* ── Buttons ──────────────────────────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6em;
+  min-height: 48px;
+  padding: 0 1.35rem;
+  border-radius: var(--r-full);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  white-space: nowrap;
+  transition:
+    background var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
+}
+.btn:active { transform: translateY(1px); }
+
+.btn-primary {
+  background: var(--signal);
+  color: var(--text-on-signal);
+}
+.btn-primary:hover { background: var(--signal-strong); }
+
+.btn-ghost {
+  border: 1px solid var(--line-strong);
+  color: var(--text);
+}
+.btn-ghost:hover { border-color: var(--line-focus); background: var(--bg-hover); }
+
+.btn .arrow {
+  display: inline-block;
+  transition: transform var(--dur-base) var(--ease-out);
+}
+.btn:hover .arrow { transform: translate(2px, -2px); }
+.btn:hover .arrow-right { transform: translateX(3px); }
+
+/* Live status dot (pulsing signal). */
+.status-dot {
+  position: relative;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--signal);
+  flex-shrink: 0;
+}
+.status-dot::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1px solid var(--signal);
+  opacity: 0;
+  animation: ping 2.4s var(--ease-out) infinite;
+}
+@keyframes ping {
+  0% { transform: scale(0.6); opacity: 0.8; }
+  100% { transform: scale(1.8); opacity: 0; }
+}
+
+/* ── Error boundary fallback ──────────────────────────────────────────── */
+.error-fallback {
+  max-width: var(--container);
+  margin-inline: auto;
+  padding: var(--space-10) var(--gutter);
+  text-align: center;
+  color: var(--text-2);
+}
+.error-fallback h2 { font-size: var(--fs-xl); color: var(--text); margin-bottom: var(--space-3); }
+.error-fallback a { color: var(--signal); text-decoration: underline; text-underline-offset: 3px; }
+.error-fallback button {
+  margin-top: var(--space-5);
+  padding: var(--space-3) var(--space-6);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-full);
+}
+
+/* ── Anchor offset for the fixed nav ──────────────────────────────────── */
+[id] { scroll-margin-top: calc(var(--nav-h) + var(--space-4)); }
+
+/* ── Touch targets ────────────────────────────────────────────────────── */
+@media (pointer: coarse) {
+  button, .btn, [role='button'] { min-height: 44px; }
+}
+
+/* ── Reduced motion ───────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;

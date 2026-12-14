@@ -1,116 +1,67 @@
 // ============================================================================
-// TYPE DEFINITIONS - Enterprise Portfolio
+// TYPE DEFINITIONS
 // ============================================================================
 
-import { ReactNode } from 'react';
-
-/**
- * Project statistics/metrics displayed in project cards and modals
- */
+/** A result or fact shown on project cards and case studies. */
 export interface ProjectStat {
   label: string;
   value: string;
-  icon: ReactNode;
-  color?: string;
 }
 
-/**
- * Project image assets with support for multiple formats
- */
 export interface ProjectImage {
+  /** Empty string = no real image; a typographic cover is drawn instead. */
   url: string;
   alt: string;
   caption?: string;
-  webp?: string; // WebP version for performance
 }
 
-/**
- * Project gallery containing multiple images/screenshots
- */
 export interface ProjectGallery {
   thumbnail: ProjectImage;
   hero: ProjectImage;
   screenshots: ProjectImage[];
 }
 
-/**
- * Project links (demo, repository, case study)
- */
 export interface ProjectLinks {
   live?: string;
   github?: string;
   casestudy?: string;
 }
 
-/**
- * Comprehensive project data structure
- */
 export interface Project {
+  /** URL slug: /work/<id> */
   id: string;
   title: string;
   subtitle: string;
+  /** Who it was for, e.g. "US pharmacy company". */
+  client?: string;
+  /** One-sentence outcome, used on cards and the case-study TL;DR. */
+  result?: string;
   tagline?: string;
-  description: string; // Short description for card
-  longDescription: string; // Detailed description for modal/detail page
-  overview?: string; // Additional context
-  challenge?: string; // Problem being solved
-  solution?: string; // How it was solved
-  impact?: string; // Results and outcomes
-  role?: string; // Your role in the project
-  timeline?: string; // Project duration
+  description: string;
+  longDescription: string;
+  overview?: string;
+  challenge?: string;
+  solution?: string;
+  impact?: string;
+  role?: string;
+  timeline?: string;
 
   techStack: string[];
-  category: string[]; // e.g., ["Web App", "Enterprise", "3D"]
-  tags: string[]; // Additional tags for filtering
+  category: string[];
+  tags: string[];
 
   images: ProjectGallery;
-  video?: string; // Optional video URL
+  video?: string;
 
   links: ProjectLinks;
 
   stats?: ProjectStat[];
   features?: string[];
 
-  isFeatured: boolean; // Display prominently
-  isMajor: boolean; // Takes larger grid space
-  isNDA: boolean; // Protected project
+  isFeatured: boolean;
+  isMajor: boolean;
+  isNDA: boolean;
 
-  order: number; // Display order
-  createdAt: string; // ISO date
-}
-
-/**
- * Testimonial data structure
- */
-export interface Testimonial {
-  id: string;
-  quote: string;
-  author: string;
-  role: string;
-  company: string;
-  avatar?: string;
-  companyLogo?: string;
-  rating?: number; // Optional star rating
-  date?: string; // When testimonial was given
-  linkedinUrl?: string; // Link to LinkedIn profile
-}
-
-/**
- * Animation configuration for consistency across components
- */
-export interface AnimationConfig {
-  duration: number;
-  delay?: number;
-  easing?: readonly number[];
-  stagger?: number;
-}
-
-/**
- * Responsive breakpoints
- */
-export interface Breakpoints {
-  mobile: number;
-  tablet: number;
-  laptop: number;
-  desktop: number;
+  order: number;
+  createdAt: string;
 }
