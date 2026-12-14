@@ -204,3 +204,18 @@
   .rowArrow { grid-row: auto; grid-column: auto; }
   .row:hover { padding-inline: var(--space-5); background: var(--bg-raised); }
 }
+
+/* Phones: one clean card — tag, name, result, numbers, one action. */
+@media (max-width: 640px) {
+  .meta { flex-wrap: wrap; gap: var(--space-2); }
+  .client { font-size: 0.62rem; padding: 0.25rem 0.6rem; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .title { margin-top: var(--space-4); font-size: 2rem; }
+  .sub { display: none; }
+  .result { margin-top: var(--space-3); font-size: var(--fs-base); }
+  .stats { gap: 6px; margin-top: var(--space-4); }
+  .stats div { padding: 0.6rem 0.55rem; }
+  .stats dt { font-size: var(--fs-base); white-space: nowrap; }
+  .stats dd { font-size: 0.68rem; }
+  .stack { display: none; }
+  .foot :global(.btn) { width: 100%; justify-content: center; }
+}

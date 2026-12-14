@@ -162,3 +162,9 @@
 }
 
 .sentIcon svg { width: 20px; height: 20px; fill: none; stroke: var(--signal); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+@media (max-width: 640px) {
+  .intro { font-size: var(--fs-base); }
+  .bigCta { width: 100%; justify-content: center; margin-top: var(--space-6); }
+  .direct { overflow-wrap: anywhere; }
+}

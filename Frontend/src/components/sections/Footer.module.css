@@ -59,3 +59,8 @@
   font-size: var(--fs-mono);
   color: var(--text-3);
 }
+@media (max-width: 640px) {
+  .brand { justify-items: stretch; }
+  .brand :global(.btn) { justify-content: center; }
+  .tagline { font-size: var(--fs-xl); }
+}

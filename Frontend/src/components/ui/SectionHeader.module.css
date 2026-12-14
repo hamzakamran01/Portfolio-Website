@@ -38,3 +38,9 @@
   color: var(--text-2);
   max-width: 46ch;
 }
+
+/* Phones: headline does the work; the supporting sentence is dropped. */
+@media (max-width: 640px) {
+  .header { margin-bottom: 2rem; gap: var(--space-4); }
+  .intro { display: none; }
+}

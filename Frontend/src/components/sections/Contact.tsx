@@ -97,11 +97,11 @@ const Contact: React.FC = () => {
               {PROFILE.availability}
             </p>
             <h2 id="contact-heading" className={styles.title}>
-              Have an AI feature stuck at the <span className="em">demo stage?</span>
+              Let’s find the first job <span className="em">for your agent.</span>
             </h2>
             <p className={styles.intro}>
-              Tell me what you’re building and what’s in the way. If it’s a fit, you’ll leave the call with
-              a plan. If it isn’t, I’ll tell you that too.
+              Tell me what takes up too much of your team’s time. If an agent can help, you’ll leave the call
+              with a plan. If it can’t, I’ll tell you that too.
             </p>
 
             <a

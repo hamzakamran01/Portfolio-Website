@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import SectionBg from '../fx/SectionBg';
 import SectionHeader from '../ui/SectionHeader';
 import Reveal from '../ui/Reveal';
@@ -18,6 +19,7 @@ const initials = (name: string): string =>
 
 const Testimonials: React.FC = () => {
   const items = TESTIMONIALS.filter(t => t.verified);
+  const [open, setOpen] = useState<string[]>([]);
   if (items.length === 0) return null;
 
   return (
@@ -42,7 +44,12 @@ const Testimonials: React.FC = () => {
               <span className={styles.mark} aria-hidden="true">
                 &ldquo;
               </span>
-              <blockquote className={styles.quote}>{t.quote}</blockquote>
+              <blockquote className={`${styles.quote} ${open.includes(t.id) ? styles.quoteOpen : ''}`}>{t.quote}</blockquote>
+              {t.quote.length > 180 && !open.includes(t.id) && (
+                <button className={styles.more} onClick={() => setOpen(o => [...o, t.id])}>
+                  Read full review
+                </button>
+              )}
 
               <footer className={styles.footer}>
                 {t.avatar ? (

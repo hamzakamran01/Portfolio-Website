@@ -93,3 +93,10 @@
   color: var(--text-2);
   white-space: pre-wrap;
 }
+
+@media (max-width: 640px) {
+  .grid { gap: var(--space-6); }
+  .portrait { aspect-ratio: 4 / 3.4; }
+  .story .lead { font-size: var(--fs-lg); }
+  .stack p { font-size: var(--fs-sm); }
+}

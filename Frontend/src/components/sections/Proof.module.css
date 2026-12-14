@@ -103,3 +103,19 @@
 
 .title { margin-top: auto; padding-top: var(--space-6); font-size: var(--fs-lg); font-weight: 600; }
 .detail { margin-top: var(--space-2); font-size: var(--fs-sm); line-height: 1.5; color: var(--text-2); }
+
+/* Touch screens cannot hover: show the photos by default. */
+@media (hover: none) {
+  .photo { opacity: 1; transform: none; }
+  .shade { opacity: 1; }
+  .stat strong, .org { text-shadow: 0 2px 16px rgba(5, 10, 26, 0.9); }
+}
+@media (max-width: 640px) {
+  .card { min-height: 0; }
+  .org { min-height: 0; }
+  .stat { margin-top: var(--space-4); }
+  .stat strong { font-size: 2.4rem; }
+  .title { padding-top: var(--space-4); }
+  .results .label { font-size: var(--fs-sm); }
+  .value { font-size: 2.3rem; }
+}

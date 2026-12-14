@@ -74,6 +74,11 @@
 
 @media (max-width: 760px) {
   .head { display: none; }
-  .row { grid-template-columns: 1fr; gap: var(--space-2); }
-  .usual::after { content: ' (typical)'; color: var(--text-3); }
+  .row { grid-template-columns: 1fr; gap: 6px; padding: var(--space-4) 0; }
+  .row:hover { background: none; }
+  .topic { font-size: var(--fs-xs); font-weight: 500; color: var(--text-3); }
+  .usual { display: none; }
+  .me { font-size: var(--fs-base); }
+  .foot { flex-direction: column; align-items: stretch; text-align: center; }
+  .foot :global(.btn) { justify-content: center; }
 }

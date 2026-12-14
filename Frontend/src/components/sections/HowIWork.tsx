@@ -122,7 +122,7 @@ const HowIWork: React.FC = () => {
           label="Process"
           title={
             <>
-              Scope to deployed, <span className="em">in four weeks.</span>
+              From first call to a <span className="em">live agent.</span>
             </>
           }
           intro="Fixed scope, working software every week, and your team owning the result at the end. Select a phase to see what you get."

@@ -78,3 +78,8 @@
 .more { margin-top: var(--space-6); font-size: var(--fs-sm); color: var(--text-3); }
 .more a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
 .more a:hover { color: var(--signal); }
+
+@media (max-width: 959px) {
+  .ask { display: none; }
+  .q { font-size: var(--fs-base); }
+}

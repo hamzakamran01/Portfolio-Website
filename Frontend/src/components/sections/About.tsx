@@ -57,17 +57,22 @@ const About: React.FC = () => {
 
           <Reveal className={styles.story} delay={0.08}>
             <p className={styles.lead}>
-              I’m Hamza, an AI engineer. I build AI products end to end: RAG pipelines over messy medical
-              records, multi-agent systems that draft legal documents, and the unglamorous infrastructure
-              that keeps them running.
+              <span className="hide-sm">
+                I’m Hamza, an AI engineer. I build AI agents and products end to end: assistants that read medical
+                records, multi-agent systems that draft legal documents, and the dependable infrastructure that
+                keeps them running.
+              </span>
+              <span className="show-sm">
+                I’m Hamza. I build AI agents and products end to end, and I stay accountable for the result.
+              </span>
             </p>
-            <p>
+            <p className="hide-sm">
               I founded <a href={PROFILE.studioUrl} target="_blank" rel="noopener noreferrer">Zaaric</a>,
               my studio, so that when a project needs more hands I can bring them in. I stay the engineer
               accountable for the architecture and the result. You won’t be handed off to someone you have
               never met.
             </p>
-            <p>
+            <p className="hide-sm">
               Outside the code, I have debated at national level. In practice that means I’m comfortable
               explaining technical trade-offs to the people who have to make the call.
             </p>
