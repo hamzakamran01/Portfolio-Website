@@ -46,8 +46,14 @@ const Hero: React.FC = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease: EASE, delay: 0.3 }}
         >
-          I design, build and run AI agents and software for companies in the US, UK and Europe. They take the
-          repetitive work off your team, check their own output, and ask a person before anything risky.
+          <span className="hide-sm">
+            I design, build and run AI agents and software for companies in the US, UK and Europe. They take the
+            repetitive work off your team, check their own output, and ask a person before anything risky.
+          </span>
+          <span className="show-sm">
+            AI agents and software for companies in the US, UK and Europe. They do the repetitive work and ask a
+            person before anything risky.
+          </span>
         </motion.p>
 
         <motion.div

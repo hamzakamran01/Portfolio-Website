@@ -7,9 +7,7 @@ import styles from './Contact.module.css';
 
 /**
  * Closing CTA. "Book a call" now actually books a call (Calendly), with a
- * short written alternative for people who prefer to write first. Budget
- * options start where a production AI engagement starts, instead of
- * anchoring at "Under $1k".
+ * short written alternative for people who prefer to write first.
  */
 interface FormData {
   name: string;
@@ -22,7 +20,7 @@ interface FormData {
 
 const EMPTY: FormData = { name: '', email: '', company: '', budget: '', source: '', message: '' };
 
-const BUDGETS = ['$5k – $10k', '$10k – $25k', '$25k+', 'Not sure yet'];
+const BUDGETS = ['Under $1k', '$1k – $3k', '$3k – $5k', '$5k+'];
 const SOURCES = ['LinkedIn', 'Google', 'AI assistant', 'Upwork', 'Referral', 'Other'];
 
 const STEPS = [

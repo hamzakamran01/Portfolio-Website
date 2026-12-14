@@ -158,8 +158,57 @@
 .kpis span { font-size: 0.72rem; color: var(--text-3); }
 .kpis strong { font-size: var(--fs-xl); font-weight: 600; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
 
+/* ── Phone flow: the same story, stacked, at a readable size ── */
+.mflow { display: none; }
+
 @media (max-width: 640px) {
-  .feed ul { min-height: 0; }
-  .feed li:nth-child(n + 4) { display: none; }
+  .top { gap: var(--space-3); padding: 0.75rem 1rem; }
   .sample { display: none; }
+  .svg { display: none; }
+  .flow { padding: 1.1rem 1rem 1.25rem; }
+  .mflow { display: grid; justify-items: center; width: 100%; }
+  .mchips { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; width: 100%; }
+  .mchips span {
+    padding: 0.4rem 0.2rem;
+    border-radius: 7px;
+    background: #0d1838;
+    box-shadow: inset 0 0 0 1px rgba(142, 168, 255, 0.3);
+    font-size: 0.68rem;
+    font-weight: 500;
+    text-align: center;
+    color: var(--text-2);
+    white-space: nowrap;
+  }
+  .mchips .mhuman { background: rgba(255, 181, 71, 0.1); box-shadow: inset 0 0 0 1px rgba(255, 181, 71, 0.6); color: var(--signal-soft); }
+  .mwire { position: relative; width: 1px; height: 26px; background: rgba(142, 168, 255, 0.3); }
+  .mwire i {
+    position: absolute;
+    left: -2px;
+    top: 0;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #8ea8ff;
+    box-shadow: 0 0 6px #8ea8ff;
+    animation: drop 1.4s linear infinite;
+  }
+  .mwire .mout { background: var(--signal); box-shadow: 0 0 6px var(--signal); animation-delay: 0.7s; }
+  .mhub {
+    display: grid;
+    justify-items: center;
+    gap: 2px;
+    padding: 0.7rem 1.2rem;
+    border-radius: 12px;
+    background: linear-gradient(180deg, #1d3270, #0d1a40);
+    box-shadow: inset 0 0 0 1px rgba(142, 168, 255, 0.45), 0 10px 30px rgba(61, 107, 255, 0.35);
+  }
+  .mhub strong { font-size: var(--fs-sm); }
+  .mhub span { font-family: var(--font-mono); font-size: 0.66rem; color: var(--text-3); }
+  .feed { padding: 1rem; }
+  .feed ul { height: auto; mask-image: none; }
+  .feed li:nth-child(n + 4) { display: none; }
+  .kpis div { padding: 0.8rem 1rem; }
+  .kpis strong { font-size: var(--fs-lg); }
 }
+@keyframes drop { from { transform: translateY(0); opacity: 1; } to { transform: translateY(22px); opacity: 0.2; } }
+@media (prefers-reduced-motion: reduce) { .mwire i { animation: none; } }

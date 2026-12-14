@@ -149,6 +149,30 @@ const AgentConsole: React.FC = () => {
               human approval
             </text>
           </svg>
+          <div className={styles.mflow} aria-hidden="true">
+            <div className={styles.mchips}>
+              {SOURCES.map(x => (
+                <span key={x}>{x}</span>
+              ))}
+            </div>
+            <span className={styles.mwire}>
+              <i />
+            </span>
+            <div className={styles.mhub}>
+              <strong>Your agents</strong>
+              <span>checks · guardrails · approval</span>
+            </div>
+            <span className={styles.mwire}>
+              <i className={styles.mout} />
+            </span>
+            <div className={styles.mchips}>
+              {TARGETS.map(x => (
+                <span key={x} className={x === 'Your team' ? styles.mhuman : undefined}>
+                  {x}
+                </span>
+              ))}
+            </div>
+          </div>
         </div>
 
         <div className={styles.feed}>
