@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import SectionBg from '../fx/SectionBg';
 import { PROFILE } from '../../data/profile';
 import { track } from '../../lib/track';
@@ -13,6 +14,7 @@ import styles from './Services.module.css';
  */
 interface Engagement {
   id: string;
+  step: string;
   name: string;
   duration: string;
   forWho: string;
@@ -23,48 +25,53 @@ interface Engagement {
 
 const ENGAGEMENTS: Engagement[] = [
   {
-    id: 'audit',
-    name: 'AI Production Audit',
-    duration: '1 week',
-    forWho: 'You have an AI feature or prototype and need to know what it takes to ship it safely.',
-    outcome: 'A written go / no-go plan you can execute with or without me.',
+    id: 'sprint',
+    step: '01',
+    name: 'Agent Discovery Sprint',
+    duration: '1–2 weeks',
+    forWho: 'You know AI could save your team time, but not where to start or what it would really take.',
+    outcome: 'A working prototype on your own data, and a fixed-price plan to take it live.',
     includes: [
-      'Architecture and data-flow review',
-      'Eval baseline on your real data',
-      'Cost-per-request and latency model',
-      'Prioritised fix list with effort estimates',
+      'Map the workflows that cost you most',
+      'Pick the one with the clearest return',
+      'Prototype it on your real data',
+      'Fixed-price build plan, yours to keep',
     ],
   },
   {
     id: 'build',
-    name: '30-Day Build',
-    duration: '4 weeks',
-    forWho: 'You know the outcome you need and want it built, evaluated and deployed in one month.',
-    outcome: 'A production system in your cloud, with evals, monitoring and a runbook.',
+    step: '02',
+    name: 'Agent Build',
+    duration: '4–6 weeks',
+    forWho: 'You know the job you want an agent to do and need it built properly and running in your business.',
+    outcome: 'An agent running in your cloud, connected to your tools, with checks and a dashboard.',
     includes: [
-      'Fixed scope agreed in week one',
-      'Eval harness before features',
+      'Fixed scope and price agreed upfront',
+      'Tested on your real data before launch',
       'Working software every week',
-      'Deployment, observability and handover',
+      'Human approval for anything risky',
     ],
     highlight: true,
   },
   {
-    id: 'partner',
-    name: 'Ongoing AI Partner',
+    id: 'run',
+    step: '03',
+    name: 'Run & Improve',
     duration: 'Monthly',
-    forWho: 'You have AI in production and need a senior engineer to keep improving it.',
-    outcome: 'Steady improvement in quality, cost and reliability, measured against evals.',
+    forWho: 'Your agents are live and you want a senior engineer keeping them fast, accurate and affordable.',
+    outcome: 'Agents that keep getting better, with a short monthly report on quality and cost.',
     includes: [
-      'Reserved monthly capacity',
-      'Eval-driven iteration on prompts and models',
-      'Cost and latency tuning',
-      'Architecture input for your team',
+      'Monitoring and fixes',
+      'Accuracy and cost tuning',
+      'New workflows as you grow',
+      'Priority support',
     ],
   },
 ];
 
-const Services: React.FC = () => (
+const Services: React.FC = () => {
+  const [active, setActive] = useState(1);
+  return (
   <section id="services" className={styles.section} aria-labelledby="services-heading">
     <SectionBg variant="branch" side="left" />
     <div className="container">
@@ -72,24 +79,36 @@ const Services: React.FC = () => (
         id="services-heading"
         index="05"
         label="Services"
-        title={[
-          'Three ways to',
-          <>
-            <span className="em">work</span> together.
-          </>,
-        ]}
-        intro="Every engagement starts with a fixed scope and a fixed price, agreed before any work begins. No open-ended hourly billing."
+        title={['Start small.', <>Scale what <span className="em">works.</span></>]}
+        intro="Most clients start with a short sprint, then build. Every stage has a fixed scope and a fixed price, agreed before work begins."
       />
+
+      <div className={styles.picker} role="tablist" aria-label="Engagements">
+        {ENGAGEMENTS.map((e, i) => (
+          <button
+            key={e.id}
+            role="tab"
+            aria-selected={i === active}
+            className={i === active ? styles.pickOn : styles.pick}
+            onClick={() => setActive(i)}
+          >
+            <span>{e.step}</span>
+            {e.name.replace('Agent ', '')}
+          </button>
+        ))}
+      </div>
 
       <ul className={styles.grid}>
         {ENGAGEMENTS.map((e, i) => (
-          <Reveal as="li" key={e.id} delay={i * 0.08} className={`glass ${styles.card} ${e.highlight ? styles.highlight : ''}`}>
+          <Reveal as="li" key={e.id} delay={i * 0.08} className={`glass ${styles.card} ${e.highlight ? styles.highlight : ''} ${i === active ? styles.current : ''}`}>
             <div className={styles.cardHead}>
-              <span className={styles.duration}>{e.duration}</span>
-              {e.highlight && <span className={styles.badge}>Core offer</span>}
+              <span className={styles.duration}>
+                <span className={styles.step}>{e.step}</span> {e.duration}
+              </span>
+              {e.highlight && <span className={styles.badge}>Most chosen</span>}
             </div>
             <h3 className={styles.name}>{e.name}</h3>
-            <p className={styles.forWho}>{e.forWho}</p>
+            <p className={`${styles.forWho} hide-sm`}>{e.forWho}</p>
 
             <ul className={styles.includes}>
               {e.includes.map(item => (
@@ -119,6 +138,7 @@ const Services: React.FC = () => (
       </ul>
     </div>
   </section>
-);
+  );
+};
 
 export default Services;

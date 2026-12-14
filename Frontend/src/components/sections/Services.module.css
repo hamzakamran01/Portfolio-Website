@@ -3,8 +3,55 @@
 }
 
 .grid {
+  position: relative;
   display: grid;
   gap: var(--space-4);
+}
+
+/* Desktop: a connector runs behind the three stages, showing they follow on. */
+@media (min-width: 960px) {
+  .grid::before {
+    content: '';
+    position: absolute;
+    top: 46px;
+    left: 8%;
+    right: 8%;
+    height: 1px;
+    background: repeating-linear-gradient(90deg, var(--line-strong) 0 6px, transparent 6px 12px);
+    z-index: -1;
+  }
+}
+
+.step { color: var(--signal); margin-right: 0.35rem; }
+
+/* Phones: one stage at a time, chosen from a segmented control. */
+.picker { display: none; }
+@media (max-width: 959px) {
+  .picker {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+    padding: 4px;
+    margin-bottom: var(--space-4);
+    border-radius: var(--r-md);
+    background: var(--bg-2);
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
+  .pick, .pickOn {
+    display: grid;
+    gap: 1px;
+    padding: 0.55rem 0.25rem;
+    border-radius: var(--r-sm);
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    color: var(--text-3);
+    transition: background var(--dur-fast), color var(--dur-fast);
+  }
+  .pick span, .pickOn span { font-family: var(--font-mono); font-size: 0.66rem; font-weight: 400; }
+  .pickOn { background: var(--bg-hover); color: var(--text); box-shadow: inset 0 -2px 0 var(--signal); }
+  .pickOn span { color: var(--signal); }
+  .grid > li { display: none; }
+  .grid > li.current { display: flex; }
 }
 
 @media (min-width: 960px) {
@@ -18,7 +65,7 @@
   transition: transform 0.8s var(--ease-out), box-shadow 0.6s var(--ease-out);
 }
 
-.card:hover { transform: translateY(-6px); }
+@media (hover: hover) { .card:hover { transform: translateY(-6px); } }
 
 .highlight {
   background: var(--bg-elevated);

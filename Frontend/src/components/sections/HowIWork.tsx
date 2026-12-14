@@ -9,9 +9,7 @@ import styles from './HowIWork.module.css';
 /**
  * How I work.
  *
- * The hero promises "architecture to deployment in 30 days" and nothing on the
- * site explained what that means, what it costs, or what the client supplies.
- * This converts an unproven claim into a reviewable offer.
+ * What the client can expect, week by week, in plain language.
  *
  * It also replaces Philosophy, which was written in agency "we/our" voice on a
  * personal portfolio and consisted of three unfalsifiable claims — "Clean
@@ -36,49 +34,49 @@ const PHASES: Phase[] = [
   {
     id: 'scope',
     week: 'Week 1',
-    title: 'Scope and architecture',
-    body: 'We agree the one outcome that matters, then I map the system around it — data flow, model boundaries, failure modes, and what is explicitly out of scope. Most of the risk in an AI build is decided here, before any code exists.',
-    output: 'Architecture doc + eval plan',
-    deliverables: ['System diagram', 'Eval criteria', 'Scope boundary', 'Cost model'],
+    title: 'Understand the work',
+    body: 'I sit with the people who do the job today and map exactly how it runs. We agree the one result that matters, what the agent may and may not do, and the fixed price.',
+    output: 'Clear plan, fixed price',
+    deliverables: ['Workflow map', 'Success measures', 'Scope and limits', 'Fixed quote'],
   },
   {
     id: 'build',
-    week: 'Weeks 2–3',
-    title: 'Build against evals',
-    body: 'The evaluation harness is written before the features it measures, so "is this good enough?" gets answered with numbers instead of vibes. You see working software every week, not a reveal at the end.',
-    output: 'Working system + eval scores',
-    deliverables: ['Eval harness', 'Weekly builds', 'Prompt/model iteration', 'Integration'],
+    week: 'Weeks 2–4',
+    title: 'Build and test on your data',
+    body: 'The agent is built against your real documents, emails and tools, and measured on real cases before anyone relies on it. You see it working every week.',
+    output: 'A working agent, measured',
+    deliverables: ['Weekly demos', 'Accuracy tests', 'Tool connections', 'Approval steps'],
   },
   {
     id: 'ship',
-    week: 'Week 4',
-    title: 'Harden and hand over',
-    body: 'Load, cost and failure testing. Observability wired in, deployment automated, and a walkthrough so your team owns the system rather than depending on me to keep it alive.',
-    output: 'Deployed system + runbook',
-    deliverables: ['Load + cost tests', 'Monitoring', 'CI/CD', 'Handover session'],
+    week: 'Weeks 5–6',
+    title: 'Launch and hand over',
+    body: 'It goes live in your cloud with monitoring and a simple dashboard. Your team is trained, everything is documented, and you own all of it.',
+    output: 'Live agent, owned by you',
+    deliverables: ['Go-live', 'Dashboard', 'Team training', 'Full handover'],
   },
 ];
 
 const PRINCIPLES = [
   {
     n: '01',
-    title: 'Evals before features',
-    body: 'An AI system without a measurable baseline is a demo. The eval harness comes first so every later change is provably better or worse, not just different.',
+    title: 'Tested before trusted',
+    body: 'Accuracy is measured on your real cases before the agent touches a customer, and after every change.',
   },
   {
     n: '02',
-    title: 'Design the failure mode',
-    body: 'Models are wrong sometimes. The interesting engineering is what happens then — fallbacks, confidence thresholds, and where a human gets the final say.',
+    title: 'A person stays in charge',
+    body: 'Anything risky, costly or unclear waits for a human to approve it. You decide where that line sits.',
   },
   {
     n: '03',
-    title: 'Boring infrastructure',
-    body: 'Postgres with pgvector until it genuinely stops being enough. Every extra managed service is a bill, an outage surface and an onboarding cost for whoever maintains this next.',
+    title: 'Simple, proven tools',
+    body: 'Fewer moving parts means lower bills, fewer outages and a system your team can actually maintain.',
   },
   {
     n: '04',
-    title: 'Cost per request is a constraint',
-    body: 'Token spend is an architectural decision, not a billing surprise. Routing, caching and model choice get priced at design time.',
+    title: 'Running costs known upfront',
+    body: 'You know what each task will cost to run before we build it, not when the first invoice arrives.',
   },
 ];
 
@@ -274,7 +272,7 @@ const HowIWork: React.FC = () => {
             className="btn btn-primary"
             onClick={() => track('book_call_click', { location: 'process' })}
           >
-            Plan your 30 days <span className="arrow" aria-hidden="true">&#8599;</span>
+            Plan your first agent <span className="arrow" aria-hidden="true">&#8599;</span>
           </a>
           <span className={styles.ctaNote}>A 30-minute call. You leave with a scoped plan either way.</span>
         </div>

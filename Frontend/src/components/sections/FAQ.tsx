@@ -11,36 +11,32 @@ import styles from './FAQ.module.css';
  */
 const QUESTIONS = [
   {
-    q: 'How is pricing decided?',
-    a: 'Every engagement is fixed scope and fixed price, agreed in writing before work starts. The audit is a single fixed fee; builds are priced after the scoping call, once the outcome and constraints are clear. No open-ended hourly billing.',
+    q: 'What does it cost?',
+    a: 'Every stage has a fixed scope and a fixed price, agreed in writing before work starts. The discovery sprint is one fixed fee; the build is quoted once we know exactly what the agent will do. No open-ended hourly billing.',
   },
   {
-    q: 'Who owns the code and the IP?',
-    a: 'You do. Everything is built in your repositories and your cloud accounts from day one, and full ownership transfers on final payment. Nothing is held hostage.',
+    q: 'What if the AI gets something wrong?',
+    a: 'It is designed for that. The agent checks its own work, and anything risky, costly or unclear goes to a person for approval first. Accuracy is measured on your real cases before launch, so you know how it performs before you rely on it.',
+  },
+  {
+    q: 'Is our data safe?',
+    a: 'Your data stays in your own cloud accounts, under your control. I sign an NDA before we discuss anything sensitive, and the agent only gets the access it needs for its job.',
+  },
+  {
+    q: 'Who owns the agent and the code?',
+    a: 'You do. Everything is built in your accounts from day one and full ownership transfers on final payment. No lock-in.',
   },
   {
     q: 'How do we work across time zones?',
-    a: `I’m in Lahore (PKT) and work a schedule that overlaps US mornings and the full EU day. Expect a written update every few days, a live demo weekly, and replies within one business day.`,
+    a: 'I work hours that overlap US mornings and the full European day. You get a short written update every few days, a live demo every week, and replies within one business day.',
   },
   {
-    q: 'Will you sign an NDA?',
-    a: 'Yes, before we discuss anything sensitive. Happy to use yours or send a short mutual NDA.',
+    q: 'Do we need a technical team?',
+    a: 'No. I handle the build and keep things in plain language. If you do have engineers, I work alongside them and hand over so they can run it without me.',
   },
   {
-    q: 'Do you work with our existing team?',
-    a: 'Yes. A setup that works well: I own the AI system and its evals, your engineers own the product around it, and the handover is designed so they can maintain it without me.',
-  },
-  {
-    q: 'What if the model just isn’t good enough?',
-    a: 'That is exactly what week one and the eval harness are for. If the numbers say the idea won’t meet the bar, you find out in days, not after a month of building, and I’ll tell you plainly.',
-  },
-  {
-    q: 'Which models and tools do you use?',
-    a: 'Whatever fits the constraint: OpenAI, Anthropic Claude and open models, with Postgres + pgvector, Python/FastAPI and TypeScript/Next.js as the default stack. Model choice is priced against latency and cost at design time.',
-  },
-  {
-    q: 'What happens after handover?',
-    a: 'You get a runbook, monitoring and a walkthrough so your team owns it. If you want continued improvement, the monthly partner engagement covers it; if not, you’re not locked in.',
+    q: 'What happens after launch?',
+    a: 'Your team is trained and everything is documented. If you want the agent to keep improving, the monthly plan covers it; if not, you are free to run it yourselves.',
   },
 ];
 
