@@ -1,6 +1,8 @@
 import { useCallback, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import SectionHeader from '../ui/SectionHeader';
+import { PROFILE } from '../../data/profile';
+import { track } from '../../lib/track';
 import styles from './HowIWork.module.css';
 
 /**
@@ -112,15 +114,18 @@ const HowIWork: React.FC = () => {
   const progress = (active / (PHASES.length - 1)) * 100;
 
   return (
-    <section id="how-i-work" className={styles.section} aria-labelledby="how-i-work-heading">
-      <div className={styles.glow} aria-hidden="true" />
-
-      <div className={styles.inner}>
+    <section id="process" className={styles.section} aria-labelledby="process-heading">
+      <div className="container">
         <SectionHeader
-          id="how-i-work-heading"
-          eyebrow="Engagement"
-          title="How I work"
-          subtitle="A 30-day engagement, scope to deployed. Fixed scope, weekly working software, and your team owning the result at the end."
+          id="process-heading"
+          index="03"
+          label="Process"
+          title={
+            <>
+              Scope to deployed, <span className="em">in four weeks.</span>
+            </>
+          }
+          intro="Fixed scope, working software every week, and your team owning the result at the end. Select a phase to see what you get."
         />
 
         {/* ── Stepper ───────────────────────────────────────────────── */}
@@ -161,7 +166,6 @@ const HowIWork: React.FC = () => {
                     isDone ? styles.tabDone : ''
                   }`}
                   onClick={() => setActive(i)}
-                  data-cursor="button"
                 >
                   <span className={styles.node}>
                     <span className={styles.nodeNum}>{String(i + 1).padStart(2, '0')}</span>
@@ -228,7 +232,10 @@ const HowIWork: React.FC = () => {
 
         {/* ── Principles ────────────────────────────────────────────── */}
         <div className={styles.principles}>
-          <h3 className={styles.principlesHeading}>How I make the calls</h3>
+          <h3 className={styles.principlesHeading}>
+            <span className="mono">Principles</span>
+            How I make the calls
+          </h3>
 
           <motion.ul
             className={styles.principleList}
@@ -258,13 +265,16 @@ const HowIWork: React.FC = () => {
         </div>
 
         <div className={styles.ctaRow}>
-          <a href="#contact" className={styles.ctaLink} data-cursor="button">
-            Start a project
-            <span className={styles.ctaArrow} aria-hidden="true">
-              &#8599;
-            </span>
+          <a
+            href={PROFILE.calendly}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn btn-primary"
+            onClick={() => track('book_call_click', { location: 'process' })}
+          >
+            Plan your 30 days <span className="arrow" aria-hidden="true">&#8599;</span>
           </a>
-          <span className={styles.ctaNote}>Typical reply within one business day</span>
+          <span className={styles.ctaNote}>A 30-minute call. You leave with a scoped plan either way.</span>
         </div>
       </div>
     </section>

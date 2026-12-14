@@ -1,295 +1,184 @@
 .navbar {
   position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 100;
-  padding: 1.5rem clamp(1.5rem, 4vw, 2.5rem);
-  background: transparent;
-  transition:
-    background 0.4s cubic-bezier(0.16, 1, 0.3, 1),
-    backdrop-filter 0.4s cubic-bezier(0.16, 1, 0.3, 1),
-    border-color 0.4s cubic-bezier(0.16, 1, 0.3, 1),
-    box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  inset: 0 0 auto 0;
+  z-index: 50;
+  height: var(--nav-h);
   border-bottom: 1px solid transparent;
+  transition:
+    background var(--dur-base) var(--ease-out),
+    border-color var(--dur-base) var(--ease-out),
+    backdrop-filter var(--dur-base) var(--ease-out);
 }
 
-.navbar.scrolled {
-  backdrop-filter: blur(24px) saturate(180%);
-  background: rgba(10, 14, 20, 0.7);
-  border-bottom: 1px solid rgba(0, 212, 255, 0.1);
-  box-shadow:
-    0 4px 30px rgba(0, 0, 0, 0.4),
-    0 0 40px rgba(0, 212, 255, 0.05),
-    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+.scrolled {
+  background: rgba(11, 11, 12, 0.72);
+  backdrop-filter: saturate(140%) blur(14px);
+  -webkit-backdrop-filter: saturate(140%) blur(14px);
+  border-bottom-color: var(--line);
 }
 
 .container {
-  max-width: var(--container-wide);
-  margin: 0 auto;
+  height: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
   display: flex;
+  align-items: center;
   justify-content: space-between;
-  align-items: center;
+  gap: var(--space-6);
 }
 
+/* ── Wordmark ── */
 .logo {
-  font-family: var(--font-display);
-  font-size: var(--fs-lg);
-  font-weight: 700;
-  text-decoration: none;
-  color: var(--text-primary);
-  letter-spacing: 0.03em;
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-  position: relative;
-  /* Subtle glow effect */
-  text-shadow: 0 0 20px rgba(0, 212, 255, 0.1);
-}
-
-.logo:hover {
-  color: var(--accent);
-  text-shadow: 0 0 30px rgba(0, 212, 255, 0.3);
-  transform: translateY(-1px);
-}
-
-.desktopNav {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 2rem;
+  gap: var(--space-3);
+  font-weight: 500;
+  font-size: var(--fs-sm);
+  letter-spacing: -0.01em;
 }
 
+.logoMark {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--line-strong);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.02em;
+  color: var(--text);
+  transition: border-color var(--dur-fast), background var(--dur-fast);
+}
+
+.logo:hover .logoMark { border-color: var(--signal); background: var(--signal-faint); }
+
+.logoName { color: var(--text); white-space: nowrap; }
+
+/* ── Desktop links ── */
 .navLinks {
-  display: flex;
-  gap: 2rem;
-  list-style: none;
-  margin: 0;
-  padding: 0;
+  display: none;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-full);
+  background: rgba(17, 17, 19, 0.6);
+}
+
+@media (min-width: 900px) {
+  .navLinks { display: flex; }
 }
 
 .navLink {
-  font-family: var(--font-body);
-  color: var(--text-secondary);
-  text-decoration: none;
-  font-size: var(--fs-sm);
-  font-weight: 400;
-  letter-spacing: 0.02em;
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-  cursor: pointer;
-  position: relative;
-  padding: 4px 0;
-}
-
-.navLink::after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 0;
-  height: 1px;
-  background: linear-gradient(90deg, rgba(0, 212, 255, 0.8) 0%, rgba(167, 139, 250, 0.6) 100%);
-  transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.navLink:hover {
-  color: var(--text-primary);
-}
-
-.navLink:hover::after {
-  width: 100%;
-}
-
-.navCta {
   display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 12px 20px;
-  border: 1px solid var(--border-default, rgba(255, 255, 255, 0.12));
-  border-radius: var(--r-sm);
-  background: rgba(0, 212, 255, 0.04);
-  color: var(--text-primary);
-  font-family: var(--font-body);
-  font-size: var(--fs-sm);
-  font-weight: 500;
-  text-decoration: none;
-  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-  backdrop-filter: blur(10px);
-  box-shadow:
-    0 0 20px rgba(0, 212, 255, 0.05),
-    inset 0 0 20px rgba(0, 212, 255, 0.02);
+  padding: 0.4rem 0.9rem;
+  border-radius: var(--r-full);
+  font-size: var(--fs-xs);
+  color: var(--text-2);
+  transition: color var(--dur-fast), background var(--dur-fast);
 }
 
-.navCta:hover {
-  border-color: rgba(0, 212, 255, 0.6);
-  color: var(--accent);
-  background: rgba(0, 212, 255, 0.08);
-  box-shadow:
-    0 0 30px rgba(0, 212, 255, 0.15),
-    0 0 60px rgba(0, 212, 255, 0.1),
-    inset 0 0 30px rgba(0, 212, 255, 0.05);
-  transform: translateY(-2px);
+.navLink:hover { color: var(--text); }
+
+.navLink.active { color: var(--text); background: var(--bg-hover); }
+
+.actions { display: flex; align-items: center; gap: var(--space-2); }
+
+.navCta { min-height: 40px; padding-inline: 1.1rem; font-size: var(--fs-xs); }
+
+@media (max-width: 899px) {
+  .actions > .navCta { display: none; }
 }
 
-.menuToggle {
-  display: none;
-  background: none;
-  border: none;
-  font-size: var(--fs-xl);
-  color: var(--text-primary);
-  cursor: pointer;
-}
-
-.sidebar {
-  position: fixed;
-  top: 0;
-  right: -100%;
-  width: min(85%, 320px);
-  height: 100vh;
-  height: 100dvh; /* iOS: 100vh overshoots the visible viewport */
-  background: rgba(10, 14, 20, 0.95);
-  backdrop-filter: blur(24px) saturate(180%);
-  border-left: 1px solid rgba(0, 212, 255, 0.15);
-  box-shadow:
-    -10px 0 40px rgba(0, 0, 0, 0.5),
-    -10px 0 80px rgba(0, 212, 255, 0.05);
-  transition: right 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-  z-index: 101;
-}
-
-.sidebarOpen {
-  right: 0;
-}
-
-.sidebarLinks {
-  list-style: none;
-  padding: 5rem 1.75rem 2rem;
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-}
-
-.sidebarLink {
-  color: var(--text-secondary);
-  text-decoration: none;
-  font-family: var(--font-body);
-  font-size: var(--fs-base);
-  font-weight: 400;
-  letter-spacing: 0.02em;
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-  position: relative;
-  padding: 8px 0;
-}
-
-.sidebarLink::after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 0;
-  height: 1px;
-  background: linear-gradient(90deg, rgba(0, 212, 255, 0.8) 0%, rgba(167, 139, 250, 0.6) 100%);
-  transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.sidebarLink:hover {
-  color: var(--text-primary);
-  transform: translateX(4px);
-}
-
-.sidebarLink:hover::after {
-  width: 100%;
-}
-
-.sidebarCta {
-  display: inline-flex;
-  margin-top: 1rem;
-  padding: 14px 24px;
-  border: 1px solid rgba(0, 212, 255, 0.3);
-  border-radius: var(--r-sm);
-  background: rgba(0, 212, 255, 0.08);
-  color: var(--text-primary);
-  text-decoration: none;
-  font-family: var(--font-body);
-  font-size: var(--fs-sm);
-  font-weight: 500;
-  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-  backdrop-filter: blur(10px);
-  box-shadow:
-    0 0 20px rgba(0, 212, 255, 0.1),
-    inset 0 0 20px rgba(0, 212, 255, 0.03);
-}
-
-.sidebarCta:hover {
-  border-color: rgba(0, 212, 255, 0.6);
-  background: rgba(0, 212, 255, 0.12);
-  box-shadow:
-    0 0 30px rgba(0, 212, 255, 0.2),
-    0 0 60px rgba(0, 212, 255, 0.15);
-  transform: translateY(-2px);
-}
-
-/* ── Active section (scroll spy) ──────────────────────────────────────── */
-/* There was previously no active state at all — only hover underlines. */
-.navLink.active,
-.sidebarLink.active {
-  color: var(--text-primary);
-}
-
-.navLink.active::after {
-  width: 100%;
-  opacity: 1;
-}
-
-.sidebarLink.active {
-  border-left: 2px solid var(--accent);
-  padding-left: var(--space-3);
-}
-
-/* ── Drawer backdrop ──────────────────────────────────────────────────── */
-.backdrop {
-  position: fixed;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.6);
-  backdrop-filter: blur(2px);
-  z-index: 100;
-  animation: navBackdropIn var(--dur-base) var(--ease-out);
-}
-
-@keyframes navBackdropIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-.menuIcon {
-  display: inline-block;
-  line-height: 1;
-}
-
-/* ── Responsive switch ────────────────────────────────────────────────── */
-/* Mobile-first, and a single 1024 boundary. The previous pair was
-   `max-width: 1024px` / `min-width: 1025px`, a 1px dead zone, and it was
-   duplicated by a JS `innerWidth <= 1024` check that caused a first-paint
-   flash of the desktop nav on phones. */
-.desktopNav {
-  display: none;
-}
-
+/* ── Mobile toggle ── */
 .menuToggle {
   display: grid;
   place-items: center;
-  min-width: 44px;
-  min-height: 44px;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--r-full);
+  border: 1px solid var(--line-strong);
 }
 
-@media (min-width: 1024px) {
-  .desktopNav {
-    display: flex;
-    align-items: center;
-    gap: var(--space-6);
-  }
+@media (min-width: 900px) {
+  .menuToggle { display: none; }
+}
 
-  .menuToggle,
-  .sidebar,
-  .backdrop {
-    display: none;
-  }
+.burger { position: relative; width: 16px; height: 10px; }
+
+.burger span {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 1.5px;
+  background: var(--text);
+  transition: transform var(--dur-base) var(--ease-out), top var(--dur-base) var(--ease-out);
+}
+
+.burger span:first-child { top: 0; }
+.burger span:last-child { top: 8.5px; }
+.burgerOpen span:first-child { top: 4.25px; transform: rotate(45deg); }
+.burgerOpen span:last-child { top: 4.25px; transform: rotate(-45deg); }
+
+/* ── Drawer ── */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: rgba(0, 0, 0, 0.55);
+}
+
+.drawer {
+  position: fixed;
+  top: var(--nav-h);
+  left: 0;
+  right: 0;
+  padding: var(--space-6) var(--gutter) var(--space-8);
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+  transform: translateY(-8px);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--dur-base) var(--ease-out),
+    transform var(--dur-base) var(--ease-out),
+    visibility var(--dur-base);
+}
+
+.drawerOpen { opacity: 1; transform: none; visibility: visible; }
+
+.drawerLinks { display: grid; margin-bottom: var(--space-6); }
+
+.drawerLink {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-4);
+  padding: var(--space-4) 0;
+  border-bottom: 1px solid var(--line);
+  font-size: var(--fs-2xl);
+  font-weight: 500;
+  letter-spacing: var(--tracking-heading);
+}
+
+.drawerLink.active { color: var(--signal); }
+
+.linkIndex {
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono);
+  color: var(--text-3);
+}
+
+.drawerCta { width: 100%; }
+
+.drawerNote {
+  margin-top: var(--space-3);
+  text-align: center;
+  font-size: var(--fs-xs);
+  color: var(--text-3);
+}
+
+@media (min-width: 900px) {
+  .drawer, .backdrop { display: none; }
 }

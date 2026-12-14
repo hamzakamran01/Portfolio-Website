@@ -1,91 +1,52 @@
 .header {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  gap: var(--space-4);
+  display: grid;
+  gap: var(--space-6);
   margin-bottom: clamp(3rem, 6vw, 5rem);
-  /* A column flex container sizes children to their content, so a wide child
-     overflows rather than shrinking. This bounds them all. */
-  max-width: 100%;
-  min-width: 0;
 }
 
-.header > * {
-  max-width: 100%;
-  min-width: 0;
-}
-
-/* ── Eyebrow pill ─────────────────────────────────────────────────────── */
-.eyebrow {
-  display: inline-flex;
+.label {
+  display: flex;
   align-items: center;
-  gap: var(--space-2);
-  padding: var(--space-2) var(--space-4);
-  background: var(--accent-dim);
-  border: 1px solid rgba(0, 212, 255, 0.2);
-  border-radius: var(--r-full);
+  gap: var(--space-3);
   font-family: var(--font-mono);
-  font-size: var(--fs-xs);
-  font-weight: 600;
-  letter-spacing: 0.18em;
+  font-size: var(--fs-mono);
+  letter-spacing: var(--tracking-mono);
   text-transform: uppercase;
-  color: var(--accent);
-  backdrop-filter: blur(8px);
+  color: var(--text-3);
 }
 
-.eyebrowDot {
-  width: 6px;
-  height: 6px;
-  border-radius: var(--r-full);
-  background: var(--accent);
-  box-shadow: 0 0 8px var(--accent);
-  animation: eyebrowPulse 2.4s ease-in-out infinite;
-}
+.index { color: var(--signal); }
 
-@keyframes eyebrowPulse {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.4; transform: scale(0.7); }
-}
-
-/* ── Title ────────────────────────────────────────────────────────────── */
-.title {
-  font-family: var(--font-display);
-  /* Was var(--fs-3xl). Its floor is 2.25rem, and a single long uppercase word
-     in Syne at 36px ("RECOGNITION") is wider than the content box of a 360px
-     phone once --gutter takes its 20px a side — so "RECOGNITION & LEADERSHIP"
-     ran past the container and was clipped by .section's overflow: hidden.
-     Same 3.25rem ceiling as before; this one keeps falling below 480px. */
-  font-size: clamp(1.75rem, 1.1rem + 3.2vw, 3.25rem);
-  font-weight: 800;
-  line-height: 1.15;
-  letter-spacing: 0.01em;
-  text-transform: uppercase;
-  margin: 0;
-  background: linear-gradient(180deg, #ffffff 0%, var(--text-secondary) 140%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  /* 20ch alone is ~2x a phone's content box, so it never actually constrained
-     anything on mobile. Cap against the container as well. */
-  max-width: min(20ch, 100%);
-  /* Last-resort guarantee: no title can push past its column at any width. */
-  overflow-wrap: break-word;
-  text-wrap: balance;
-}
-
-/* ── Accent rule ──────────────────────────────────────────────────────── */
 .rule {
-  width: clamp(80px, 12vw, 150px);
-  height: 2px;
-  border-radius: var(--r-full);
-  background: linear-gradient(90deg, transparent, var(--accent), var(--accent-2), transparent);
+  width: 2.5rem;
+  height: 1px;
+  background: var(--line-strong);
 }
 
-.subtitle {
-  max-width: 62ch;
-  font-size: var(--fs-base);
-  line-height: 1.75;
-  color: var(--text-secondary);
-  margin: 0;
+.body {
+  display: grid;
+  gap: var(--space-5);
+  align-items: end;
+}
+
+@media (min-width: 1024px) {
+  .body { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: var(--space-10); }
+}
+
+.title {
+  font-size: var(--fs-3xl);
+  font-weight: 500;
+  line-height: var(--lh-heading);
+  letter-spacing: var(--tracking-display);
+  color: var(--text);
+  max-width: 18ch;
+}
+
+.side { display: grid; gap: var(--space-4); justify-items: start; }
+
+.intro {
+  font-size: var(--fs-lg);
+  line-height: 1.5;
+  color: var(--text-2);
+  max-width: 44ch;
 }

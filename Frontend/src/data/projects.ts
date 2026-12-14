@@ -1,10 +1,10 @@
 // ============================================================================
-// PROJECTS DATA - Enhanced enterprise-level project showcase
+// PROJECTS DATA — real work only. Every metric here must be one Hamza can
+// source if a client asks. Projects without real screenshots use an empty url
+// and get a typographic cover (components/Projects/ProjectCover).
 // ============================================================================
 
 import { Project } from '../types';
-import React from 'react';
-import { FaChartLine, FaShieldAlt, FaUsers, FaRocket, FaClock, FaAward } from 'react-icons/fa';
 
 /**
  * All portfolio projects with comprehensive data
@@ -12,6 +12,8 @@ import { FaChartLine, FaShieldAlt, FaUsers, FaRocket, FaClock, FaAward } from 'r
 export const projects: Project[] = [
   {
     id: 'ai-health-dost',
+    client: 'Health-tech product · Pakistan',
+    result: 'Turns scattered paper records into one queryable health memory, in Urdu or English.',
     title: 'AI HealthDost',
     subtitle: 'AI-Powered Personal Health Memory Platform',
     tagline: 'Your Complete Health History, One AI Away',
@@ -30,11 +32,11 @@ export const projects: Project[] = [
 
     images: {
       thumbnail: {
-        url: 'https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?q=80&w=2000&auto=format&fit=crop',
+        url: '/assets/AI HealthDost/home.png',
         alt: 'AI HealthDost Platform',
       },
       hero: {
-        url: 'https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?q=80&w=2000&auto=format&fit=crop',
+        url: '/assets/AI HealthDost/home.png',
         alt: 'AI HealthDost - Personal Health Memory Platform',
         caption: 'AI-powered health intelligence platform for Pakistani patients',
       },
@@ -77,9 +79,9 @@ export const projects: Project[] = [
     },
 
     stats: [
-      { label: 'Document Types', value: '15+', icon: React.createElement(FaRocket), color: '#10B981' },
-      { label: 'AI Queries', value: 'NL', icon: React.createElement(FaUsers), color: '#00E7FF' },
-      { label: 'Languages', value: 'UR+EN', icon: React.createElement(FaShieldAlt), color: '#8B5CF6' },
+      { label: 'Document types parsed', value: '15+' },
+      { label: 'Query languages', value: 'Urdu + EN' },
+      { label: 'Concept to live', value: '4 mo' },
     ],
 
     features: [
@@ -103,8 +105,10 @@ export const projects: Project[] = [
 
   {
     id: 'digiqms',
+    client: 'Multi-branch service operations',
+    result: '45% lower average wait time across 5,000+ daily tokens at 99.99% uptime.',
     title: 'DigiQMS',
-    subtitle: 'AI-Powered Enterprise Queue Intelligence & Analytics',
+    subtitle: 'AI-Powered Queue Intelligence & Analytics',
     tagline: 'Intelligent Queues. Predictive Operations. Real-Time Insight.',
     description: 'AI-powered digital queueing platform with intelligent analytics, behavioral insights, and automated service optimization for enterprise operations.',
     longDescription: 'DigiQMS AI is an enterprise-grade, AI-powered queue management system. It automates token generation and uses intelligent data analytics to surface patterns, predict bottlenecks, and recommend operational improvements.',
@@ -174,9 +178,9 @@ export const projects: Project[] = [
     },
 
     stats: [
-      { label: 'Wait Time Reduction', value: '45%', icon: React.createElement(FaChartLine), color: '#10B981' },
-      { label: 'Daily Tokens', value: '5k+', icon: React.createElement(FaUsers), color: '#00E7FF' },
-      { label: 'System Uptime', value: '99.99%', icon: React.createElement(FaShieldAlt), color: '#8B5CF6' },
+      { label: 'Lower average wait', value: '45%' },
+      { label: 'Tokens served daily', value: '5k+' },
+      { label: 'Uptime', value: '99.99%' },
     ],
 
     features: [
@@ -199,10 +203,12 @@ export const projects: Project[] = [
 
   {
     id: 'united-by-art',
+    client: 'US founder · Creative marketplace',
+    result: '200+ beta users and 50+ communities on an MVP built from a founder’s idea.',
     title: 'United by Art',
-    subtitle: 'US Client · Enterprise Creative Networking Platform',
+    subtitle: 'Creative Networking Platform & Talent Marketplace',
     tagline: 'Connecting Creatives, Amplifying Talent',
-    description: 'US client MVP: enterprise-grade networking platform for artists with communities, collaborations, and a secure talent marketplace.',
+    description: 'US client MVP: a networking platform for artists with communities, collaborations, and a secure talent marketplace.',
     longDescription: 'United by Art is a sophisticated networking ecosystem built for a US-based client in the creative industry—facilitating collaboration, portfolio showcases, and trusted service exchange at scale.',
     overview: 'Delivered for a US client, United by Art bridges creative professionals with collaboration tools, community building, and monetization. The platform combines social networking with a secure marketplace so artists can showcase work, connect with peers, and grow their businesses.',
     challenge: 'Creative professionals lacked a dedicated platform that combined networking, collaboration tools, and a trusted marketplace for services. Existing solutions were either too generic or lacked the community features artists needed to thrive.',
@@ -270,9 +276,9 @@ export const projects: Project[] = [
     },
 
     stats: [
-      { label: 'Beta Users', value: '200+', icon: React.createElement(FaUsers), color: '#00E7FF' },
-      { label: 'Communities', value: '50+', icon: React.createElement(FaRocket), color: '#F59E0B' },
-      { label: 'Marketplace Tx', value: 'Secure', icon: React.createElement(FaShieldAlt), color: '#10B981' },
+      { label: 'Beta users onboarded', value: '200+' },
+      { label: 'Communities formed', value: '50+' },
+      { label: 'Build time', value: '8 mo' },
     ],
 
     features: [
@@ -295,7 +301,9 @@ export const projects: Project[] = [
 
   // ── New AI/Tech Projects (Innovation Lab) ──────────────────────────
   {
-    id: 'gigledger',
+    id: 'earnsight',
+    client: 'Fintech product',
+    result: 'Flags missing payments and fee spikes across a gig worker’s income sources.',
     title: 'EarnSight',
     subtitle: 'Intelligent Income Intelligence for the Gig Economy',
     tagline: 'Financial Clarity for the Invisible Workforce',
@@ -314,16 +322,16 @@ export const projects: Project[] = [
 
     images: {
       thumbnail: {
-        url: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=2000&auto=format&fit=crop',
+        url: '',
         alt: 'EarnSight financial analytics and income intelligence dashboard',
       },
       hero: {
-        url: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=2000&auto=format&fit=crop',
+        url: '',
         alt: 'EarnSight - Income Intelligence Platform',
       },
       screenshots: [
         {
-          url: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=2000&auto=format&fit=crop',
+          url: '',
           alt: 'EarnSight Analytics',
           caption: 'Real-time income analytics and anomaly detection dashboard',
         },
@@ -336,9 +344,8 @@ export const projects: Project[] = [
     },
 
     stats: [
-      { label: 'Anomaly Engine', value: 'ML', icon: React.createElement(FaChartLine), color: '#10B981' },
-      { label: 'Income Sources', value: '4+', icon: React.createElement(FaUsers), color: '#00E7FF' },
-      { label: 'Risk Alerts', value: 'Auto', icon: React.createElement(FaShieldAlt), color: '#F59E0B' },
+      { label: 'Income sources unified', value: '4+' },
+      { label: 'Build year', value: '2026' },
     ],
 
     features: [
@@ -352,12 +359,14 @@ export const projects: Project[] = [
     isFeatured: false,
     isMajor: false,
     isNDA: false,
-    order: 5,
+    order: 6,
     createdAt: '2026-01-01',
   },
 
   {
-    id: 'haqyab',
+    id: 'legalbridge-ai',
+    client: 'Legal-access product',
+    result: 'Multi-agent pipeline that drafts the right legal document from a plain-language problem.',
     title: 'LegalBridge AI',
     subtitle: 'Agentic Legal Access for Every Pakistani',
     tagline: 'The Law, Working for the People',
@@ -376,16 +385,16 @@ export const projects: Project[] = [
 
     images: {
       thumbnail: {
-        url: 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=2000&auto=format&fit=crop',
+        url: '',
         alt: 'LegalBridge AI agentic legal workspace and document intelligence',
       },
       hero: {
-        url: 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=2000&auto=format&fit=crop',
+        url: '',
         alt: 'LegalBridge AI - Agentic Legal Access Platform',
       },
       screenshots: [
         {
-          url: 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=2000&auto=format&fit=crop',
+          url: '',
           alt: 'LegalBridge AI Legal Pipeline',
           caption: 'Multi-agent pipeline for legal document generation',
         },
@@ -398,9 +407,8 @@ export const projects: Project[] = [
     },
 
     stats: [
-      { label: 'AI Agents', value: 'Multi', icon: React.createElement(FaRocket), color: '#8B5CF6' },
-      { label: 'Bilingual NLP', value: 'EN+UR', icon: React.createElement(FaUsers), color: '#00E7FF' },
-      { label: 'Statute RAG', value: 'pgvector', icon: React.createElement(FaShieldAlt), color: '#10B981' },
+      { label: 'Built in', value: '3 wks' },
+      { label: 'Languages', value: 'Urdu + EN' },
     ],
 
     features: [
@@ -414,12 +422,14 @@ export const projects: Project[] = [
     isFeatured: false,
     isMajor: false,
     isNDA: false,
-    order: 9,
+    order: 5,
     createdAt: '2026-02-01',
   },
 
   {
-    id: 'rxflow',
+    id: 'medconnect-rx',
+    client: 'US pharmacy company',
+    result: 'HIPAA-grade pharmacy commerce: encrypted records, audit trails, live in 4 months.',
     title: 'MedConnect Rx',
     subtitle: 'HIPAA-Compliant Pharmacy Commerce Platform',
     tagline: 'Where Healthcare Meets Secure Commerce',
@@ -460,9 +470,8 @@ export const projects: Project[] = [
     },
 
     stats: [
-      { label: 'Compliance', value: 'HIPAA', icon: React.createElement(FaShieldAlt), color: '#10B981' },
-      { label: 'Encryption', value: 'AWS KMS', icon: React.createElement(FaShieldAlt), color: '#00E7FF' },
-      { label: 'Delivery', value: '4 Mo', icon: React.createElement(FaClock), color: '#8B5CF6' },
+      { label: 'Compliance standard', value: 'HIPAA' },
+      { label: 'Concept to live', value: '4 mo' },
     ],
 
     features: [
@@ -482,6 +491,8 @@ export const projects: Project[] = [
 
   {
     id: 'zaaric',
+    client: 'Zaaric (my studio)',
+    result: 'Animated studio site that holds a 95+ Lighthouse score.',
     title: 'ZAARIC',
     subtitle: 'Modern Tech Agency Website',
     tagline: 'Where Innovation Meets Design',
@@ -522,9 +533,8 @@ export const projects: Project[] = [
     },
 
     stats: [
-      { label: 'Lighthouse', value: '95+', icon: React.createElement(FaAward), color: '#10B981' },
-      { label: 'Motion', value: 'GSAP', icon: React.createElement(FaRocket), color: '#00E7FF' },
-      { label: 'Delivery', value: '3 Mo', icon: React.createElement(FaClock), color: '#8B5CF6' },
+      { label: 'Lighthouse score', value: '95+' },
+      { label: 'Build time', value: '3 mo' },
     ],
 
     features: [
@@ -539,16 +549,18 @@ export const projects: Project[] = [
     isFeatured: false,
     isMajor: false,
     isNDA: false,
-    order: 7,
+    order: 9,
     createdAt: '2024-01-01',
   },
 
   {
     id: 'cleanpro-crm',
+    client: 'US cleaning companies',
+    result: '80% less time per proposal and 40% more closed deals via automated follow-up.',
     title: 'CleanPro CRM',
     subtitle: 'Automated Proposal & Follow-up System for US Cleaning Companies',
     tagline: 'Win More Jobs. Automate Follow-ups. Scale Your Business.',
-    description: 'Enterprise-grade CRM platform with AI-powered proposal generation and automated follow-up workflows specifically designed for US cleaning companies.',
+    description: 'CRM platform with AI-powered proposal generation and automated follow-up workflows specifically designed for US cleaning companies.',
     longDescription: 'CleanPro CRM is a comprehensive business automation platform built for US cleaning companies to streamline their entire sales pipeline—from initial lead capture to automated proposal generation, intelligent follow-up scheduling, and client relationship management.',
     overview: 'The cleaning industry in the US operates on thin margins and high competition. CleanPro CRM addresses this by automating the most time-consuming parts of the sales process: creating professional proposals, scheduling follow-ups, and managing client communications. The platform uses AI to generate customized proposals based on client requirements and automatically schedules follow-up sequences to maximize conversion rates.',
     challenge: 'US cleaning companies struggle with manual proposal creation, inconsistent follow-up processes, and fragmented client management. Small business owners spend hours on administrative tasks instead of growing their business, leading to lost opportunities and inefficient operations.',
@@ -563,17 +575,17 @@ export const projects: Project[] = [
 
     images: {
       thumbnail: {
-        url: 'https://images.unsplash.com/photo-1556761175-5973dc0f32e7?q=80&w=2000&auto=format&fit=crop',
+        url: '',
         alt: 'CleanPro CRM Dashboard',
       },
       hero: {
-        url: 'https://images.unsplash.com/photo-1556761175-5973dc0f32e7?q=80&w=2000&auto=format&fit=crop',
+        url: '',
         alt: 'CleanPro CRM - Automated Proposal System',
-        caption: 'Enterprise CRM for US cleaning companies',
+        caption: 'CRM for US cleaning companies',
       },
       screenshots: [
         {
-          url: 'https://images.unsplash.com/photo-1556761175-5973dc0f32e7?q=80&w=2000&auto=format&fit=crop',
+          url: '',
           alt: 'CRM Dashboard',
           caption: 'Comprehensive sales pipeline dashboard',
         },
@@ -586,9 +598,9 @@ export const projects: Project[] = [
     },
 
     stats: [
-      { label: 'Proposal Time', value: '-80%', icon: React.createElement(FaClock), color: '#10B981' },
-      { label: 'Follow-up Rate', value: '+95%', icon: React.createElement(FaChartLine), color: '#00E7FF' },
-      { label: 'Close Rate', value: '+40%', icon: React.createElement(FaRocket), color: '#8B5CF6' },
+      { label: 'Less time per proposal', value: '-80%' },
+      { label: 'Follow-up consistency', value: '+95%' },
+      { label: 'More deals closed', value: '+40%' },
     ],
 
     features: [
@@ -611,6 +623,8 @@ export const projects: Project[] = [
 
   {
     id: 'padel-3d-ecommerce',
+    client: 'Sports e-commerce brand',
+    result: '2.5x time on product pages with an interactive 3D configurator.',
     title: 'Custom 3D Padel Website',
     subtitle: 'Immersive 3D E-Commerce for Padel Rackets',
     tagline: 'Experience Your Gear Before You Buy',
@@ -652,9 +666,9 @@ export const projects: Project[] = [
     },
 
     stats: [
-      { label: 'Engagement', value: '+60%', icon: React.createElement(FaUsers), color: '#00E7FF' },
-      { label: 'Return Rate', value: '-35%', icon: React.createElement(FaShieldAlt), color: '#10B981' },
-      { label: 'Page Time', value: '2.5x', icon: React.createElement(FaClock), color: '#8B5CF6' },
+      { label: 'Engagement', value: '+60%' },
+      { label: 'Fewer returns', value: '-35%' },
+      { label: 'Time on product page', value: '2.5x' },
     ],
 
     features: [
@@ -671,12 +685,14 @@ export const projects: Project[] = [
     isFeatured: false,
     isMajor: false,
     isNDA: false,
-    order: 6,
+    order: 8,
     createdAt: '2025-04-01',
   },
 
   {
     id: 'career-ai',
+    client: 'Career-guidance product',
+    result: '85% match accuracy against 900+ O*NET occupation profiles.',
     title: 'CareerPath AI',
     subtitle: 'AI-Powered Career Recommendation Platform',
     tagline: 'Discover Your Ideal Career Path with AI',
@@ -695,17 +711,17 @@ export const projects: Project[] = [
 
     images: {
       thumbnail: {
-        url: 'https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?q=80&w=2000&auto=format&fit=crop',
+        url: '',
         alt: 'CareerPath AI Platform',
       },
       hero: {
-        url: 'https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?q=80&w=2000&auto=format&fit=crop',
+        url: '',
         alt: 'CareerPath AI - Career Recommendation System',
         caption: 'AI-powered career intelligence platform',
       },
       screenshots: [
         {
-          url: 'https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?q=80&w=2000&auto=format&fit=crop',
+          url: '',
           alt: 'Career Assessment Interface',
           caption: 'Intuitive career assessment and recommendation flow',
         },
@@ -718,9 +734,8 @@ export const projects: Project[] = [
     },
 
     stats: [
-      { label: 'Occupations', value: '900+', icon: React.createElement(FaUsers), color: '#00E7FF' },
-      { label: 'Accuracy', value: '85%', icon: React.createElement(FaAward), color: '#10B981' },
-      { label: 'ML Models', value: 'Hybrid', icon: React.createElement(FaChartLine), color: '#8B5CF6' },
+      { label: 'Occupation profiles', value: '900+' },
+      { label: 'Match accuracy', value: '85%' },
     ],
 
     features: [
@@ -737,7 +752,7 @@ export const projects: Project[] = [
     isFeatured: false,
     isMajor: false,
     isNDA: false,
-    order: 8,
+    order: 7,
     createdAt: '2025-05-01',
   },
 ];
@@ -756,12 +771,23 @@ export const getFeaturedProjects = (): Project[] => {
   return projects.filter((p) => p.isFeatured).sort((a, b) => a.order - b.order);
 };
 
+/** Old ids still resolve, so links already shared keep working. */
+const LEGACY_IDS: Record<string, string> = {
+  gigledger: 'earnsight',
+  haqyab: 'legalbridge-ai',
+  rxflow: 'medconnect-rx',
+};
+
 /**
- * Get project by ID
+ * Get project by id (slug), accepting legacy ids
  */
 export const getProjectById = (id: string): Project | undefined => {
-  return projects.find((p) => p.id === id);
+  const slug = LEGACY_IDS[id] ?? id;
+  return projects.find((p) => p.id === slug);
 };
+
+/** Canonical case-study URL. */
+export const projectHref = (id: string): string => `/work/${id}`;
 
 /**
  * Get projects by category

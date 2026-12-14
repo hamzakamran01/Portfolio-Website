@@ -1,10 +1,10 @@
 {
-  "name": "Hamza Kamran — AI Engineer & Founder",
+  "name": "Hamza Kamran — AI Engineer",
   "short_name": "Hamza Kamran",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#08090C",
-  "theme_color": "#08090C",
+  "background_color": "#0B0B0C",
+  "theme_color": "#0B0B0C",
   "icons": [
     { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
   ]

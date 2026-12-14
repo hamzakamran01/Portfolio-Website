@@ -1,7 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="HK">
-  <rect width="64" height="64" rx="14" fill="#08090C"/>
-  <rect x="0.75" y="0.75" width="62.5" height="62.5" rx="13.25" fill="none" stroke="#00D4FF" stroke-opacity="0.35" stroke-width="1.5"/>
-  <text x="32" y="43" text-anchor="middle"
-        font-family="Syne, Inter, system-ui, sans-serif" font-size="28" font-weight="800"
-        letter-spacing="-1" fill="#00D4FF">HK</text>
+  <rect width="64" height="64" rx="14" fill="#0B0B0C"/>
+  <rect x="0.75" y="0.75" width="62.5" height="62.5" rx="13.25" fill="none" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="1.5"/>
+  <text x="29" y="41" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="22" font-weight="500" fill="#F3F2EE">HK</text>
+  <circle cx="51" cy="14" r="5" fill="#C9F25F"/>
 </svg>

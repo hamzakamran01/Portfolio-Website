@@ -1,14 +1,29 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
+import type { Plugin } from 'vite'
 import { fileURLToPath } from 'url'
 import { dirname, resolve } from 'path'
 
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = dirname(__filename)
 
+/** Serve /work/<slug> from the case-study entry in dev and preview, mirroring
+ *  the Vercel rewrite in vercel.json. */
+const caseStudyRoutes = (): Plugin => {
+  const rewrite = (req: { url?: string }, _res: unknown, next: () => void) => {
+    if (req.url && /^\/work\/[^/?#]+\/?(\?.*)?$/.test(req.url)) req.url = '/project-detail.html'
+    next()
+  }
+  return {
+    name: 'case-study-routes',
+    configureServer: server => { server.middlewares.use(rewrite) },
+    configurePreviewServer: server => { server.middlewares.use(rewrite) },
+  }
+}
+
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), caseStudyRoutes()],
   resolve: {
     alias: {
       '@': resolve(__dirname, './src'),
@@ -17,7 +32,6 @@ export default defineConfig({
   server: {
     port: 5173,
     host: true,
-    open: true,
     hmr: {
       overlay: true,
     },
@@ -34,18 +48,11 @@ export default defineConfig({
         'project-detail': resolve(__dirname, 'project-detail.html'),
       },
       output: {
-        // Function form: the object form hoisted React into the three chunk
-        // (because @react-three/fiber depends on React) and emitted an empty
-        // react-vendor. Order matters — react is matched before three.
+        // React gets its own long-cached vendor chunk.
         manualChunks(id) {
-          // Vite's __vitePreload helper is not in node_modules. Left unassigned,
-          // Rollup parked it inside three-vendor, which made the 866 kB three
-          // chunk a STATIC dependency of the entry purely to borrow one helper
-          // function -- so it stayed modulepreloaded despite the lazy imports.
           if (id.includes('vite/preload-helper')) return 'react-vendor'
           if (!id.includes('node_modules')) return
           if (/node_modules\/(react|react-dom|scheduler)\//.test(id)) return 'react-vendor'
-          if (/node_modules\/(three|@react-three)\//.test(id)) return 'three-vendor'
         },
       },
     },

@@ -1,28 +1,74 @@
-import React from 'react';
-import "../../styles/footer.css";
+import { PROFILE } from '../../data/profile';
+import { useLocalTime } from '../../hooks/useLocalTime';
+import { track } from '../../lib/track';
+import styles from './Footer.module.css';
+
+const LINKS = [
+  { href: '/#work', label: 'Work' },
+  { href: '/#services', label: 'Services' },
+  { href: '/#process', label: 'Process' },
+  { href: '/#about', label: 'About' },
+  { href: '/#faq', label: 'FAQ' },
+];
 
 const Footer: React.FC = () => {
+  const time = useLocalTime(PROFILE.timezone);
   return (
-    <footer className="footer">
-      <div className="footer-content">
-        <div className="footer-brand">
-          <h3>Hamza Kamran</h3>
-          <p>Production AI systems for US & EU founders</p>
+    <footer className={styles.footer}>
+      <div className="container">
+        <div className={styles.top}>
+          <div className={styles.brand}>
+            <p className={styles.tagline}>
+              Production AI systems for <span className="em">US &amp; EU</span> startups.
+            </p>
+            <a
+              href={PROFILE.calendly}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-primary"
+              onClick={() => track('book_call_click', { location: 'footer' })}
+            >
+              Book a 30-min call <span className="arrow" aria-hidden="true">&#8599;</span>
+            </a>
+          </div>
+
+          <nav className={styles.cols} aria-label="Footer">
+            <div>
+              <p className="mono">Site</p>
+              <ul>
+                {LINKS.map(l => (
+                  <li key={l.href}>
+                    <a href={l.href}>{l.label}</a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <p className="mono">Elsewhere</p>
+              <ul>
+                <li><a href={PROFILE.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+                <li><a href={PROFILE.github} target="_blank" rel="noopener noreferrer">GitHub</a></li>
+                <li><a href={PROFILE.studioUrl} target="_blank" rel="noopener noreferrer">Zaaric</a></li>
+                <li>
+                  <a href={`mailto:${PROFILE.email}`} onClick={() => track('email_click', { location: 'footer' })}>
+                    Email
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </nav>
         </div>
-        <div className="footer-links">
-          <a href="#hero">Home</a>
-          <a href="#projects">Projects</a>
-          <a href="#about">About</a>
-          <a href="#skills">Skills</a>
-          <a href="#contact">Contact</a>
+
+        <p className={styles.wordmark} aria-hidden="true">
+          Hamza Kamran
+        </p>
+
+        <div className={styles.bottom}>
+          <span>&copy; {new Date().getFullYear()} Hamza Kamran</span>
+          <span>
+            Lahore · {time} PKT · {PROFILE.hours}
+          </span>
         </div>
-        <div className="footer-socials">
-          <a href="https://github.com/hamzakamran01" target="_blank" rel="noopener noreferrer">GitHub</a>
-          <a href="https://www.linkedin.com/in/hamza-kamran-7b1a85294/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        </div>
-      </div>
-      <div className="footer-bottom">
-        <p>&copy; 2026 Hamza Kamran. All rights reserved.</p>
       </div>
     </footer>
   );

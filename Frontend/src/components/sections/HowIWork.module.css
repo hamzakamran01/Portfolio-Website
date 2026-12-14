@@ -1,501 +1,228 @@
 .section {
-  position: relative;
-  max-width: none !important;
-  width: 100%;
-  padding: var(--section-y) var(--gutter);
-  overflow: hidden;
+  padding-block: var(--section-y);
+  border-top: 1px solid var(--line);
 }
 
-/* Ambient accent wash, matching the hero/projects treatment. */
-.glow {
-  position: absolute;
-  top: -10%;
-  left: 50%;
-  transform: translateX(-50%);
-  width: min(900px, 120%);
-  height: 480px;
-  pointer-events: none;
-  background: radial-gradient(
-    ellipse at center,
-    rgba(0, 212, 255, 0.07) 0%,
-    rgba(167, 139, 250, 0.04) 40%,
-    transparent 70%
-  );
-  filter: blur(40px);
-}
+/* ── Stepper ── */
+.stepper { position: relative; }
 
-.inner {
-  position: relative;
-  z-index: 1;
-  max-width: var(--container-content);
-  margin-inline: auto;
-}
-
-/* ══════════════════════════════════════════════════════════════════════ */
-/* STEPPER                                                                */
-/* ══════════════════════════════════════════════════════════════════════ */
-.stepper {
-  position: relative;
-  margin-bottom: var(--space-8);
-}
-
-/* Horizontal rail behind the nodes (desktop). */
 .rail {
   position: absolute;
-  top: 26px;
-  left: 16.6%;
-  right: 16.6%;
-  height: 2px;
-  background: var(--border-default);
-  border-radius: var(--r-full);
-  overflow: hidden;
+  left: 22px;
+  top: 22px;
+  bottom: 22px;
+  width: 1px;
+  background: var(--line-strong);
 }
 
 .railFill {
-  display: block;
-  width: var(--progress, 0%);
-  height: 100%;
-  background: linear-gradient(90deg, var(--accent), var(--accent-2));
-  box-shadow: 0 0 12px rgba(0, 212, 255, 0.5);
-  transition: width var(--dur-slow) var(--ease-out);
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: var(--progress);
+  background: var(--signal);
+  transition: height var(--dur-slow) var(--ease-out), width var(--dur-slow) var(--ease-out);
 }
 
 .tabs {
   position: relative;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: var(--space-4);
+  gap: var(--space-5);
+}
+
+@media (min-width: 900px) {
+  .rail { left: calc(100% / 6); right: calc(100% / 6); top: 22px; bottom: auto; width: auto; height: 1px; }
+  .railFill { inset: 0 auto 0 0; height: 100%; width: var(--progress); }
+  .tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4); }
 }
 
 .tab {
   display: flex;
-  flex-direction: column;
   align-items: center;
-  gap: var(--space-3);
-  padding: 0 var(--space-2);
-  text-align: center;
-  background: none;
-  border: none;
-  cursor: pointer;
-  color: inherit;
+  gap: var(--space-4);
+  text-align: left;
+  color: var(--text-2);
+  border-radius: var(--r-md);
 }
 
-/* ── Node ─────────────────────────────────────────────────────────────── */
+@media (min-width: 900px) {
+  .tab { flex-direction: column; text-align: center; gap: var(--space-3); }
+}
+
 .node {
   position: relative;
   display: grid;
   place-items: center;
-  width: 54px;
-  height: 54px;
-  border-radius: var(--r-full);
-  background: var(--bg-elevated);
-  border: 1px solid var(--border-default);
-  transition: border-color var(--dur-base) var(--ease-out),
-    background var(--dur-base) var(--ease-out),
-    box-shadow var(--dur-base) var(--ease-out);
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  background: var(--bg);
+  transition: border-color var(--dur-base), background var(--dur-base);
 }
 
-.nodeNum {
-  font-family: var(--font-mono);
-  font-size: var(--fs-sm);
-  font-weight: 700;
-  color: var(--text-tertiary);
-  transition: color var(--dur-base) var(--ease-out);
-}
+.nodeNum { font-family: var(--font-mono); font-size: var(--fs-mono); color: var(--text-3); }
 
-/* Animated ring that slides between nodes via framer-motion layoutId. */
 .nodeRing {
   position: absolute;
   inset: -5px;
-  border-radius: var(--r-full);
-  border: 2px solid var(--accent);
-  box-shadow: 0 0 18px rgba(0, 212, 255, 0.45), inset 0 0 12px rgba(0, 212, 255, 0.12);
+  border-radius: 50%;
+  border: 1px solid var(--signal);
 }
 
-.tabDone .node {
-  border-color: rgba(0, 212, 255, 0.4);
-  background: var(--accent-faint);
-}
+.tabActive .node { border-color: var(--signal); background: var(--signal-dim); }
+.tabActive .nodeNum, .tabDone .nodeNum { color: var(--signal); }
+.tabDone .node { border-color: rgba(201, 242, 95, 0.4); }
 
-.tabDone .nodeNum {
-  color: var(--accent);
-}
-
-.tabActive .node {
-  background: var(--accent-dim);
-  border-color: transparent;
-}
-
-.tabActive .nodeNum {
-  color: var(--accent);
-}
-
-.tab:hover .node {
-  border-color: var(--border-strong);
-}
-
-.tab:focus-visible {
-  outline: none;
-}
-
-.tab:focus-visible .node {
-  outline: 2px solid var(--accent);
-  outline-offset: 4px;
-}
-
-/* ── Tab label ────────────────────────────────────────────────────────── */
-.tabText {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
+.tabText { display: grid; gap: 2px; }
 
 .tabWeek {
   font-family: var(--font-mono);
-  font-size: var(--fs-xs);
-  letter-spacing: var(--tracking-wide);
+  font-size: var(--fs-mono);
+  letter-spacing: var(--tracking-mono);
   text-transform: uppercase;
-  color: var(--text-tertiary);
-  transition: color var(--dur-base) var(--ease-out);
+  color: var(--text-3);
 }
 
-.tabTitle {
-  font-family: var(--font-display);
-  font-size: var(--fs-sm);
-  font-weight: 600;
-  color: var(--text-secondary);
-  transition: color var(--dur-base) var(--ease-out);
-}
+.tabTitle { font-size: var(--fs-sm); font-weight: 500; color: var(--text-2); transition: color var(--dur-fast); }
+.tab:hover .tabTitle, .tabActive .tabTitle { color: var(--text); }
 
-.tabActive .tabWeek {
-  color: var(--accent);
-}
-
-.tabActive .tabTitle,
-.tab:hover .tabTitle {
-  color: var(--text-primary);
-}
-
-/* ══════════════════════════════════════════════════════════════════════ */
-/* ACTIVE PANEL                                                           */
-/* ══════════════════════════════════════════════════════════════════════ */
-.panelWrap {
-  margin-bottom: var(--space-12);
-}
+/* ── Panel ── */
+.panelWrap { margin-top: var(--space-8); min-height: 300px; }
 
 .panel {
   display: grid;
-  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
   gap: var(--space-8);
-  padding: clamp(1.5rem, 4vw, 2.5rem);
-  background: linear-gradient(145deg, var(--bg-surface) 0%, var(--bg-base) 100%);
-  border: 1px solid var(--border-subtle);
+  padding: clamp(1.5rem, 4vw, 3rem);
+  border: 1px solid var(--line);
   border-radius: var(--r-lg);
-  position: relative;
-  overflow: hidden;
+  background: var(--bg-raised);
 }
 
-/* Accent hairline along the top edge. */
-.panel::before {
-  content: '';
-  position: absolute;
-  inset-inline: 0;
-  top: 0;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, var(--accent), var(--accent-2), transparent);
-}
-
-.panelMain {
-  min-width: 0;
+@media (min-width: 900px) {
+  .panel { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: var(--space-10); }
 }
 
 .panelWeek {
-  display: inline-block;
   font-family: var(--font-mono);
-  font-size: var(--fs-xs);
-  letter-spacing: var(--tracking-widest);
+  font-size: var(--fs-mono);
+  letter-spacing: var(--tracking-mono);
   text-transform: uppercase;
-  color: var(--accent);
-  margin-bottom: var(--space-3);
+  color: var(--signal);
 }
 
 .panelTitle {
-  font-family: var(--font-display);
-  font-size: var(--fs-xl);
-  font-weight: 700;
-  color: var(--text-primary);
-  margin-bottom: var(--space-4);
+  margin-top: var(--space-3);
+  font-size: var(--fs-2xl);
+  font-weight: 500;
+  letter-spacing: var(--tracking-heading);
+  line-height: var(--lh-heading);
 }
 
-.panelBody {
-  font-size: var(--fs-base);
-  line-height: var(--lh-normal);
-  color: var(--text-secondary);
-  max-width: 58ch;
-  margin-bottom: var(--space-5);
-}
+.panelBody { margin-top: var(--space-4); color: var(--text-2); max-width: 56ch; }
 
 .output {
-  display: inline-flex;
-  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
   gap: var(--space-3);
-  padding: var(--space-3) var(--space-4);
-  background: var(--accent-faint);
-  border: 1px solid rgba(0, 212, 255, 0.18);
-  border-radius: var(--r-md);
+  align-items: baseline;
+  margin-top: var(--space-6);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--line);
 }
 
 .outputLabel {
   font-family: var(--font-mono);
-  font-size: var(--fs-xs);
-  letter-spacing: var(--tracking-wide);
+  font-size: var(--fs-mono);
+  letter-spacing: var(--tracking-mono);
   text-transform: uppercase;
-  color: var(--text-tertiary);
+  color: var(--text-3);
 }
 
-.outputValue {
-  font-size: var(--fs-sm);
-  font-weight: 600;
-  color: var(--text-primary);
-}
+.outputValue { color: var(--text); font-weight: 500; }
 
-/* ── Deliverables ─────────────────────────────────────────────────────── */
 .deliverables {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-  padding-left: var(--space-6);
-  border-left: 1px solid var(--border-subtle);
-  align-self: start;
+  display: grid;
+  align-content: start;
+  border-top: 1px solid var(--line);
+}
+
+@media (min-width: 900px) {
+  .deliverables { border-top: 0; border-left: 1px solid var(--line); padding-left: var(--space-8); }
 }
 
 .deliverable {
   display: flex;
   align-items: center;
   gap: var(--space-3);
+  padding: var(--space-4) 0;
+  border-bottom: 1px dashed var(--line);
   font-size: var(--fs-sm);
-  color: var(--text-secondary);
 }
 
 .check {
-  flex-shrink: 0;
-  width: 16px;
-  height: 16px;
-  border-radius: var(--r-full);
-  border: 1px solid var(--accent);
-  background: var(--accent-dim);
-  position: relative;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--signal);
 }
 
-.check::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  margin: auto;
-  width: 5px;
-  height: 5px;
-  border-radius: var(--r-full);
-  background: var(--accent);
-}
-
-/* ══════════════════════════════════════════════════════════════════════ */
-/* PRINCIPLES                                                             */
-/* ══════════════════════════════════════════════════════════════════════ */
-.principles {
-  padding-top: var(--space-10);
-  border-top: 1px solid var(--border-subtle);
-}
+/* ── Principles ── */
+.principles { margin-top: clamp(4rem, 8vw, 6rem); }
 
 .principlesHeading {
-  font-family: var(--font-display);
+  display: grid;
+  gap: var(--space-3);
   font-size: var(--fs-xl);
-  font-weight: 700;
-  color: var(--text-primary);
-  text-align: center;
+  font-weight: 500;
+  letter-spacing: var(--tracking-heading);
   margin-bottom: var(--space-8);
 }
 
-/* Fixed 2-up rather than auto-fit. With four items, auto-fit packed three
-   across on wide screens and orphaned the fourth on its own row, which read
-   as a layout accident. 2x2 is deliberate and balanced. */
 .principleList {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--space-5);
+  border-top: 1px solid var(--line);
 }
 
-@media (min-width: 720px) {
-  .principleList {
-    grid-template-columns: repeat(2, 1fr);
-  }
+@media (min-width: 768px) {
+  .principleList { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 1100px) {
+  .principleList { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 
 .principle {
-  position: relative;
-  padding: var(--space-6);
-  background: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--r-lg);
-  overflow: hidden;
-  transition: border-color var(--dur-base) var(--ease-out),
-    transform var(--dur-base) var(--ease-out);
+  padding: var(--space-6) var(--space-6) var(--space-6) 0;
+  border-bottom: 1px solid var(--line);
 }
 
-/* Corner accent that reveals on hover. */
-.principle::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  right: 0;
-  width: 64px;
-  height: 64px;
-  background: radial-gradient(circle at top right, rgba(0, 212, 255, 0.18), transparent 70%);
-  opacity: 0;
-  transition: opacity var(--dur-base) var(--ease-out);
+@media (min-width: 768px) {
+  .principle + .principle { padding-left: var(--space-6); border-left: 1px solid var(--line); }
 }
 
-.principle:hover {
-  border-color: rgba(0, 212, 255, 0.28);
-  transform: translateY(-4px);
+@media (min-width: 768px) and (max-width: 1099px) {
+  .principle:nth-child(3) { padding-left: 0; border-left: 0; }
 }
 
-.principle:hover::after {
-  opacity: 1;
-}
-
-.principleNum {
-  display: block;
-  font-family: var(--font-mono);
-  font-size: var(--fs-xs);
-  font-weight: 700;
-  letter-spacing: var(--tracking-widest);
-  color: var(--accent);
-  margin-bottom: var(--space-3);
-}
+.principleNum { font-family: var(--font-mono); font-size: var(--fs-mono); color: var(--signal); }
 
 .principleTitle {
-  font-family: var(--font-display);
-  font-size: var(--fs-base);
-  font-weight: 600;
-  color: var(--text-primary);
-  margin-bottom: var(--space-2);
+  margin-top: var(--space-4);
+  font-size: var(--fs-lg);
+  font-weight: 500;
+  letter-spacing: -0.01em;
 }
 
-.principleBody {
-  font-size: var(--fs-sm);
-  line-height: var(--lh-normal);
-  color: var(--text-secondary);
-}
+.principleBody { margin-top: var(--space-3); font-size: var(--fs-sm); color: var(--text-2); line-height: 1.55; }
 
-/* ══════════════════════════════════════════════════════════════════════ */
-/* CTA                                                                    */
-/* ══════════════════════════════════════════════════════════════════════ */
+/* ── CTA ── */
 .ctaRow {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: center;
-  gap: var(--space-4);
+  gap: var(--space-5);
   margin-top: var(--space-10);
 }
 
-.ctaLink {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  padding: var(--space-4) var(--space-6);
-  border: 1px solid rgba(0, 212, 255, 0.3);
-  background: var(--accent-faint);
-  border-radius: var(--r-md);
-  font-size: var(--fs-sm);
-  font-weight: 600;
-  color: var(--text-primary);
-  transition: border-color var(--dur-base) var(--ease-out),
-    background var(--dur-base) var(--ease-out),
-    color var(--dur-base) var(--ease-out);
-}
-
-.ctaLink:hover {
-  border-color: var(--accent);
-  background: var(--accent-dim);
-  color: var(--accent);
-}
-
-.ctaArrow {
-  display: inline-block;
-  transition: transform var(--dur-base) var(--ease-out);
-}
-
-.ctaLink:hover .ctaArrow {
-  transform: translate(3px, -3px);
-}
-
-.ctaNote {
-  font-family: var(--font-mono);
-  font-size: var(--fs-xs);
-  letter-spacing: var(--tracking-wide);
-  text-transform: uppercase;
-  color: var(--text-tertiary);
-}
-
-/* ══════════════════════════════════════════════════════════════════════ */
-/* RESPONSIVE                                                             */
-/* ══════════════════════════════════════════════════════════════════════ */
-@media (max-width: 860px) {
-  /* Panel stacks; the deliverables rail becomes a top border. */
-  .panel {
-    grid-template-columns: 1fr;
-    gap: var(--space-5);
-  }
-
-  .deliverables {
-    padding-left: 0;
-    padding-top: var(--space-5);
-    border-left: none;
-    border-top: 1px solid var(--border-subtle);
-  }
-}
-
-@media (max-width: 680px) {
-  /* Stepper goes vertical: the horizontal rail would collide with wrapped
-     labels, so it is replaced by a vertical rail down the node column. */
-  .tabs {
-    grid-template-columns: 1fr;
-    gap: var(--space-5);
-  }
-
-  .tab {
-    flex-direction: row;
-    align-items: center;
-    gap: var(--space-4);
-    text-align: left;
-    padding: 0;
-  }
-
-  .tabText {
-    align-items: flex-start;
-  }
-
-  /* Vertical rail down the node column. The same --progress value now drives
-     height instead of width. */
-  .rail {
-    top: 24px;
-    bottom: 24px;
-    left: 23px;
-    right: auto;
-    width: 2px;
-    height: auto;
-  }
-
-  .railFill {
-    width: 100%;
-    height: var(--progress, 0%);
-    background: linear-gradient(180deg, var(--accent), var(--accent-2));
-    transition: height var(--dur-slow) var(--ease-out);
-  }
-
-  .node {
-    width: 48px;
-    height: 48px;
-  }
-}
+.ctaNote { font-size: var(--fs-sm); color: var(--text-3); }

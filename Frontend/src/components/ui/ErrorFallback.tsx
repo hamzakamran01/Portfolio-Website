@@ -10,7 +10,7 @@ const ErrorFallback: React.FC<FallbackProps> = ({ resetErrorBoundary }) => (
     <h2>Something went wrong rendering this section.</h2>
     <p>
       The rest of the page still works. You can retry, or reach me directly at{' '}
-      <a href="mailto:services@zaaric-ai.com">services@zaaric-ai.com</a>.
+      <a href="mailto:hamzakamran843@gmail.com">hamzakamran843@gmail.com</a>.
     </p>
     <button type="button" onClick={resetErrorBoundary}>
       Retry

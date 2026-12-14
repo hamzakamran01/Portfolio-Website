@@ -1,70 +1,68 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Hash fragments (#about, #skills, ...) were previously listed as separate
-     <url> entries. Fragments are not independently indexable; real pages are. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://hamzakamran.tech/</loc>
-    <lastmod>2026-09-20</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://hamzakamran.tech/project-detail.html?id=ai-health-dost</loc>
-    <lastmod>2026-09-20</lastmod>
+    <loc>https://hamzakamran.tech/work/ai-health-dost</loc>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://hamzakamran.tech/project-detail.html?id=digiqms</loc>
-    <lastmod>2026-09-20</lastmod>
+    <loc>https://hamzakamran.tech/work/digiqms</loc>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://hamzakamran.tech/project-detail.html?id=united-by-art</loc>
-    <lastmod>2026-09-20</lastmod>
+    <loc>https://hamzakamran.tech/work/united-by-art</loc>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://hamzakamran.tech/project-detail.html?id=gigledger</loc>
-    <lastmod>2026-09-20</lastmod>
+    <loc>https://hamzakamran.tech/work/earnsight</loc>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://hamzakamran.tech/project-detail.html?id=haqyab</loc>
-    <lastmod>2026-09-20</lastmod>
+    <loc>https://hamzakamran.tech/work/legalbridge-ai</loc>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://hamzakamran.tech/project-detail.html?id=rxflow</loc>
-    <lastmod>2026-09-20</lastmod>
+    <loc>https://hamzakamran.tech/work/medconnect-rx</loc>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://hamzakamran.tech/project-detail.html?id=zaaric</loc>
-    <lastmod>2026-09-20</lastmod>
+    <loc>https://hamzakamran.tech/work/zaaric</loc>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://hamzakamran.tech/project-detail.html?id=cleanpro-crm</loc>
-    <lastmod>2026-09-20</lastmod>
+    <loc>https://hamzakamran.tech/work/cleanpro-crm</loc>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://hamzakamran.tech/project-detail.html?id=padel-3d-ecommerce</loc>
-    <lastmod>2026-09-20</lastmod>
+    <loc>https://hamzakamran.tech/work/padel-3d-ecommerce</loc>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://hamzakamran.tech/project-detail.html?id=career-ai</loc>
-    <lastmod>2026-09-20</lastmod>
+    <loc>https://hamzakamran.tech/work/career-ai</loc>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
