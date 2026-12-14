@@ -1,3 +1,4 @@
+import SectionBg from '../fx/SectionBg';
 import { PROFILE, STACK_LINE } from '../../data/profile';
 import { useLocalTime } from '../../hooks/useLocalTime';
 import SectionHeader from '../ui/SectionHeader';
@@ -14,8 +15,7 @@ const FACTS = [
   { label: 'Based in', value: `${PROFILE.location} · ${PROFILE.hours}` },
   { label: 'Studio', value: 'Zaaric', href: PROFILE.studioUrl },
   { label: 'Education', value: 'FCIT, University of the Punjab' },
-  { label: 'Recognition', value: 'Qimam Fellow 2025 · 1 of 38 from 11,000+' },
-  { label: 'Also', value: 'Punjab delegate, National Youth Summit 2025 · LUMS debate nationals' },
+  { label: 'Recognition', value: 'Harvard HCONF ’27 delegate · Qimam Fellow 2025', href: '#proof' },
 ];
 
 const About: React.FC = () => {
@@ -23,10 +23,11 @@ const About: React.FC = () => {
 
   return (
     <section id="about" className={styles.section} aria-labelledby="about-heading">
+      <SectionBg variant="trace" side="right" />
       <div className="container">
         <SectionHeader
           id="about-heading"
-          index="05"
+          index="08"
           label="About"
           title={
             <>
@@ -39,10 +40,10 @@ const About: React.FC = () => {
           <Reveal className={styles.portraitWrap}>
             <img
               className={styles.portrait}
-              src="/assets/potrait1.jpg"
-              alt="Hamza Kamran"
-              width={600}
-              height={750}
+              src="/assets/ceo_image.png"
+              alt="Hamza Kamran, AI engineer and AI agent developer"
+              width={575}
+              height={584}
               loading="lazy"
               decoding="async"
             />
@@ -56,19 +57,23 @@ const About: React.FC = () => {
 
           <Reveal className={styles.story} delay={0.08}>
             <p className={styles.lead}>
-              I’m Hamza, an AI engineer. I build AI products end to end: RAG pipelines over messy medical
-              records, multi-agent systems that draft legal documents, and the unglamorous infrastructure
-              that keeps them running.
+              <span className="hide-sm">
+                I’m Muhammad Hamza Kamran (Hamza to most people), an AI engineer. I build AI agents and products end to end: assistants that read medical
+                records, multi-agent systems that draft legal documents, and the dependable infrastructure that
+                keeps them running.
+              </span>
+              <span className="show-sm">
+                I’m Hamza Kamran. I build AI agents and products end to end, and I stay accountable for the result.
+              </span>
             </p>
-            <p>
+            <p className="hide-sm">
               I founded <a href={PROFILE.studioUrl} target="_blank" rel="noopener noreferrer">Zaaric</a>,
               my studio, so that when a project needs more hands I can bring them in. I stay the engineer
               accountable for the architecture and the result. You won’t be handed off to someone you have
               never met.
             </p>
-            <p>
-              Outside the code, I was selected as one of 38 Qimam Fellows from more than 11,000
-              applicants, and I have debated at national level. In practice that means I’m comfortable
+            <p className="hide-sm">
+              Outside the code, I have debated at national level. In practice that means I’m comfortable
               explaining technical trade-offs to the people who have to make the call.
             </p>
 
@@ -78,8 +83,8 @@ const About: React.FC = () => {
                   <dt>{f.label}</dt>
                   <dd>
                     {f.href ? (
-                      <a href={f.href} target="_blank" rel="noopener noreferrer">
-                        {f.value} <span aria-hidden="true">&#8599;</span>
+                      <a href={f.href} {...(f.href.startsWith('#') ? {} : { target: '_blank', rel: 'noopener noreferrer' })}>
+                        {f.value} <span aria-hidden="true">{f.href.startsWith('#') ? '\u2193' : '\u2197'}</span>
                       </a>
                     ) : (
                       f.value

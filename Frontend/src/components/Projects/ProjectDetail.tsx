@@ -10,6 +10,7 @@ import Navigation from '../navigation';
 import Footer from '../sections/Footer';
 import Reveal from '../ui/Reveal';
 import ProjectCover from './ProjectCover';
+import Backdrop from '../fx/Backdrop';
 import { useLenis } from '../../hooks/useLenis';
 import styles from './ProjectDetail.module.css';
 
@@ -23,15 +24,17 @@ import styles from './ProjectDetail.module.css';
  * URL: /work/<slug> (Vercel rewrites to this entry). The legacy
  * /project-detail.html?id=<id> form still resolves.
  */
-const resolveId = (): string | null => {
+const resolveId = (slug?: string): string | null => {
+  if (slug) return slug;
+  if (typeof window === 'undefined') return null;
   const match = window.location.pathname.match(/^\/work\/([^/]+)\/?$/);
   if (match) return decodeURIComponent(match[1]);
   return new URLSearchParams(window.location.search).get('id');
 };
 
-const ProjectDetail: React.FC = () => {
+const ProjectDetail: React.FC<{ slug?: string }> = ({ slug }) => {
   useLenis();
-  const id = resolveId();
+  const id = resolveId(slug);
   const project = id ? getProjectById(id) : undefined;
 
   useEffect(() => {
@@ -88,6 +91,7 @@ const ProjectDetail: React.FC = () => {
       <a className="skip-link" href="#main">
         Skip to content
       </a>
+      <Backdrop />
       <Navigation variant="page" />
 
       <main id="main" className={styles.page}>

@@ -26,7 +26,7 @@ export const PROFILE = {
 export const PROOF_POINTS = [
   { value: '10', label: 'Production projects shipped' },
   { value: 'US', label: 'Healthcare, creative & SaaS clients' },
-  { value: '1 of 38', label: 'Qimam Fellow, from 11,000+' },
+  { value: 'Harvard', label: 'HCONF ’27 selection' },
 ] as const;
 
 /** One honest line instead of a self-rated skills grid. */

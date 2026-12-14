@@ -1,6 +1,5 @@
 .section {
   padding-block: var(--section-y);
-  border-top: 1px solid var(--line);
 }
 
 .grid {
@@ -87,4 +86,22 @@
   text-transform: uppercase;
   color: var(--text-3);
   white-space: nowrap;
+}
+
+.more { display: none; }
+@media (max-width: 640px) {
+  .quote:not(.quoteOpen) {
+    display: -webkit-box;
+    -webkit-line-clamp: 6;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .quote { font-size: var(--fs-base); }
+  .more {
+    display: inline-flex;
+    margin-top: var(--space-3);
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    color: var(--signal);
+  }
 }

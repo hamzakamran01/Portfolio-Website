@@ -1,3 +1,4 @@
+import SectionBg from '../fx/SectionBg';
 import { useState } from 'react';
 import { PROFILE } from '../../data/profile';
 import { track } from '../../lib/track';
@@ -6,9 +7,7 @@ import styles from './Contact.module.css';
 
 /**
  * Closing CTA. "Book a call" now actually books a call (Calendly), with a
- * short written alternative for people who prefer to write first. Budget
- * options start where a production AI engagement starts, instead of
- * anchoring at "Under $1k".
+ * short written alternative for people who prefer to write first.
  */
 interface FormData {
   name: string;
@@ -21,7 +20,7 @@ interface FormData {
 
 const EMPTY: FormData = { name: '', email: '', company: '', budget: '', source: '', message: '' };
 
-const BUDGETS = ['$5k – $10k', '$10k – $25k', '$25k+', 'Not sure yet'];
+const BUDGETS = ['Under $1k', '$1k – $3k', '$3k – $5k', '$5k+'];
 const SOURCES = ['LinkedIn', 'Google', 'AI assistant', 'Upwork', 'Referral', 'Other'];
 
 const STEPS = [
@@ -89,6 +88,7 @@ const Contact: React.FC = () => {
 
   return (
     <section id="contact" className={styles.section} aria-labelledby="contact-heading">
+      <SectionBg variant={['trace', 'grid']} side="center" />
       <div className="container">
         <div className={styles.grid}>
           <Reveal className={styles.left}>
@@ -97,11 +97,11 @@ const Contact: React.FC = () => {
               {PROFILE.availability}
             </p>
             <h2 id="contact-heading" className={styles.title}>
-              Have an AI feature stuck at the <span className="em">demo stage?</span>
+              Let’s find the first job <span className="em">for your agent.</span>
             </h2>
             <p className={styles.intro}>
-              Tell me what you’re building and what’s in the way. If it’s a fit, you’ll leave the call with
-              a plan. If it isn’t, I’ll tell you that too.
+              Tell me what takes up too much of your team’s time. If an agent can help, you’ll leave the call
+              with a plan. If it can’t, I’ll tell you that too.
             </p>
 
             <a
@@ -133,7 +133,7 @@ const Contact: React.FC = () => {
             </p>
           </Reveal>
 
-          <Reveal className={styles.formCard} delay={0.08}>
+          <Reveal className={`glass ${styles.formCard}`} delay={0.08}>
             <div className={styles.formHead}>
               <span className="mono">Or write it down</span>
               <span className="mono">{PROFILE.replyTime}</span>

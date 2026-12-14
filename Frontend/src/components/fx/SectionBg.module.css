@@ -1,0 +1,212 @@
+.bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* ── Workflow trace ── */
+.trace { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+.route {
+  fill: none;
+  stroke: var(--line-strong);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.signal {
+  fill: none;
+  stroke: var(--signal);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-dasharray: 40 960;
+  stroke-dashoffset: 1000;
+  vector-effect: non-scaling-stroke;
+  animation: travel 9s linear 2.4s infinite;
+  opacity: 0.85;
+}
+@keyframes travel { to { stroke-dashoffset: 0; } }
+
+.node, .nodeOn { vector-effect: non-scaling-stroke; stroke-width: 1; }
+.node { fill: var(--bg); stroke: var(--text-3); }
+.nodeOn { fill: var(--signal); stroke: var(--signal); }
+
+/* ── Registration marks + ruled top edge ── */
+.marks {
+  position: absolute;
+  inset: clamp(1.5rem, 4vw, 3rem) var(--gutter);
+  max-width: calc(var(--container) - 2 * var(--gutter) + 4rem);
+  margin-inline: auto;
+}
+
+.ruler {
+  position: absolute;
+  top: 0;
+  left: 1.5rem;
+  right: 1.5rem;
+  height: 8px;
+  border-top: 1px solid var(--line);
+  background-image: linear-gradient(90deg, var(--line-strong) 1px, transparent 1px);
+  background-size: 40px 6px;
+  background-repeat: repeat-x;
+}
+
+.marks i {
+  position: absolute;
+  width: 15px;
+  height: 15px;
+}
+.marks i::before,
+.marks i::after {
+  content: '';
+  position: absolute;
+  background: var(--text-3);
+}
+.marks i::before { left: 7px; top: 0; width: 1px; height: 100%; }
+.marks i::after { top: 7px; left: 0; height: 1px; width: 100%; }
+.marks i:nth-of-type(1) { top: -7px; left: -7px; }
+.marks i:nth-of-type(2) { top: -7px; right: -7px; }
+.marks i:nth-of-type(3) { bottom: -7px; left: -7px; }
+.marks i:nth-of-type(4) { bottom: -7px; right: -7px; }
+
+/* ── Dense grid field ── */
+.grid {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 55%;
+  background-image:
+    linear-gradient(rgba(236, 238, 241, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(236, 238, 241, 0.05) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+.grid.right { right: 0; mask-image: linear-gradient(to left, #000, transparent); }
+.grid.left { left: 0; mask-image: linear-gradient(to right, #000, transparent); }
+.grid.center { left: 22.5%; mask-image: radial-gradient(closest-side, #000, transparent); }
+
+@media (max-width: 900px) {
+  .trace { opacity: 0.6; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .signal { animation: none; display: none; }
+}
+
+/* ── Data lanes: three hairlines above the heading, packets moving through ── */
+.lanes {
+  position: absolute;
+  top: clamp(2rem, 5vw, 3.5rem);
+  left: 0;
+  right: 0;
+  display: grid;
+  gap: 10px;
+  mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent);
+}
+.lane {
+  position: relative;
+  display: block;
+  height: 1px;
+  background: var(--line);
+  transform-origin: left;
+  overflow: visible;
+}
+.lane i {
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 70px;
+  height: 3px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent, var(--blue-soft));
+  animation: lane 7s linear infinite;
+  opacity: 0;
+}
+.lane i:nth-child(2) { animation-duration: 11s; animation-delay: 4s; }
+.lane:nth-child(2) i { background: linear-gradient(90deg, transparent, var(--signal)); animation-duration: 9s; animation-delay: 1.5s; }
+.lane:nth-child(2) i:nth-child(2) { animation-delay: 6s; }
+.lane:nth-child(3) i { animation-duration: 13s; animation-delay: 3s; }
+.lane:nth-child(3) i:nth-child(2) { display: none; }
+@keyframes lane {
+  0% { transform: translateX(-80px); opacity: 0; }
+  8% { opacity: 1; }
+  92% { opacity: 1; }
+  100% { transform: translateX(100vw); opacity: 0; }
+}
+
+/* ── Branch: a routing spine in the margin ── */
+.branch { position: absolute; top: 0; height: 100%; width: 200px; }
+.branchLeft { left: 0; }
+.branchRight { right: 0; transform: scaleX(-1); }
+.spineSignal {
+  fill: none;
+  stroke: var(--blue-soft);
+  stroke-width: 1.5;
+  stroke-dasharray: 60 940;
+  stroke-dashoffset: 1000;
+  vector-effect: non-scaling-stroke;
+  animation: travel 6s linear 1.2s infinite;
+  opacity: 0.7;
+}
+.branchSignal {
+  fill: none;
+  stroke: var(--signal);
+  stroke-width: 1.5;
+  stroke-dasharray: 18 82;
+  stroke-dashoffset: 100;
+  vector-effect: non-scaling-stroke;
+  animation: branch 6s linear infinite;
+  opacity: 0;
+}
+@keyframes branch {
+  0% { stroke-dashoffset: 100; opacity: 0; }
+  4% { opacity: 1; }
+  18% { stroke-dashoffset: 0; opacity: 1; }
+  22%, 100% { stroke-dashoffset: 0; opacity: 0; }
+}
+.leaf {
+  fill: var(--bg);
+  stroke: var(--text-3);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+  animation: leaf 6s linear infinite;
+}
+@keyframes leaf {
+  0%, 16% { fill: var(--bg); stroke: var(--text-3); }
+  20%, 40% { fill: var(--signal); stroke: var(--signal); }
+  50%, 100% { fill: var(--bg); stroke: var(--text-3); }
+}
+
+/* ── Activity matrix ── */
+.matrix {
+  position: absolute;
+  bottom: clamp(2rem, 5vw, 4rem);
+  display: grid;
+  grid-template-columns: repeat(14, 10px);
+  gap: 8px;
+  opacity: 0.9;
+}
+.m_left { left: clamp(1rem, 3vw, 3rem); mask-image: linear-gradient(45deg, #000 30%, transparent 75%); }
+.m_right { right: clamp(1rem, 3vw, 3rem); mask-image: linear-gradient(-45deg, #000 30%, transparent 75%); }
+.m_center { left: 50%; transform: translateX(-50%); mask-image: radial-gradient(closest-side, #000, transparent); }
+.matrix i { width: 10px; height: 10px; border-radius: 2px; background: rgba(142, 168, 255, 0.07); }
+.matrix .cellOn { animation: cell 6s ease-in-out infinite; }
+.matrix .cellHot { animation: cellHot 6s ease-in-out infinite; }
+@keyframes cell { 0%, 100% { background: rgba(142, 168, 255, 0.07); } 40%, 60% { background: rgba(142, 168, 255, 0.45); } }
+@keyframes cellHot { 0%, 100% { background: rgba(142, 168, 255, 0.07); } 40%, 60% { background: var(--signal); box-shadow: 0 0 10px rgba(255, 181, 71, 0.6); } }
+
+/* Margins are too narrow on phones for margin art: keep the bands, drop the rest. */
+@media (max-width: 760px) {
+  .branch, .trace { display: none; }
+  .matrix { grid-template-columns: repeat(10, 8px); gap: 6px; opacity: 0.6; }
+  .matrix i { width: 8px; height: 8px; }
+  .matrix i:nth-child(n + 61) { display: none; }
+  .marks { inset: 1rem 0.75rem; }
+  .marks .ruler { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lane i, .spineSignal, .branchSignal { animation: none; display: none; }
+  .leaf, .matrix i { animation: none !important; }
+}

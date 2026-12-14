@@ -1,0 +1,25 @@
+/* Midnight ground: blue light from above the hero, a quieter pool lower down,
+   and a faint drawing grid that fades out. */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(70vw 46vw at 50% -12%, rgba(61, 107, 255, 0.32), transparent 70%),
+    radial-gradient(40vw 30vw at 88% 20%, rgba(255, 181, 71, 0.06), transparent 70%),
+    radial-gradient(50vw 40vw at 0% 100%, rgba(40, 80, 220, 0.14), transparent 70%),
+    var(--bg);
+}
+
+.backdrop::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 64px 64px;
+  background-position: center top;
+  mask-image: radial-gradient(90% 60% at 50% 0%, #000 20%, transparent 80%);
+}

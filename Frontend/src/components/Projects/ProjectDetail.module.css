@@ -17,7 +17,7 @@
 .title {
   margin-top: var(--space-6);
   font-size: var(--fs-4xl);
-  font-weight: 500;
+  font-weight: 600;
   line-height: var(--lh-display);
   letter-spacing: var(--tracking-display);
 }
@@ -81,7 +81,7 @@
 
 .stats > div { padding: var(--space-5) var(--space-5) 0 0; }
 
-.stats dt { font-size: var(--fs-3xl); font-weight: 500; letter-spacing: var(--tracking-display); line-height: 1; }
+.stats dt { font-size: var(--fs-3xl); font-weight: 600; letter-spacing: var(--tracking-display); line-height: 1; }
 .stats dd { margin-top: var(--space-2); font-size: var(--fs-xs); color: var(--text-3); }
 
 /* ── Narrative ── */
@@ -103,7 +103,7 @@
   align-items: baseline;
   gap: var(--space-3);
   font-size: var(--fs-xl);
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: var(--tracking-heading);
 }
 
@@ -161,7 +161,7 @@
 
 .quote blockquote { font-size: var(--fs-xl); line-height: 1.45; letter-spacing: -0.015em; max-width: 50ch; }
 .quote figcaption { margin-top: var(--space-6); font-size: var(--fs-sm); color: var(--text-3); }
-.quote strong { color: var(--text); font-weight: 500; }
+.quote strong { color: var(--text); font-weight: 600; }
 
 /* ── Gallery ── */
 .gallery { margin-top: var(--space-10); }
@@ -196,7 +196,7 @@
   gap: var(--space-6);
   align-items: end;
   padding: clamp(2rem, 5vw, 3.5rem);
-  border: 1px solid rgba(201, 242, 95, 0.3);
+  border: 1px solid rgba(255, 77, 46, 0.35);
   border-radius: var(--r-lg);
   background: radial-gradient(100% 120% at 0% 0%, var(--signal-faint), transparent 60%), var(--bg-raised);
 }
@@ -219,7 +219,7 @@
 .ctaCard h2 {
   margin-top: var(--space-4);
   font-size: var(--fs-3xl);
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: var(--tracking-display);
   line-height: var(--lh-heading);
 }
@@ -238,7 +238,7 @@
 
 .next:hover { border-color: var(--line-strong); background: var(--bg-raised); }
 
-.nextTitle { font-size: var(--fs-2xl); font-weight: 500; letter-spacing: var(--tracking-heading); }
+.nextTitle { font-size: var(--fs-2xl); font-weight: 600; letter-spacing: var(--tracking-heading); }
 .nextTitle span { display: inline-block; transition: transform var(--dur-base) var(--ease-out); }
 .next:hover .nextTitle { color: var(--signal); }
 .next:hover .nextTitle span { transform: translateX(6px); }
@@ -254,4 +254,9 @@
   padding: var(--gutter);
 }
 
-.notFound h1 { font-size: var(--fs-3xl); font-weight: 500; letter-spacing: var(--tracking-display); }
+.notFound h1 { font-size: var(--fs-3xl); font-weight: 600; letter-spacing: var(--tracking-display); }
+
+.page { position: relative; z-index: 1; }
+@media (max-width: 640px) {
+  .stats dt { font-size: var(--fs-2xl); white-space: nowrap; }
+}

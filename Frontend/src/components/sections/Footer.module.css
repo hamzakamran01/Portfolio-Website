@@ -25,6 +25,7 @@
 }
 
 .cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6); }
+@media (min-width: 760px) { .cols { grid-template-columns: repeat(3, minmax(0, auto)); gap: var(--space-10); } }
 
 .cols ul { display: grid; gap: var(--space-2); margin-top: var(--space-4); }
 
@@ -32,15 +33,19 @@
 .cols a:hover { color: var(--signal); }
 
 .wordmark {
+  display: block;
+  width: 100%;
+  height: auto;
   margin-top: clamp(4rem, 10vw, 8rem);
-  font-size: clamp(3.5rem, 15.5vw, 15rem);
-  font-weight: 500;
-  line-height: 0.85;
-  letter-spacing: -0.055em;
-  white-space: nowrap;
-  color: transparent;
-  -webkit-text-stroke: 1px var(--line-strong);
+  overflow: visible;
   user-select: none;
+}
+.wordmark text {
+  font-family: var(--font-sans);
+  font-size: 176px;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  fill: url(#wm);
 }
 
 .bottom {
@@ -54,4 +59,9 @@
   font-family: var(--font-mono);
   font-size: var(--fs-mono);
   color: var(--text-3);
+}
+@media (max-width: 640px) {
+  .brand { justify-items: stretch; }
+  .brand :global(.btn) { justify-content: center; }
+  .tagline { font-size: var(--fs-xl); }
 }

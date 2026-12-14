@@ -1,21 +1,5 @@
 .section {
-  position: relative;
   padding-block: var(--section-y);
-  border-top: 1px solid var(--line);
-  overflow: hidden;
-}
-
-.section::before {
-  content: '';
-  position: absolute;
-  left: -15%;
-  bottom: -40%;
-  width: 70vw;
-  height: 70vw;
-  max-width: 900px;
-  max-height: 900px;
-  background: radial-gradient(closest-side, rgba(201, 242, 95, 0.06), transparent 70%);
-  pointer-events: none;
 }
 
 .grid {
@@ -43,13 +27,12 @@
 .title {
   margin-top: var(--space-5);
   font-size: var(--fs-3xl);
-  font-weight: 500;
+  font-weight: 600;
   line-height: var(--lh-heading);
   letter-spacing: var(--tracking-display);
   max-width: 14ch;
 }
 
-.title :global(.em) { color: var(--signal); }
 
 .intro { margin-top: var(--space-5); font-size: var(--fs-lg); color: var(--text-2); max-width: 46ch; line-height: 1.5; }
 
@@ -80,10 +63,8 @@
 
 /* ── Form ── */
 .formCard {
-  border: 1px solid var(--line-strong);
-  border-radius: var(--r-lg);
   background: var(--bg-raised);
-  box-shadow: var(--shadow-card);
+  box-shadow: inset 0 0 0 1px var(--line-strong), inset 0 3px 0 var(--signal);
 }
 
 .formHead {
@@ -181,3 +162,9 @@
 }
 
 .sentIcon svg { width: 20px; height: 20px; fill: none; stroke: var(--signal); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+@media (max-width: 640px) {
+  .intro { font-size: var(--fs-base); }
+  .bigCta { width: 100%; justify-content: center; margin-top: var(--space-6); }
+  .direct { overflow-wrap: anywhere; }
+}

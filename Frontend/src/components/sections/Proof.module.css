@@ -1,0 +1,121 @@
+.section { padding-block: var(--section-y); }
+
+/* ── Measured results: one ruled band, each figure links to its case study ── */
+.results {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-block: 1px solid var(--line-strong);
+}
+@media (min-width: 960px) { .results { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+.result {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+  padding: clamp(1.5rem, 3vw, 2.25rem) clamp(1rem, 2vw, 1.75rem);
+  transition: background var(--dur-base) var(--ease-out);
+}
+.result + .result { border-left: 1px solid var(--line); }
+@media (max-width: 959px) {
+  .result:nth-child(3) { border-left: 0; }
+  .result:nth-child(n + 3) { border-top: 1px solid var(--line); }
+}
+
+.result::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -1px;
+  height: 2px;
+  background: var(--signal);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+.result:hover { background: rgba(142, 168, 255, 0.04); }
+.result:hover::before, .result:focus-visible::before { transform: scaleX(1); }
+
+.value {
+  font-size: clamp(2.6rem, 1.6rem + 2.6vw, 4rem);
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  background: linear-gradient(180deg, var(--text) 30%, var(--text-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.label { color: var(--text-2); line-height: 1.45; max-width: 22ch; }
+.source { margin-top: var(--space-2); font-size: var(--fs-xs); color: var(--text-3); transition: color var(--dur-fast); }
+.result:hover .source { color: var(--signal); }
+
+/* ── Selections: a photo appears behind the card on hover or focus ── */
+.selections {
+  display: grid;
+  gap: var(--space-4);
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+}
+@media (min-width: 900px) { .selections { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+.card {
+  position: relative;
+  overflow: hidden;
+  min-height: 300px;
+  border-radius: var(--r-lg);
+  background: var(--glass-bg);
+  box-shadow: var(--glass-shadow);
+  isolation: isolate;
+}
+
+.photo {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.06);
+  transition: opacity var(--dur-slow) var(--ease-out), transform 1.2s var(--ease-out);
+}
+.shade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(5, 10, 26, 0.45) 0%, rgba(5, 10, 26, 0.3) 30%, rgba(5, 10, 26, 0.8) 60%, rgba(5, 10, 26, 0.96) 100%);
+  opacity: 0;
+  transition: opacity var(--dur-slow) var(--ease-out);
+}
+.card:hover .photo, .card:focus-within .photo { opacity: 1; transform: scale(1); }
+.card:hover .shade, .card:focus-within .shade { opacity: 1; }
+
+.cardBody { height: 100%; display: flex; flex-direction: column; padding: clamp(1.5rem, 2.5vw, 2rem); }
+
+.org { font-size: var(--fs-xs); color: var(--text-3); line-height: 1.45; min-height: 2.9em; }
+
+.stat { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0.6rem; margin-top: var(--space-6); }
+.card:hover .stat strong, .card:hover .org { text-shadow: 0 2px 16px rgba(5, 10, 26, 0.9); }
+.stat strong { font-size: var(--fs-3xl); font-weight: 600; letter-spacing: -0.04em; line-height: 1; color: var(--signal); }
+.stat span { font-size: var(--fs-sm); color: var(--text-2); }
+
+.title { margin-top: auto; padding-top: var(--space-6); font-size: var(--fs-lg); font-weight: 600; }
+.detail { margin-top: var(--space-2); font-size: var(--fs-sm); line-height: 1.5; color: var(--text-2); }
+
+/* Touch screens cannot hover: show the photos by default. */
+@media (hover: none) {
+  .photo { opacity: 1; transform: none; }
+  .shade { opacity: 1; }
+  .stat strong, .org { text-shadow: 0 2px 16px rgba(5, 10, 26, 0.9); }
+}
+@media (max-width: 640px) {
+  .card { min-height: 0; }
+  .org { min-height: 0; }
+  .stat { margin-top: var(--space-4); }
+  .stat strong { font-size: 2.4rem; }
+  .title { padding-top: var(--space-4); }
+  .results .label { font-size: var(--fs-sm); }
+  .value { font-size: 2.3rem; }
+}

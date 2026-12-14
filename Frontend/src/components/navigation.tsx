@@ -1,4 +1,5 @@
 import { FC, useCallback, useEffect, useRef, useState } from 'react';
+import { motion, useScroll, useSpring } from 'framer-motion';
 import { getLenis } from '../hooks/useLenis';
 import { PROFILE } from '../data/profile';
 import { track } from '../lib/track';
@@ -11,10 +12,11 @@ import styles from './Navbar.module.css';
  */
 
 const NAV_LINKS = [
+  { id: 'agents', label: 'Agents' },
   { id: 'work', label: 'Work' },
+  { id: 'why', label: 'Why me' },
   { id: 'services', label: 'Services' },
   { id: 'process', label: 'Process' },
-  { id: 'about', label: 'About' },
   { id: 'faq', label: 'FAQ' },
 ] as const;
 
@@ -31,6 +33,8 @@ const Navigation: FC<NavigationProps> = ({ variant = 'home' }) => {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeId, setActiveId] = useState<string | null>(null);
   const drawerRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll();
+  const progress = useSpring(scrollYProgress, { stiffness: 200, damping: 40, restDelta: 0.001 });
 
   /* ── Scrolled state ─────────────────────────────────────────────────── */
   useEffect(() => {
@@ -164,13 +168,22 @@ const Navigation: FC<NavigationProps> = ({ variant = 'home' }) => {
           {String(index + 1).padStart(2, '0')}
         </span>
       )}
-      {label}
+      {className === styles.navLink && activeId === id && (
+        <motion.span
+          layoutId="nav-active"
+          className={styles.indicator}
+          transition={{ type: 'spring', stiffness: 380, damping: 34 }}
+          aria-hidden="true"
+        />
+      )}
+      <span className={styles.linkText}>{label}</span>
     </a>
   );
 
   return (
     <nav className={`${styles.navbar} ${scrolled ? styles.scrolled : ''}`} aria-label="Main">
       <div className={styles.container}>
+        <motion.span className={styles.progress} style={{ scaleX: progress }} aria-hidden="true" />
         <a
           href={isHome ? '#top' : '/'}
           className={styles.logo}

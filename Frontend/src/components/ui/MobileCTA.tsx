@@ -26,7 +26,7 @@ const MobileCTA: React.FC = () => {
     <div className={`${styles.bar} ${visible ? styles.visible : ''}`} inert={!visible}>
       <span className={styles.note}>
         <span className="status-dot" aria-hidden="true" />
-        {PROFILE.replyTime}
+        30-min intro call
       </span>
       <a
         href={PROFILE.calendly}

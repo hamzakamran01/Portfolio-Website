@@ -3,6 +3,11 @@ import { ErrorBoundary } from 'react-error-boundary';
 import { Analytics } from '@vercel/analytics/react';
 import Navigation from './components/navigation';
 import Hero from './components/sections/Hero';
+import Statement from './components/sections/Statement';
+import UseCases from './components/sections/UseCases';
+import WhyMe from './components/sections/WhyMe';
+import Proof from './components/sections/Proof';
+import Backdrop from './components/fx/Backdrop';
 import Work from './components/Projects/Work';
 import Services from './components/sections/Services';
 import HowIWork from './components/sections/HowIWork';
@@ -29,11 +34,16 @@ function App() {
       <a className="skip-link" href="#main">
         Skip to content
       </a>
+      <Backdrop />
       <Navigation />
       <main id="main">
         <Hero />
         <ErrorBoundary FallbackComponent={ErrorFallback}>
+          <Statement />
+          <UseCases />
           <Work />
+          <Proof />
+          <WhyMe />
           <Services />
           <HowIWork />
           <Testimonials />

@@ -1,6 +1,5 @@
 .section {
   padding-block: var(--section-y);
-  border-top: 1px solid var(--line);
 }
 
 /* ── Stepper ── */
@@ -72,7 +71,7 @@
 
 .tabActive .node { border-color: var(--signal); background: var(--signal-dim); }
 .tabActive .nodeNum, .tabDone .nodeNum { color: var(--signal); }
-.tabDone .node { border-color: rgba(201, 242, 95, 0.4); }
+.tabDone .node { border-color: rgba(255, 181, 71, 0.45); }
 
 .tabText { display: grid; gap: 2px; }
 
@@ -226,3 +225,17 @@
 }
 
 .ctaNote { font-size: var(--fs-sm); color: var(--text-3); }
+
+/* Phones: the stage, what you get, and the four principles as compact cards. */
+@media (max-width: 640px) {
+  .panelWrap { margin-top: var(--space-5); min-height: 0; }
+  .deliverables { display: none; }
+  .panelBody { font-size: var(--fs-sm); }
+  .principles { margin-top: 3rem; }
+  .principleList { grid-template-columns: 1fr 1fr; gap: 8px; border: 0; }
+  .principle { padding: 1rem; border: 0; border-radius: var(--r-md); background: var(--glass-bg); box-shadow: var(--glass-shadow); }
+  .principleTitle { font-size: var(--fs-sm); margin-top: var(--space-2); }
+  .principleBody { display: none; }
+  .ctaRow { flex-direction: column; align-items: stretch; text-align: center; }
+  .ctaRow :global(.btn) { justify-content: center; }
+}

@@ -8,10 +8,6 @@
     {
       "source": "/work/:slug",
       "destination": "/project-detail.html"
-    },
-    {
-      "source": "/((?!assets/).*)",
-      "destination": "/index.html"
     }
   ],
   "headers": [
@@ -55,5 +51,7 @@
       "destination": "/work/:id",
       "permanent": true
     }
-  ]
+  ],
+  "cleanUrls": true,
+  "trailingSlash": false
 }

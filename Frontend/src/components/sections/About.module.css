@@ -1,6 +1,5 @@
 .section {
   padding-block: var(--section-y);
-  border-top: 1px solid var(--line);
 }
 
 .grid {
@@ -18,15 +17,13 @@
 
 .portrait {
   width: 100%;
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 575 / 584;
   object-fit: cover;
+  object-position: center top;
   border-radius: var(--r-lg);
   border: 1px solid var(--line-strong);
-  filter: grayscale(0.35) contrast(1.05);
-  transition: filter var(--dur-slow) var(--ease-out);
 }
 
-.portraitWrap:hover .portrait { filter: none; }
 
 .clock {
   position: absolute;
@@ -37,7 +34,7 @@
   gap: var(--space-3);
   padding: 0.4rem 0.8rem;
   border-radius: var(--r-full);
-  background: rgba(11, 11, 12, 0.75);
+  background: rgba(5, 10, 26, 0.88);
   backdrop-filter: blur(8px);
   border: 1px solid var(--line-strong);
   font-family: var(--font-mono);
@@ -95,4 +92,11 @@
   line-height: 1.9;
   color: var(--text-2);
   white-space: pre-wrap;
+}
+
+@media (max-width: 640px) {
+  .grid { gap: var(--space-6); }
+  .portrait { aspect-ratio: 4 / 3.4; }
+  .story .lead { font-size: var(--fs-lg); }
+  .stack p { font-size: var(--fs-sm); }
 }

@@ -11,7 +11,7 @@
   padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4);
   border: 1px solid var(--line-strong);
   border-radius: var(--r-full);
-  background: rgba(17, 17, 19, 0.88);
+  background: rgba(7, 14, 36, 0.92);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   box-shadow: var(--shadow-pop);
@@ -28,6 +28,7 @@
   font-size: var(--fs-xs);
   color: var(--text-2);
   min-width: 0;
+  white-space: nowrap;
 }
 
 @media (min-width: 900px) {
