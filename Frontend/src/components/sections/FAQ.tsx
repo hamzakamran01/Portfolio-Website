@@ -46,7 +46,7 @@ const QUESTIONS = [
 
 const FAQ: React.FC = () => (
   <section id="faq" className={styles.section} aria-labelledby="faq-heading">
-    <SectionBg variant="marks" side="left" />
+    <SectionBg variant="lanes" />
     <div className="container">
       <div className={styles.layout}>
         <div className={styles.aside}>

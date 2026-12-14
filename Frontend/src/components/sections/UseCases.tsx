@@ -51,7 +51,7 @@ const UseCases: React.FC = () => {
 
   return (
     <section id="agents" className={styles.section} aria-labelledby="agents-heading">
-      <SectionBg variant="trace" side="right" />
+      <SectionBg variant="branch" side="right" />
       <div className="container">
         <SectionHeader
           id="agents-heading"

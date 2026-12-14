@@ -66,7 +66,7 @@ const ENGAGEMENTS: Engagement[] = [
 
 const Services: React.FC = () => (
   <section id="services" className={styles.section} aria-labelledby="services-heading">
-    <SectionBg variant={['marks', 'grid']} side="center" />
+    <SectionBg variant="branch" side="left" />
     <div className="container">
       <SectionHeader
         id="services-heading"

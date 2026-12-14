@@ -257,3 +257,10 @@ main section > .container { position: relative; z-index: 1; }
     scroll-behavior: auto !important;
   }
 }
+
+/* Mobile editing: say less on small screens rather than squeeze it in. */
+.show-sm { display: none; }
+@media (max-width: 640px) {
+  .hide-sm { display: none !important; }
+  .show-sm { display: revert; }
+}

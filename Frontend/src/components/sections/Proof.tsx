@@ -20,32 +20,37 @@ const RESULTS = [
 
 const SELECTIONS = [
   {
-    org: 'Harvard College Project for Asian and International Relations',
-    title: 'Harvard Conference, HCONF ’27',
-    detail: 'Selected as a delegate to HPAIR’s flagship conference at Harvard University.',
-    stat: 'Delegate',
+    org: 'Harvard Project for Asian and International Relations',
+    stat: 'Harvard',
+    statSub: 'HCONF ’27',
+    title: 'Selected for the Harvard Conference',
+    detail: 'Chosen to join HPAIR’s flagship gathering of global leaders and founders at Harvard University.',
+    short: 'Flagship global leadership conference at Harvard.',
     img: null,
   },
   {
-    org: 'Qimam Fellowship',
-    title: 'Qimam Fellow, 2025',
-    detail: 'One of 38 chosen nationally, with mentorship from 20+ CEOs and corporate immersions.',
-    stat: '1 of 38',
-    statSub: 'from 11,000+ applicants',
+    org: 'Qimam Fellowship 2025',
+    stat: 'Top 0.35%',
+    statSub: '38 chosen nationwide',
+    title: 'Qimam Fellow',
+    detail: 'Selected from 11,000+ applicants for mentorship with 20+ CEOs and corporate immersions.',
+    short: '38 selected from 11,000+ applicants.',
     img: '/assets/qimam/award group.jpg',
   },
   {
-    org: 'National Youth Summit, Quetta',
-    title: 'Punjab delegate, 2025',
-    detail: 'Represented Punjab at the inter-provincial summit and pitched on stage.',
-    stat: 'Delegate',
+    org: 'National Youth Summit, Quetta 2025',
+    stat: 'Punjab',
+    statSub: 'provincial delegation',
+    title: 'Represented the province',
+    detail: 'Chosen for Punjab’s delegation to the inter-provincial summit, and pitched on the main stage.',
+    short: 'Pitched on the main stage for Punjab.',
     img: '/assets/NYS_Quetta/award_pic.jpg',
   },
 ];
 
 const Proof: React.FC = () => (
   <section id="proof" className={styles.section} aria-labelledby="proof-heading">
-    <SectionBg variant="grid" side="left" />
+    <SectionBg variant={['grid', 'matrix']} side="right" />
     <div className="container">
       <SectionHeader
         id="proof-heading"
@@ -83,7 +88,10 @@ const Proof: React.FC = () => (
                 {s.statSub && <span>{s.statSub}</span>}
               </div>
               <h3 className={styles.title}>{s.title}</h3>
-              <p className={styles.detail}>{s.detail}</p>
+              <p className={styles.detail}>
+                <span className="hide-sm">{s.detail}</span>
+                <span className="show-sm">{s.short}</span>
+              </p>
             </div>
           </Reveal>
         ))}

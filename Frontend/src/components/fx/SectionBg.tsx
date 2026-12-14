@@ -10,10 +10,16 @@ import styles from './SectionBg.module.css';
  *  marks – registration crosshairs at the corners of the content, plus a ruled
  *          top edge with ticks: the section as an inspected drawing
  *  grid  – a denser drawing grid fading out from one side
+ *  lanes – parallel data lanes across the band above a heading, with packets
+ *          moving at different speeds (requests flowing through a system)
+ *  branch – a routing spine in the margin; signals run down it and turn off
+ *          into branches (an agent deciding where work goes)
+ *  matrix – a field of cells in one corner that light up in sequence (work
+ *          being completed)
  *
  * Decorative only.
  */
-export type BgVariant = 'trace' | 'marks' | 'grid';
+export type BgVariant = 'trace' | 'marks' | 'grid' | 'lanes' | 'branch' | 'matrix';
 
 interface SectionBgProps {
   variant: BgVariant | BgVariant[];
@@ -67,12 +73,87 @@ const Trace: React.FC<{ side: 'left' | 'right' | 'center' }> = ({ side }) => {
   );
 };
 
+const Lanes: React.FC = () => (
+  <div className={styles.lanes}>
+    {[0, 1, 2].map(i => (
+      <motion.span
+        key={i}
+        className={styles.lane}
+        initial={{ scaleX: 0 }}
+        whileInView={{ scaleX: 1 }}
+        viewport={{ once: true }}
+        transition={{ duration: 1.6, ease: [0.65, 0, 0.35, 1], delay: i * 0.15 }}
+      >
+        <i />
+        <i />
+      </motion.span>
+    ))}
+  </div>
+);
+
+const SPINE = 'M60 0 V900';
+const BRANCHES = [
+  { d: 'M60 180 H110 a12 12 0 0 1 12 12 V230', end: [122, 230] },
+  { d: 'M60 420 H150', end: [150, 420] },
+  { d: 'M60 640 H96 a12 12 0 0 0 12 -12 V600', end: [108, 600] },
+];
+
+const Branch: React.FC<{ side: 'left' | 'right' | 'center' }> = ({ side }) => (
+  <svg
+    className={`${styles.branch} ${side === 'left' ? styles.branchLeft : styles.branchRight}`}
+    viewBox="0 0 200 900"
+    preserveAspectRatio="xMidYMin meet"
+  >
+    <motion.path
+      d={SPINE}
+      className={styles.route}
+      initial={{ pathLength: 0 }}
+      whileInView={{ pathLength: 1 }}
+      viewport={{ once: true }}
+      transition={{ duration: 1.8, ease: [0.65, 0, 0.35, 1] }}
+    />
+    <path d={SPINE} pathLength={1000} className={styles.spineSignal} />
+    {BRANCHES.map((b, i) => (
+      <g key={i}>
+        <motion.path
+          d={b.d}
+          className={styles.route}
+          initial={{ pathLength: 0 }}
+          whileInView={{ pathLength: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8, ease: [0.65, 0, 0.35, 1], delay: 0.8 + i * 0.35 }}
+        />
+        <path d={b.d} pathLength={100} className={styles.branchSignal} style={{ animationDelay: `${1.2 + i * 2}s` }} />
+        <rect x={b.end[0] - 4} y={b.end[1] - 4} width={8} height={8} className={styles.leaf} style={{ animationDelay: `${1.2 + i * 2}s` }} />
+      </g>
+    ))}
+  </svg>
+);
+
+/* A fixed pattern, so it reads as a pulse of real activity rather than noise. */
+const MATRIX = Array.from({ length: 84 }, (_, i) => ((i * 37) % 23 === 0 ? 2 : (i * 17) % 11 === 0 ? 1 : 0));
+
+const Matrix: React.FC<{ side: 'left' | 'right' | 'center' }> = ({ side }) => (
+  <div className={`${styles.matrix} ${styles['m_' + side]}`}>
+    {MATRIX.map((v, i) => (
+      <i
+        key={i}
+        className={v === 2 ? styles.cellHot : v === 1 ? styles.cellOn : undefined}
+        style={v ? { animationDelay: `${(i * 0.37) % 6}s` } : undefined}
+      />
+    ))}
+  </div>
+);
+
 const SectionBg: React.FC<SectionBgProps> = ({ variant, side = 'right' }) => {
   const v = Array.isArray(variant) ? variant : [variant];
   return (
     <div className={styles.bg} aria-hidden="true">
       {v.includes('grid') && <div className={`${styles.grid} ${styles[side]}`} />}
       {v.includes('trace') && <Trace side={side} />}
+      {v.includes('lanes') && <Lanes />}
+      {v.includes('branch') && <Branch side={side} />}
+      {v.includes('matrix') && <Matrix side={side} />}
       {v.includes('marks') && (
         <div className={styles.marks}>
           <span className={styles.ruler} />

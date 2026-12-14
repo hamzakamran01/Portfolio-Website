@@ -88,7 +88,7 @@ const Work: React.FC = () => {
 
   return (
     <section id="work" className={styles.section} aria-labelledby="work-heading">
-      <SectionBg variant={['marks', 'grid']} side="left" />
+      <SectionBg variant="lanes" />
       <div className="container">
         <SectionHeader
           id="work-heading"
