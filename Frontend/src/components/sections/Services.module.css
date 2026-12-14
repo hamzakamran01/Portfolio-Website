@@ -1,0 +1,114 @@
+.section {
+  padding-block: var(--section-y);
+  border-top: 1px solid var(--line);
+}
+
+.grid {
+  display: grid;
+  gap: var(--space-4);
+}
+
+@media (min-width: 960px) {
+  .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--bg-raised);
+  transition: border-color var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-out);
+}
+
+.card:hover { border-color: var(--line-strong); }
+
+.highlight {
+  border-color: rgba(201, 242, 95, 0.35);
+  background:
+    radial-gradient(120% 60% at 50% 0%, var(--signal-faint), transparent 70%),
+    var(--bg-raised);
+}
+
+.highlight:hover { border-color: rgba(201, 242, 95, 0.55); }
+
+.cardHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 24px;
+}
+
+.duration {
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono);
+  letter-spacing: var(--tracking-mono);
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+.badge {
+  padding: 2px 10px;
+  border-radius: var(--r-full);
+  background: var(--signal-dim);
+  color: var(--signal);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: var(--tracking-mono);
+  text-transform: uppercase;
+}
+
+.name {
+  margin-top: var(--space-5);
+  font-size: var(--fs-xl);
+  font-weight: 500;
+  letter-spacing: var(--tracking-heading);
+}
+
+.forWho {
+  margin-top: var(--space-3);
+  font-size: var(--fs-sm);
+  color: var(--text-2);
+  line-height: 1.55;
+}
+
+.includes {
+  display: grid;
+  gap: var(--space-3);
+  margin-top: var(--space-6);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--line);
+}
+
+.includes li {
+  display: flex;
+  gap: var(--space-3);
+  align-items: baseline;
+  font-size: var(--fs-sm);
+  color: var(--text);
+}
+
+.check {
+  flex-shrink: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  border: 1px solid var(--signal);
+  transform: translateY(-1px);
+}
+
+.outcome {
+  margin-top: auto;
+  padding-top: var(--space-6);
+}
+
+.outcome p {
+  margin-top: var(--space-2);
+  font-size: var(--fs-sm);
+  color: var(--text);
+  line-height: 1.5;
+}
+
+.cta { margin-top: var(--space-6); width: 100%; }

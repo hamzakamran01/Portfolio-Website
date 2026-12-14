@@ -1,102 +1,50 @@
-import { useEffect, lazy, Suspense } from 'react';
-import Navigation from './components/navigation';
-import HeroSection from './components/hero/HeroSection';
-import { useLenis } from './hooks/useLenis';
-import About from './components/sections/About';
-import ZaaricFounder from './components/sections/ZaaricFounder';
-import Projects from './components/Projects/UnifiedProjectsGrid';
-import Contact from './components/sections/Contact';
-import HowIWork from './components/sections/HowIWork';
-import Testimonials from './components/sections/Testimonials';
-import Recognition from './components/sections/Recognition';
-import Footer from './components/sections/Footer';
-import './App.css';
 import { MotionConfig } from 'framer-motion';
 import { ErrorBoundary } from 'react-error-boundary';
+import { Analytics } from '@vercel/analytics/react';
+import Navigation from './components/navigation';
+import Hero from './components/sections/Hero';
+import Work from './components/Projects/Work';
+import Services from './components/sections/Services';
+import HowIWork from './components/sections/HowIWork';
+import Testimonials from './components/sections/Testimonials';
+import About from './components/sections/About';
+import FAQ from './components/sections/FAQ';
+import Contact from './components/sections/Contact';
+import Footer from './components/sections/Footer';
+import MobileCTA from './components/ui/MobileCTA';
 import ErrorFallback from './components/ui/ErrorFallback';
-import MagneticTargets from './components/hero/MagneticTargets';
+import { useLenis } from './hooks/useLenis';
 
-// Lazy load Skills section to reduce initial bundle size
-const Skills = lazy(() => import('./components/sections/Skills'));
-
+/**
+ * Page order follows the buyer's questions:
+ * what do you do (hero) → can you do it (work) → how do I buy it (services)
+ * → how does it run (process) → do others trust you (clients) → who are you
+ * (about) → objections (FAQ) → next step (contact).
+ */
 function App() {
   useLenis();
 
-  // Warm the lazy Skills chunk once the preceding section approaches the
-  // viewport. The previous version returned its cleanup into nothing, so the
-  // IntersectionObserver was never disconnected.
-  useEffect(() => {
-    let observer: IntersectionObserver | undefined;
-
-    const timer = setTimeout(() => {
-      const trigger = document.getElementById('about');
-      if (!trigger) return;
-
-      observer = new IntersectionObserver(
-        entries => {
-          if (entries.some(entry => entry.isIntersecting)) {
-            import('./components/sections/Skills');
-            observer?.disconnect();
-          }
-        },
-        { rootMargin: '200px' }
-      );
-      observer.observe(trigger);
-    }, 1000);
-
-    return () => {
-      clearTimeout(timer);
-      observer?.disconnect();
-    };
-  }, []);
-
   return (
-    // reducedMotion="user" gates every framer-motion animation on the OS
-    // setting. Without it the ~190 motion.* animations ignored the preference
-    // entirely, because the global CSS clamp does not reach framer-motion.
     <MotionConfig reducedMotion="user">
-      <div className="app">
-        <a className="skip-link" href="#main">
-          Skip to content
-        </a>
-
-        {/* Behaviour only, renders nothing: pulls primary actions toward
-            the pointer as it approaches. */}
-        <MagneticTargets />
-
-        <Navigation />
-
-        <main id="main">
-          <ErrorBoundary FallbackComponent={ErrorFallback}>
-            <HeroSection />
-          </ErrorBoundary>
-
-          {/* Proof of work first, then the offer, then the evidence. */}
-          <Projects />
-
+      <a className="skip-link" href="#main">
+        Skip to content
+      </a>
+      <Navigation />
+      <main id="main">
+        <Hero />
+        <ErrorBoundary FallbackComponent={ErrorFallback}>
+          <Work />
+          <Services />
           <HowIWork />
-
           <Testimonials />
-
-          <ErrorBoundary FallbackComponent={ErrorFallback}>
-            <About />
-          </ErrorBoundary>
-
-          <Suspense fallback={<div style={{ minHeight: '50vh' }} />}>
-            <Skills />
-          </Suspense>
-
-          <ZaaricFounder />
-
-          {/* Credibility signal, kept — but after the commercial case, not
-              blocking it. */}
-          <Recognition />
-
+          <About />
+          <FAQ />
           <Contact />
-        </main>
-
-        <Footer />
-      </div>
+        </ErrorBoundary>
+      </main>
+      <Footer />
+      <MobileCTA />
+      <Analytics />
     </MotionConfig>
   );
 }

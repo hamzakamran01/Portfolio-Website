@@ -1,461 +1,183 @@
-.contact {
-  padding: var(--section-y) var(--gutter);
-  color: var(--text-primary);
+.section {
   position: relative;
+  padding-block: var(--section-y);
+  border-top: 1px solid var(--line);
   overflow: hidden;
-  margin-bottom: 0 !important;
-  max-width: none !important;
-  width: 100%;
 }
 
-.contact::before {
+.section::before {
   content: '';
   position: absolute;
-  top: -20%;
-  left: -10%;
-  width: 60%;
-  height: 60%;
-  background: radial-gradient(circle, rgba(0, 212, 255, 0.03) 0%, transparent 70%);
-  z-index: 0;
+  left: -15%;
+  bottom: -40%;
+  width: 70vw;
+  height: 70vw;
+  max-width: 900px;
+  max-height: 900px;
+  background: radial-gradient(closest-side, rgba(201, 242, 95, 0.06), transparent 70%);
   pointer-events: none;
 }
 
-.contact::after {
-  content: '';
-  position: absolute;
-  bottom: -20%;
-  right: -10%;
-  width: 60%;
-  height: 60%;
-  background: radial-gradient(circle, rgba(167, 139, 250, 0.03) 0%, transparent 70%);
-  z-index: 0;
-  pointer-events: none;
-}
-
-.contactContainer {
-  max-width: var(--container-content);
-  margin: 0 auto;
+.grid {
   position: relative;
-  z-index: 1;
   display: grid;
-  grid-template-columns: 1fr 1.5fr;
-  gap: 4rem;
+  gap: var(--space-10);
   align-items: start;
 }
 
-/* --- Header --- */
-.contactHeader {
-  text-align: center;
-  margin-bottom: 5rem;
-  position: relative;
-  z-index: 1;
+@media (min-width: 1024px) {
+  .grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(3rem, 6vw, 6rem); }
 }
 
-.contactHeader h2 {
-  font-family: var(--font-display);
-  font-size: var(--fs-3xl);
-  color: var(--text-primary);
-  margin-bottom: 1.5rem;
-  letter-spacing: 2px;
-  position: relative;
-  display: inline-block;
-}
-
-.contactHeader h2::after {
-  content: '';
-  position: absolute;
-  bottom: -10px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 100px;
-  height: 3px;
-  background: linear-gradient(90deg, transparent, var(--accent-2), transparent);
-}
-
-.contactHeader p {
-  font-family: var(--font-body);
-  font-size: var(--fs-base);
-  color: var(--text-secondary);
-  max-width: 600px;
-  margin: 0 auto;
-  line-height: 1.6;
-}
-
-/* --- Contact Info Panel (Left) --- */
-.contactInfo {
-  background: var(--bg-elevated);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: var(--r-lg);
-  padding: 3rem;
-  display: flex;
-  flex-direction: column;
-  gap: 2.5rem;
-  height: 100%;
-  position: relative;
-  overflow: hidden;
-}
-
-.infoItem {
-  display: flex;
-  align-items: flex-start;
-  gap: 1.25rem;
-  padding: 1.25rem;
-  border-radius: var(--r-lg);
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.05);
-  transition: all 0.3s ease;
-}
-
-.infoItem:hover {
-  background: rgba(255, 255, 255, 0.06);
-  border-color: rgba(255, 255, 255, 0.1);
-  transform: translateY(-2px);
-}
-
-.infoIcon {
-  width: 48px;
-  height: 48px;
-  border-radius: var(--r-md);
-  background: rgba(0, 212, 255, 0.1);
-  color: var(--accent);
-  display: flex;
+.label {
+  display: inline-flex;
   align-items: center;
-  justify-content: center;
-  font-size: var(--fs-lg);
-  flex-shrink: 0;
-  transition: all 0.3s ease;
-}
-
-.infoItem:hover .infoIcon {
-  background: var(--accent);
-  color: var(--bg-surface);
-}
-
-.infoContent {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-  /* A flex item defaults to min-width:auto, so it refuses to shrink below its
-     longest unbreakable string — a long email address then pushed straight out
-     through the card's right edge instead of wrapping. */
-  min-width: 0;
-}
-
-.infoContent h3 {
-  font-family: var(--font-display);
-  font-size: var(--fs-sm);
-  color: var(--text-secondary);
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  margin: 0;
-}
-
-.infoContent p,
-.infoContent a {
-  font-size: var(--fs-base);
-  color: var(--text-primary);
-  font-weight: 500;
-  line-height: 1.5;
-  text-decoration: none;
-  transition: color 0.2s ease;
-}
-
-/* The email must never break — "…gmail.c / om" reads as a bug, not a wrap.
-   nowrap alone would just overflow, so the size is stepped down one notch and
-   the two-column grid now collapses before the column gets tight enough to
-   matter (see the 1200px breakpoint). */
-.emailLink {
-  white-space: nowrap;
-  font-size: var(--fs-sm);
-  overflow-wrap: normal;
-}
-
-.infoContent a:hover {
-  color: var(--accent);
-}
-
-/* Social Links */
-.socialLinks {
-  display: flex;
-  gap: 1rem;
-  margin-top: auto;
-  padding-top: 1rem;
-}
-
-.socialLink {
-  width: 48px;
-  height: 48px;
-  border-radius: var(--r-md);
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  color: var(--text-secondary);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: var(--fs-lg);
-  transition: all 0.3s ease;
-}
-
-.socialLink:hover {
-  background: #0A66C2;
-  border-color: #0A66C2;
-  color: var(--text-primary);
-  transform: translateY(-3px);
-  box-shadow: 0 4px 12px rgba(10, 102, 194, 0.3);
-}
-
-/* --- Contact Form Panel (Right) --- */
-.contactForm {
-  background: var(--bg-surface);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: var(--r-lg);
-  padding: 3rem;
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
-}
-
-.formGroup {
-  margin-bottom: 0.5rem;
-}
-
-.formInput {
-  width: 100%;
-  padding: 1rem 1.25rem;
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: var(--r-md);
-  color: var(--text-primary);
-  font-size: var(--fs-base);
-  transition: all 0.3s ease;
-  font-family: inherit;
-}
-
-textarea.formInput {
-  min-height: 160px;
-  resize: vertical;
-}
-
-.formInput:focus {
-  outline: none;
-  border-color: var(--accent);
-  background: rgba(255, 255, 255, 0.05);
-  box-shadow: 0 0 0 4px rgba(0, 212, 255, 0.1);
-}
-
-.formInput::placeholder {
-  color: rgba(148, 163, 184, 0.5);
-}
-
-/* Buttons */
-.submitButton {
-  padding: 1rem 2rem;
-  background: linear-gradient(135deg, var(--accent) 0%, var(--accent) 100%);
-  color: var(--bg-surface);
-  border: none;
-  border-radius: var(--r-md);
-  font-size: var(--fs-base);
-  font-weight: 700;
-  cursor: pointer;
-  transition: all 0.3s cubic-bezier(0.215, 0.61, 0.355, 1);
-  box-shadow: 0 8px 24px rgba(0, 212, 255, 0.25);
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  margin-top: 1rem;
-}
-
-.submitButton:hover:not(:disabled) {
-  transform: translateY(-2px);
-  box-shadow: 0 12px 32px rgba(0, 212, 255, 0.4);
-  background: linear-gradient(135deg, var(--accent) 0%, var(--accent) 100%);
-}
-
-.submitButton:disabled {
-  opacity: 0.7;
-  cursor: not-allowed;
-  background: var(--text-tertiary);
-  color: var(--text-secondary);
-  box-shadow: none;
-}
-
-/* Messages */
-.errorMessage,
-.successMessage {
-  padding: 1rem 1.25rem;
-  border-radius: var(--r-md);
-  font-size: var(--fs-sm);
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-}
-
-.errorMessage {
-  background: rgba(239, 68, 68, 0.1);
-  border: 1px solid rgba(239, 68, 68, 0.2);
-  color: var(--danger);
-}
-
-.successMessage {
-  background: rgba(16, 185, 129, 0.1);
-  border: 1px solid rgba(16, 185, 129, 0.2);
-  color: var(--success);
-}
-
-/* --- Responsive --- */
-/* Was 1024px. Between there and ~1300px the 1fr/1.5fr split starved the info
-   column: the icon, the card padding and the item padding left under 150px for
-   text, so a 24-character email could not fit on one line at any sane size.
-   Collapsing to one column sooner gives it the full width instead. */
-@media (max-width: 1200px) {
-  .contactContainer {
-    grid-template-columns: 1fr;
-    gap: 3rem;
-  }
-
-  .contactInfo {
-    order: 2;
-    flex-direction: column;
-    gap: 1.5rem;
-    padding: 2rem;
-  }
-
-  .infoItem {
-    width: 100%;
-    flex: 1 1 auto;
-  }
-
-  .contactForm {
-    order: 1;
-    padding: 2.5rem;
-  }
-}
-
-@media (max-width: 768px) {
-  .contact {
-    padding: 6rem 1.5rem;
-  }
-
-  .contactHeader {
-    margin-bottom: 3rem;
-  }
-
-  .contactHeader h2 {
-    font-size: var(--fs-2xl);
-  }
-
-  .contactInfo {
-    padding: 1.5rem;
-    flex-direction: column;
-    gap: 1rem;
-  }
-
-  .infoItem {
-    padding: 1rem;
-    flex: 1 1 100%;
-  }
-
-  .contactForm {
-    padding: 1.5rem;
-    width: 100%;
-  }
-
-  .formInput {
-    padding: 0.85rem 1rem;
-    font-size: var(--fs-sm);
-  }
-}
-
-@media (max-width: 480px) {
-  .contact {
-    padding: 4rem 1rem;
-  }
-
-  .contactHeader h2 {
-    font-size: var(--fs-2xl);
-  }
-
-  .contactHeader p {
-    font-size: var(--fs-sm);
-  }
-
-  .contactInfo {
-    padding: 1.25rem;
-  }
-
-  .infoItem {
-    padding: 0.85rem;
-    gap: 1rem;
-  }
-
-  .infoIcon {
-    width: 40px;
-    height: 40px;
-    font-size: var(--fs-base);
-  }
-
-  .infoContent h3 {
-    font-size: var(--fs-xs);
-  }
-
-  .infoContent p,
-  .infoContent a {
-    font-size: var(--fs-sm);
-  }
-
-  .contactForm {
-    padding: 1.25rem;
-  }
-
-  .submitButton {
-    padding: 0.85rem 1.5rem;
-    font-size: var(--fs-sm);
-  }
-}
-/* ── Added with the form rewrite ──────────────────────────────────────── */
-
-/* Budget + timeline sit side by side on wider screens. */
-.formRow {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
-  gap: var(--space-4);
-}
-
-.responseNote {
-  margin-top: var(--space-4);
+  gap: var(--space-3);
   font-family: var(--font-mono);
-  font-size: var(--fs-xs);
-  letter-spacing: var(--tracking-wide);
+  font-size: var(--fs-mono);
+  letter-spacing: var(--tracking-mono);
   text-transform: uppercase;
-  color: var(--text-tertiary);
+  color: var(--text-2);
 }
 
-/* `outline: none` was previously unconditional, leaving keyboard users with
-   only a subtle border change. Keep the styled focus, restore a real ring. */
-.formInput:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
+.title {
+  margin-top: var(--space-5);
+  font-size: var(--fs-3xl);
+  font-weight: 500;
+  line-height: var(--lh-heading);
+  letter-spacing: var(--tracking-display);
+  max-width: 14ch;
 }
 
-/* Was rgba(148,163,184,0.5) - roughly 2.3:1 on the dark surface. */
-.formInput::placeholder {
-  color: var(--text-tertiary);
-  opacity: 1;
+.title :global(.em) { color: var(--signal); }
+
+.intro { margin-top: var(--space-5); font-size: var(--fs-lg); color: var(--text-2); max-width: 46ch; line-height: 1.5; }
+
+.bigCta { margin-top: var(--space-8); min-height: 56px; padding-inline: 1.75rem; font-size: var(--fs-base); }
+
+.steps {
+  display: grid;
+  margin-top: var(--space-10);
+  border-top: 1px solid var(--line);
 }
 
-/* Native select needs explicit colours or it renders with the OS light theme. */
-select.formInput {
+.steps li {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+  padding: var(--space-4) 0;
+  border-bottom: 1px solid var(--line);
+  font-size: var(--fs-sm);
+  color: var(--text-2);
+}
+
+.steps strong { color: var(--text); font-weight: 500; }
+
+.stepNum { font-family: var(--font-mono); font-size: var(--fs-mono); color: var(--signal); padding-top: 3px; }
+
+.direct { margin-top: var(--space-6); font-size: var(--fs-sm); color: var(--text-3); overflow-wrap: anywhere; }
+.direct a { color: var(--text); text-decoration: underline; text-decoration-color: var(--line-focus); text-underline-offset: 3px; }
+.direct a:hover { color: var(--signal); }
+
+/* ── Form ── */
+.formCard {
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-lg);
+  background: var(--bg-raised);
+  box-shadow: var(--shadow-card);
+}
+
+.formHead {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+  padding: var(--space-4) var(--space-6);
+  border-bottom: 1px solid var(--line);
+}
+
+.form {
+  display: grid;
+  gap: var(--space-5);
+  padding: var(--space-6);
+}
+
+.row { display: grid; gap: var(--space-5); }
+
+@media (min-width: 640px) {
+  .row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.field { display: grid; gap: var(--space-2); }
+
+.field > span {
+  font-size: var(--fs-xs);
+  color: var(--text-2);
+}
+
+.field em { font-style: normal; color: var(--text-3); margin-left: 0.35em; }
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-md);
+  background: var(--bg);
+  font-size: var(--fs-sm);
+  color: var(--text);
+  transition: border-color var(--dur-fast), box-shadow var(--dur-fast);
+}
+
+.field select {
   appearance: none;
-  background-image: linear-gradient(45deg, transparent 50%, var(--text-secondary) 50%),
-    linear-gradient(135deg, var(--text-secondary) 50%, transparent 50%);
-  background-position: calc(100% - 20px) calc(50% + 2px), calc(100% - 14px) calc(50% + 2px);
-  background-size: 6px 6px, 6px 6px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%2385858c' stroke-width='1.4'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
-  padding-right: 2.75rem;
-  cursor: pointer;
+  background-position: right 0.9rem center;
+  padding-right: 2.25rem;
 }
 
-select.formInput option {
-  background: var(--bg-elevated);
-  color: var(--text-primary);
+.field textarea { resize: vertical; min-height: 110px; line-height: 1.5; }
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: var(--signal);
+  box-shadow: 0 0 0 3px var(--signal-dim);
 }
+
+.trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+.error {
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid rgba(248, 113, 113, 0.35);
+  border-radius: var(--r-md);
+  background: rgba(248, 113, 113, 0.08);
+  color: #fca5a5;
+  font-size: var(--fs-sm);
+}
+
+.submit { width: 100%; }
+.submit:disabled { opacity: 0.6; cursor: progress; }
+
+.sent {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-3);
+  padding: var(--space-10) var(--space-6);
+}
+
+.sent h3 { font-size: var(--fs-xl); font-weight: 500; }
+.sent p { color: var(--text-2); }
+
+.sentIcon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--signal-dim);
+}
+
+.sentIcon svg { width: 20px; height: 20px; fill: none; stroke: var(--signal); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }

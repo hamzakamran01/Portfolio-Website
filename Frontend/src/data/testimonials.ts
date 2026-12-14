@@ -55,7 +55,7 @@ export const TESTIMONIALS: Testimonial[] = [
       "I'm genuinely impressed by how Zaaric transformed my idea into a fully realized product — with precision, maintaining excellent communication throughout, and delivering the entire process seamlessly.",
     author: 'Patrick Tonkinson',
     project: 'United by Art',
-    projectHref: '/project-detail.html?id=united-by-art',
+    projectHref: '/work/united-by-art',
     location: 'United States',
     source: 'Upwork',
     verified: true,

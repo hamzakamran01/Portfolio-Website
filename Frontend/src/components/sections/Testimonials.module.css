@@ -1,476 +1,90 @@
-/* ============================================================================
-   TESTIMONIALS
-   ----------------------------------------------------------------------------
-   Two verified reviews, so the design cannot lean on volume. Each card is
-   built to carry weight alone: display-scale quote, quiet provenance rail,
-   gradient ring, and a cursor spotlight. Everything decorative is a pseudo or
-   an aria-hidden span, so the reading order stays rail -> quote -> attribution.
-   ========================================================================= */
-
 .section {
-  position: relative;
-  max-width: none !important;
-  width: 100%;
-  padding: var(--section-y) var(--gutter);
-  overflow: hidden;
+  padding-block: var(--section-y);
+  border-top: 1px solid var(--line);
 }
 
-.glow {
-  position: absolute;
-  top: -10%;
-  left: 50%;
-  transform: translateX(-50%);
-  width: min(1100px, 130%);
-  height: 560px;
-  pointer-events: none;
-  background: radial-gradient(
-    ellipse at center,
-    rgba(167, 139, 250, 0.09) 0%,
-    rgba(0, 212, 255, 0.05) 45%,
-    transparent 70%
-  );
-  filter: blur(50px);
-}
-
-/* Faint ruled backdrop: gives the section a plane to sit on without adding
-   another panel. */
-.gridLines {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0.4;
-  background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.022) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
-  background-size: 72px 72px;
-  -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 40%, #000 0%, transparent 78%);
-  mask-image: radial-gradient(ellipse 80% 60% at 50% 40%, #000 0%, transparent 78%);
-}
-
-.inner {
-  position: relative;
-  z-index: 1;
-  max-width: var(--container-content);
-  margin-inline: auto;
-}
-
-/* Two real reviews, so two columns, capped below the 1200px container.
-   Stretched to full width a pair of cards reads as a thin banner; held to
-   ~1080px they read as a matched pair and the quote keeps a sane measure.
-   Revisit this cap when a third verified entry lands. */
 .grid {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--space-5);
-  max-width: 1080px;
-  margin-inline: auto;
+  gap: var(--space-4);
 }
 
-@media (min-width: 860px) {
-  .grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: var(--space-6);
-  }
+@media (min-width: 900px) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
-/* ── Card ─────────────────────────────────────────────────────────────── */
 .card {
   position: relative;
   display: flex;
   flex-direction: column;
-  margin: 0;
-  padding: clamp(1.5rem, 4.5vw, 2.5rem);
+  gap: var(--space-8);
+  padding: clamp(1.75rem, 4vw, 3rem);
+  border: 1px solid var(--line);
   border-radius: var(--r-lg);
+  background: var(--bg-raised);
   overflow: hidden;
-  isolation: isolate;
-  background:
-    radial-gradient(120% 90% at 100% 0%, rgba(167, 139, 250, 0.07) 0%, transparent 55%),
-    linear-gradient(155deg, var(--bg-elevated) 0%, var(--bg-surface) 45%, var(--bg-base) 100%);
-  box-shadow: var(--shadow-2);
-  transition:
-    transform var(--dur-slow) var(--ease-out),
-    box-shadow var(--dur-slow) var(--ease-out);
 }
 
-@media (min-width: 860px) {
-  .card {
-    padding: clamp(2rem, 3vw, 3rem);
-  }
-}
-
-.card:hover {
-  transform: translateY(-6px);
-  box-shadow: var(--shadow-3), 0 0 48px rgba(0, 212, 255, 0.08);
-}
-
-/* Gradient ring. Masked so only the 1px edge paints: a plain border cannot
-   hold a gradient, and border-image drops the radius. */
-.ring {
+.mark {
   position: absolute;
-  inset: 0;
-  z-index: 2;
-  border-radius: inherit;
-  padding: 1px;
-  pointer-events: none;
-  background: linear-gradient(
-    150deg,
-    rgba(255, 255, 255, 0.14) 0%,
-    rgba(255, 255, 255, 0.04) 28%,
-    rgba(255, 255, 255, 0.03) 70%,
-    rgba(255, 255, 255, 0.1) 100%
-  );
-  -webkit-mask:
-    linear-gradient(#000 0 0) content-box,
-    linear-gradient(#000 0 0);
-  mask:
-    linear-gradient(#000 0 0) content-box,
-    linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  transition: background var(--dur-slow) var(--ease-out);
-}
-
-.card:hover .ring {
-  background: linear-gradient(
-    150deg,
-    rgba(0, 212, 255, 0.55) 0%,
-    rgba(167, 139, 250, 0.32) 34%,
-    rgba(255, 255, 255, 0.06) 68%,
-    rgba(0, 212, 255, 0.3) 100%
-  );
-}
-
-/* Cursor-tracked spotlight, fed by --mx/--my from the component. */
-.spotlight {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  opacity: 0;
-  border-radius: inherit;
-  background: radial-gradient(
-    380px circle at var(--mx, 50%) var(--my, 50%),
-    rgba(0, 212, 255, 0.1) 0%,
-    rgba(167, 139, 250, 0.05) 40%,
-    transparent 70%
-  );
-  transition: opacity var(--dur-base) var(--ease-out);
-}
-
-.card:hover .spotlight {
-  opacity: 1;
-}
-
-/* Single sheen pass across the card on hover. */
-.sheen {
-  position: absolute;
-  top: 0;
-  left: -60%;
-  z-index: 1;
-  width: 45%;
-  height: 100%;
-  pointer-events: none;
-  transform: skewX(-18deg);
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(255, 255, 255, 0.05) 50%,
-    transparent 100%
-  );
-  transition: left 0.9s var(--ease-out);
-}
-
-.card:hover .sheen {
-  left: 130%;
-}
-
-/* ── Provenance rail ──────────────────────────────────────────────────── */
-.rail {
-  position: relative;
-  z-index: 3;
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  margin-bottom: var(--space-5);
-}
-
-.index {
-  font-family: var(--font-display);
-  font-size: var(--fs-sm);
-  font-weight: 800;
+  top: -0.15em;
+  right: 0.1em;
+  font-family: var(--font-serif);
+  font-size: 12rem;
   line-height: 1;
-  letter-spacing: 0.04em;
-  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: var(--signal);
+  opacity: 0.08;
+  pointer-events: none;
 }
 
-.railLine {
-  flex: 1;
-  height: 1px;
-  min-width: var(--space-4);
-  background: linear-gradient(90deg, rgba(0, 212, 255, 0.35), rgba(255, 255, 255, 0.05));
-}
-
-.source {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  padding: 6px var(--space-3);
-  border: 1px solid rgba(0, 212, 255, 0.18);
-  border-radius: var(--r-full);
-  background: var(--accent-faint);
-  font-family: var(--font-mono);
-  font-size: var(--fs-xs);
-  letter-spacing: var(--tracking-wide);
-  text-transform: uppercase;
-  color: var(--text-secondary);
-  white-space: nowrap;
-}
-
-.sourceIcon {
-  color: var(--success);
-  font-size: 0.9em;
-  flex-shrink: 0;
-}
-
-.rating {
-  display: inline-flex;
-  gap: 3px;
-  font-size: var(--fs-xs);
-}
-
-.starOn {
-  color: var(--warning);
-}
-
-.starOff {
-  color: var(--border-strong);
-}
-
-/* ── Quote: the one element with real typographic weight ──────────────── */
 .quote {
   position: relative;
-  z-index: 3;
-  flex: 1;
-  margin: 0;
-  font-family: var(--font-body);
-  font-size: clamp(1.0625rem, 1rem + 0.45vw, 1.3125rem);
-  font-weight: 300;
-  line-height: 1.62;
-  letter-spacing: -0.005em;
-  color: var(--text-primary);
-  text-wrap: pretty;
+  font-size: var(--fs-lg);
+  line-height: 1.55;
+  letter-spacing: -0.01em;
+  color: var(--text);
 }
 
-.quote::before {
-  content: '\201C';
-  color: var(--accent);
-  margin-right: 1px;
-}
+.quote::before { content: '“'; color: var(--signal); }
+.quote::after { content: '”'; color: var(--signal); }
 
-.quote::after {
-  content: '\201D';
-  color: var(--accent);
-  margin-left: 1px;
-}
-
-/* Oversized glyph as texture behind the quote, not as a label. */
-.watermark {
-  position: absolute;
-  top: clamp(-2.5rem, -4vw, -1.5rem);
-  right: clamp(0.25rem, 2vw, 1.5rem);
-  z-index: 0;
-  font-family: var(--font-display);
-  font-size: clamp(9rem, 20vw, 15rem);
-  font-weight: 800;
-  line-height: 1;
-  pointer-events: none;
-  user-select: none;
-  background: linear-gradient(180deg, rgba(0, 212, 255, 0.11) 0%, transparent 72%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.rule {
-  position: relative;
-  z-index: 3;
-  display: block;
-  height: 1px;
-  margin: var(--space-6) 0 var(--space-5);
-  background: linear-gradient(
-    90deg,
-    rgba(0, 212, 255, 0.4) 0%,
-    rgba(167, 139, 250, 0.22) 38%,
-    transparent 100%
-  );
-}
-
-/* ── Attribution ──────────────────────────────────────────────────────── */
-.attribution {
-  position: relative;
-  z-index: 3;
+.footer {
   display: flex;
   align-items: center;
   gap: var(--space-4);
-}
-
-.avatar,
-.avatarFallback {
-  width: 48px;
-  height: 48px;
-  flex-shrink: 0;
-  border-radius: var(--r-full);
-  object-fit: cover;
+  margin-top: auto;
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--line);
 }
 
 .avatar {
-  border: 1px solid rgba(0, 212, 255, 0.25);
-}
-
-.avatarFallback {
   display: grid;
   place-items: center;
-  font-family: var(--font-display);
-  font-size: var(--fs-sm);
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  color: var(--bg-base);
-  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
-  box-shadow: 0 0 0 1px rgba(0, 212, 255, 0.25), 0 0 20px rgba(0, 212, 255, 0.16);
-}
-
-.who {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-  min-width: 0;
-}
-
-.author {
-  font-family: var(--font-display);
-  font-size: var(--fs-base);
-  font-weight: 700;
-  letter-spacing: 0.01em;
-  color: var(--text-primary);
-}
-
-.role {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-  font-family: var(--font-mono);
-  font-size: var(--fs-xs);
-  line-height: 1.4;
-  color: var(--text-tertiary);
-}
-
-.projectLink {
-  color: var(--accent);
-  text-decoration: none;
-  border-bottom: 1px solid transparent;
-  transition:
-    border-color var(--dur-fast) var(--ease-out),
-    color var(--dur-fast) var(--ease-out);
-}
-
-.projectLink:hover,
-.projectLink:focus-visible {
-  color: var(--accent-strong);
-  border-bottom-color: currentColor;
-}
-
-.dot {
-  width: 3px;
-  height: 3px;
+  width: 44px;
+  height: 44px;
   flex-shrink: 0;
-  border-radius: var(--r-full);
-  background: var(--text-tertiary);
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  background: var(--bg-elevated);
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono);
+  color: var(--text-2);
+  object-fit: cover;
 }
 
-.verifyLink {
+.who { display: grid; gap: 2px; min-width: 0; }
+
+.author { font-weight: 500; }
+
+.meta { font-size: var(--fs-xs); color: var(--text-3); }
+.meta a { color: var(--text-2); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
+.meta a:hover { color: var(--signal); }
+
+.source {
   margin-left: auto;
-  display: grid;
-  place-items: center;
-  width: 36px;
-  height: 36px;
-  flex-shrink: 0;
-  border: 1px solid var(--border-default);
-  border-radius: var(--r-full);
-  font-size: var(--fs-xs);
-  color: var(--text-tertiary);
-  transition:
-    border-color var(--dur-fast) var(--ease-out),
-    color var(--dur-fast) var(--ease-out),
-    transform var(--dur-fast) var(--ease-out);
-}
-
-.verifyLink:hover,
-.verifyLink:focus-visible {
-  border-color: var(--accent);
-  color: var(--accent);
-  transform: translate(1px, -1px);
-}
-
-/* ── Unverified treatment ─────────────────────────────────────────────── */
-/* Held back on purpose: an unattributed quote must never read like a
-   confirmed client reference. See data/testimonials.ts. */
-.cardUnverified {
-  opacity: 0.82;
-}
-
-.cardUnverified .quote {
-  color: var(--text-secondary);
-  font-style: italic;
-}
-
-.pending {
-  position: relative;
-  z-index: 3;
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  margin: var(--space-4) 0 0;
   font-family: var(--font-mono);
-  font-size: var(--fs-xs);
-  letter-spacing: var(--tracking-wide);
+  font-size: 0.6875rem;
+  letter-spacing: var(--tracking-mono);
   text-transform: uppercase;
-  color: var(--text-tertiary);
-}
-
-.pendingDot {
-  width: 5px;
-  height: 5px;
-  border-radius: var(--r-full);
-  background: var(--warning);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .card:hover {
-    transform: none;
-  }
-
-  .sheen {
-    display: none;
-  }
-}
-
-/* Touch devices get no hover, so the accent state is the resting state. */
-@media (hover: none) {
-  .ring {
-    background: linear-gradient(
-      150deg,
-      rgba(0, 212, 255, 0.3) 0%,
-      rgba(167, 139, 250, 0.18) 34%,
-      rgba(255, 255, 255, 0.05) 68%,
-      rgba(0, 212, 255, 0.16) 100%
-    );
-  }
-
-  .sheen {
-    display: none;
-  }
+  color: var(--text-3);
+  white-space: nowrap;
 }

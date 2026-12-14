@@ -1,330 +1,223 @@
-import React, { useState } from 'react';
-import { FaEnvelope, FaPhone, FaMapMarkerAlt, FaLinkedin, FaGithub } from 'react-icons/fa';
+import { useState } from 'react';
+import { PROFILE } from '../../data/profile';
+import { track } from '../../lib/track';
+import Reveal from '../ui/Reveal';
 import styles from './Contact.module.css';
 
+/**
+ * Closing CTA. "Book a call" now actually books a call (Calendly), with a
+ * short written alternative for people who prefer to write first. Budget
+ * options start where a production AI engagement starts, instead of
+ * anchoring at "Under $1k".
+ */
 interface FormData {
   name: string;
   email: string;
   company: string;
-  projectType: string;
   budget: string;
-  timeline: string;
+  source: string;
   message: string;
 }
 
-const EMPTY_FORM: FormData = {
-  name: '',
-  email: '',
-  company: '',
-  projectType: '',
-  budget: '',
-  timeline: '',
-  message: '',
-};
+const EMPTY: FormData = { name: '', email: '', company: '', budget: '', source: '', message: '' };
 
-const PROJECT_TYPES = [
-  'AI agent / automation workflow',
-  'AI feature in an existing product',
-  'Full platform build',
-  'Architecture / technical review',
-  'Something else',
+const BUDGETS = ['$5k – $10k', '$10k – $25k', '$25k+', 'Not sure yet'];
+const SOURCES = ['LinkedIn', 'Google', 'AI assistant', 'Upwork', 'Referral', 'Other'];
+
+const STEPS = [
+  { title: 'Call', body: '30 minutes on what you’re building and what’s in the way.' },
+  { title: 'Plan', body: 'After the call: a written scope, architecture sketch and fixed price.' },
+  { title: 'Build', body: 'Work starts on an agreed date. Working software from week one.' },
 ];
 
-const BUDGETS = ['Under $1k', '$1k - $2k', '$2k - $5k', '$5k+', 'Not sure yet'];
-
-const TIMELINES = ['ASAP', 'Within a month', '1 - 3 months', 'Just exploring'];
-
-const CONTACT_EMAIL = 'hamzakamran843@gmail.com';
-
 const Contact: React.FC = () => {
-  const [formData, setFormData] = useState<FormData>(EMPTY_FORM);
-  const [status, setStatus] = useState<{
-    loading: boolean;
-    success: boolean;
-    error: string | null;
-  }>({ loading: false, success: false, error: null });
+  const [form, setForm] = useState<FormData>(EMPTY);
+  const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
+  const [error, setError] = useState('');
+  // Honeypot: real people never see or fill this.
+  const [trap, setTrap] = useState('');
 
-  const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
-  ) => {
-    const { name, value } = e.target;
-    setFormData(prev => ({ ...prev, [name]: value }));
-  };
+  const onChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) =>
+    setForm(prev => ({ ...prev, [e.target.name]: e.target.value }));
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setStatus({ loading: true, success: false, error: null });
+    if (trap) return;
+    track('contact_submit');
+    setStatus('sending');
+    setError('');
 
     const apiUrl = import.meta.env.VITE_API_URL;
-
-    // A missing env var used to surface the raw developer string
-    // "API URL is not defined. Please check your environment variables."
-    // straight to the visitor. Fall back to mail instead of leaking config.
     if (!apiUrl) {
-      setStatus({
-        loading: false,
-        success: false,
-        error: `The form is unavailable right now. Please email ${CONTACT_EMAIL} directly - I reply within one business day.`,
-      });
+      setStatus('error');
+      setError(`The form is unavailable right now. Email ${PROFILE.email} or book a call instead.`);
       return;
     }
 
-    // The backend contract is name / email / subject / message, so the
-    // qualifying answers are folded into those fields rather than requiring a
-    // backend change.
+    // Backend contract is name / email / subject / message.
     const payload = {
-      name: formData.name,
-      email: formData.email,
-      subject: `New enquiry - ${formData.projectType || 'General'}${
-        formData.company ? ` (${formData.company})` : ''
-      }`,
+      name: form.name,
+      email: form.email,
+      subject: `New enquiry${form.company ? ` — ${form.company}` : ''}${form.budget ? ` (${form.budget})` : ''}`,
       message: [
-        formData.company && `Company: ${formData.company}`,
-        formData.projectType && `Project type: ${formData.projectType}`,
-        formData.budget && `Budget: ${formData.budget}`,
-        formData.timeline && `Timeline: ${formData.timeline}`,
+        ...[
+          form.company && `Company: ${form.company}`,
+          form.budget && `Budget: ${form.budget}`,
+          form.source && `Found via: ${form.source}`,
+        ].filter(Boolean),
         '',
-        formData.message,
-      ]
-        .filter(Boolean)
-        .join('\n'),
+        form.message,
+      ].join('\n'),
     };
 
     try {
-      const response = await fetch(`${apiUrl}/api/contact`, {
+      const res = await fetch(`${apiUrl}/api/contact`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
       });
-
-      const data = await response.json();
-      if (!response.ok) throw new Error(data.error || 'Failed to send message');
-
-      setStatus({ loading: false, success: true, error: null });
-      setFormData(EMPTY_FORM);
-    } catch (error) {
-      console.error('Error submitting form:', error);
-      setStatus({
-        loading: false,
-        success: false,
-        error: `Something went wrong sending that. Please email ${CONTACT_EMAIL} and I will pick it up from there.`,
-      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || 'Failed to send');
+      setStatus('sent');
+      setForm(EMPTY);
+      track('contact_success', form.budget ? { budget: form.budget } : undefined);
+    } catch {
+      setStatus('error');
+      setError(`Something went wrong sending that. Email ${PROFILE.email} and I’ll pick it up from there.`);
     }
   };
 
   return (
-    <section className={styles.contact} id="contact" aria-labelledby="contact-heading">
-      <div className={styles.contactHeader}>
-        <h2 id="contact-heading">Start a project</h2>
-        <p>
-          Tell me what you are building and what is in the way. If it is a fit, I will come back
-          with an architecture sketch and a 30-day plan. If it is not, I will tell you that too.
-        </p>
-      </div>
+    <section id="contact" className={styles.section} aria-labelledby="contact-heading">
+      <div className="container">
+        <div className={styles.grid}>
+          <Reveal className={styles.left}>
+            <p className={styles.label}>
+              <span className="status-dot" aria-hidden="true" />
+              {PROFILE.availability}
+            </p>
+            <h2 id="contact-heading" className={styles.title}>
+              Have an AI feature stuck at the <span className="em">demo stage?</span>
+            </h2>
+            <p className={styles.intro}>
+              Tell me what you’re building and what’s in the way. If it’s a fit, you’ll leave the call with
+              a plan. If it isn’t, I’ll tell you that too.
+            </p>
 
-      <div className={styles.contactContainer}>
-        <div className={styles.contactInfo}>
-          <div className={styles.infoItem}>
-            <div className={styles.infoIcon} aria-hidden="true">
-              <FaEnvelope />
-            </div>
-            <div className={styles.infoContent}>
-              <h3>Email</h3>
-              <a className={styles.emailLink} href={`mailto:${CONTACT_EMAIL}`}>
-                {CONTACT_EMAIL}
-              </a>
-            </div>
-          </div>
-
-          <div className={styles.infoItem}>
-            <div className={styles.infoIcon} aria-hidden="true">
-              <FaPhone />
-            </div>
-            <div className={styles.infoContent}>
-              <h3>Phone</h3>
-              <a href="tel:+923052449933">+92 305 2449933</a>
-            </div>
-          </div>
-
-          <div className={styles.infoItem}>
-            <div className={styles.infoIcon} aria-hidden="true">
-              <FaMapMarkerAlt />
-            </div>
-            <div className={styles.infoContent}>
-              <h3>Based in</h3>
-              <p>Lahore, Pakistan &mdash; working across US &amp; EU time zones</p>
-            </div>
-          </div>
-
-          <p className={styles.responseNote}>Typical reply time: within one business day.</p>
-
-          <div className={styles.socialLinks}>
             <a
-              href="https://www.linkedin.com/in/hamza-kamran-7b1a85294/"
+              href={PROFILE.calendly}
               target="_blank"
               rel="noopener noreferrer"
-              className={styles.socialLink}
-              aria-label="Hamza Kamran on LinkedIn"
+              className={`btn btn-primary ${styles.bigCta}`}
+              onClick={() => track('book_call_click', { location: 'contact' })}
             >
-              <FaLinkedin aria-hidden="true" />
+              Book a 30-min call <span className="arrow" aria-hidden="true">&#8599;</span>
             </a>
-            <a
-              href="https://github.com/hamzakamran01"
-              target="_blank"
-              rel="noopener noreferrer"
-              className={styles.socialLink}
-              aria-label="Hamza Kamran on GitHub"
-            >
-              <FaGithub aria-hidden="true" />
-            </a>
-          </div>
-        </div>
 
-        <form className={styles.contactForm} onSubmit={handleSubmit}>
-          {/* Status was previously announced to nobody - there was no live region. */}
-          <div aria-live="polite" role="status">
-            {status.error && <div className={styles.errorMessage}>{status.error}</div>}
-            {status.success && (
-              <div className={styles.successMessage}>
-                Thanks &mdash; that came through. I will reply within one business day.
-              </div>
-            )}
-          </div>
-
-          {/* Every field previously had a placeholder and no label at all. */}
-          <div className={styles.formGroup}>
-            <label className="visually-hidden" htmlFor="contact-name">
-              Your name
-            </label>
-            <input
-              id="contact-name"
-              type="text"
-              name="name"
-              autoComplete="name"
-              value={formData.name}
-              onChange={handleChange}
-              placeholder="Your name"
-              className={styles.formInput}
-              required
-            />
-          </div>
-
-          <div className={styles.formGroup}>
-            <label className="visually-hidden" htmlFor="contact-email">
-              Work email
-            </label>
-            <input
-              id="contact-email"
-              type="email"
-              name="email"
-              autoComplete="email"
-              value={formData.email}
-              onChange={handleChange}
-              placeholder="Work email"
-              className={styles.formInput}
-              required
-            />
-          </div>
-
-          <div className={styles.formGroup}>
-            <label className="visually-hidden" htmlFor="contact-company">
-              Company
-            </label>
-            <input
-              id="contact-company"
-              type="text"
-              name="company"
-              autoComplete="organization"
-              value={formData.company}
-              onChange={handleChange}
-              placeholder="Company (optional)"
-              className={styles.formInput}
-            />
-          </div>
-
-          <div className={styles.formGroup}>
-            <label className="visually-hidden" htmlFor="contact-project-type">
-              What do you need built?
-            </label>
-            <select
-              id="contact-project-type"
-              name="projectType"
-              value={formData.projectType}
-              onChange={handleChange}
-              className={styles.formInput}
-              required
-            >
-              <option value="">What do you need built?</option>
-              {PROJECT_TYPES.map(type => (
-                <option key={type} value={type}>
-                  {type}
-                </option>
+            <ol className={styles.steps}>
+              {STEPS.map((s, i) => (
+                <li key={s.title}>
+                  <span className={styles.stepNum}>{String(i + 1).padStart(2, '0')}</span>
+                  <span>
+                    <strong>{s.title}.</strong> {s.body}
+                  </span>
+                </li>
               ))}
-            </select>
-          </div>
+            </ol>
 
-          <div className={styles.formRow}>
-            <div className={styles.formGroup}>
-              <label className="visually-hidden" htmlFor="contact-budget">
-                Budget range
-              </label>
-              <select
-                id="contact-budget"
-                name="budget"
-                value={formData.budget}
-                onChange={handleChange}
-                className={styles.formInput}
-              >
-                <option value="">Budget range</option>
-                {BUDGETS.map(b => (
-                  <option key={b} value={b}>
-                    {b}
-                  </option>
-                ))}
-              </select>
+            <p className={styles.direct}>
+              Prefer email?{' '}
+              <a href={`mailto:${PROFILE.email}`} onClick={() => track('email_click', { location: 'contact' })}>
+                {PROFILE.email}
+              </a>
+            </p>
+          </Reveal>
+
+          <Reveal className={styles.formCard} delay={0.08}>
+            <div className={styles.formHead}>
+              <span className="mono">Or write it down</span>
+              <span className="mono">{PROFILE.replyTime}</span>
             </div>
 
-            <div className={styles.formGroup}>
-              <label className="visually-hidden" htmlFor="contact-timeline">
-                Timeline
-              </label>
-              <select
-                id="contact-timeline"
-                name="timeline"
-                value={formData.timeline}
-                onChange={handleChange}
-                className={styles.formInput}
-              >
-                <option value="">Timeline</option>
-                {TIMELINES.map(t => (
-                  <option key={t} value={t}>
-                    {t}
-                  </option>
-                ))}
-              </select>
-            </div>
-          </div>
+            {status === 'sent' ? (
+              <div className={styles.sent} role="status">
+                <span className={styles.sentIcon} aria-hidden="true">
+                  <svg viewBox="0 0 12 12">
+                    <path d="M2.5 6.2 5 8.6l4.5-5" />
+                  </svg>
+                </span>
+                <h3>Thanks, that came through.</h3>
+                <p>I’ll reply within one business day. If it’s urgent, grab a slot on the calendar.</p>
+              </div>
+            ) : (
+              <form className={styles.form} onSubmit={onSubmit} noValidate={false}>
+                <div className={styles.row}>
+                  <label className={styles.field}>
+                    <span>Name</span>
+                    <input name="name" autoComplete="name" value={form.name} onChange={onChange} required />
+                  </label>
+                  <label className={styles.field}>
+                    <span>Work email</span>
+                    <input type="email" name="email" autoComplete="email" value={form.email} onChange={onChange} required />
+                  </label>
+                </div>
 
-          <div className={styles.formGroup}>
-            <label className="visually-hidden" htmlFor="contact-message">
-              What are you trying to build?
-            </label>
-            <textarea
-              id="contact-message"
-              name="message"
-              value={formData.message}
-              onChange={handleChange}
-              placeholder="What are you trying to build, and what is in the way?"
-              className={styles.formInput}
-              rows={5}
-              required
-            />
-          </div>
+                <label className={styles.field}>
+                  <span>
+                    Company <em>optional</em>
+                  </span>
+                  <input name="company" autoComplete="organization" value={form.company} onChange={onChange} />
+                </label>
 
-          <button type="submit" className={styles.submitButton} disabled={status.loading}>
-            {status.loading ? 'Sending...' : 'Send enquiry'}
-          </button>
-        </form>
+                <label className={styles.field}>
+                  <span>What are you building, and what’s in the way?</span>
+                  <textarea name="message" rows={4} value={form.message} onChange={onChange} required />
+                </label>
+
+                <div className={styles.row}>
+                  <label className={styles.field}>
+                    <span>
+                      Budget <em>optional</em>
+                    </span>
+                    <select name="budget" value={form.budget} onChange={onChange}>
+                      <option value="">Select a range</option>
+                      {BUDGETS.map(b => (
+                        <option key={b}>{b}</option>
+                      ))}
+                    </select>
+                  </label>
+                  <label className={styles.field}>
+                    <span>
+                      How did you find me? <em>optional</em>
+                    </span>
+                    <select name="source" value={form.source} onChange={onChange}>
+                      <option value="">Select one</option>
+                      {SOURCES.map(s => (
+                        <option key={s}>{s}</option>
+                      ))}
+                    </select>
+                  </label>
+                </div>
+
+                <label className={styles.trap} aria-hidden="true">
+                  Leave empty
+                  <input tabIndex={-1} autoComplete="off" value={trap} onChange={e => setTrap(e.target.value)} />
+                </label>
+
+                <div aria-live="polite" role="status">
+                  {status === 'error' && <p className={styles.error}>{error}</p>}
+                </div>
+
+                <button type="submit" className={`btn btn-ghost ${styles.submit}`} disabled={status === 'sending'}>
+                  {status === 'sending' ? 'Sending…' : 'Send enquiry'}
+                  <span className="arrow arrow-right" aria-hidden="true">
+                    &rarr;
+                  </span>
+                </button>
+              </form>
+            )}
+          </Reveal>
+        </div>
       </div>
     </section>
   );

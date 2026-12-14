@@ -1,0 +1,98 @@
+.section {
+  padding-block: var(--section-y);
+  border-top: 1px solid var(--line);
+}
+
+.grid {
+  display: grid;
+  gap: var(--space-10);
+  align-items: start;
+}
+
+@media (min-width: 960px) {
+  .grid { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(3rem, 6vw, 6rem); }
+  .portraitWrap { position: sticky; top: calc(var(--nav-h) + var(--space-6)); }
+}
+
+.portraitWrap { position: relative; }
+
+.portrait {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: var(--r-lg);
+  border: 1px solid var(--line-strong);
+  filter: grayscale(0.35) contrast(1.05);
+  transition: filter var(--dur-slow) var(--ease-out);
+}
+
+.portraitWrap:hover .portrait { filter: none; }
+
+.clock {
+  position: absolute;
+  left: var(--space-4);
+  bottom: var(--space-4);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 0.4rem 0.8rem;
+  border-radius: var(--r-full);
+  background: rgba(11, 11, 12, 0.75);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--line-strong);
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono);
+  color: var(--text-2);
+}
+
+.story { display: grid; gap: var(--space-5); }
+
+.story p { color: var(--text-2); max-width: var(--measure); }
+
+.story p a { color: var(--text); text-decoration: underline; text-decoration-color: var(--line-focus); text-underline-offset: 3px; }
+.story p a:hover { color: var(--signal); }
+
+.story .lead {
+  font-size: var(--fs-xl);
+  line-height: 1.4;
+  letter-spacing: -0.015em;
+  color: var(--text);
+}
+
+.facts {
+  margin-top: var(--space-6);
+  border-top: 1px solid var(--line);
+}
+
+.fact {
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-4) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+@media (min-width: 640px) {
+  .fact { grid-template-columns: 9rem minmax(0, 1fr); gap: var(--space-6); }
+}
+
+.fact dt {
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono);
+  letter-spacing: var(--tracking-mono);
+  text-transform: uppercase;
+  color: var(--text-3);
+  padding-top: 3px;
+}
+
+.fact dd { font-size: var(--fs-sm); color: var(--text); }
+.fact dd a:hover { color: var(--signal); }
+
+.stack { margin-top: var(--space-4); display: grid; gap: var(--space-3); }
+
+.stack p {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  line-height: 1.9;
+  color: var(--text-2);
+  white-space: pre-wrap;
+}
