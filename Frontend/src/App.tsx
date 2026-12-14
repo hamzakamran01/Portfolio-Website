@@ -5,6 +5,7 @@ import Navigation from './components/navigation';
 import Hero from './components/sections/Hero';
 import UseCases from './components/sections/UseCases';
 import WhyMe from './components/sections/WhyMe';
+import Proof from './components/sections/Proof';
 import Backdrop from './components/fx/Backdrop';
 import Work from './components/Projects/Work';
 import Services from './components/sections/Services';
@@ -39,6 +40,7 @@ function App() {
         <ErrorBoundary FallbackComponent={ErrorFallback}>
           <UseCases />
           <Work />
+          <Proof />
           <WhyMe />
           <Services />
           <HowIWork />

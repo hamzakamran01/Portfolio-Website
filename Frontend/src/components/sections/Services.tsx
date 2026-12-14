@@ -70,7 +70,7 @@ const Services: React.FC = () => (
     <div className="container">
       <SectionHeader
         id="services-heading"
-        index="04"
+        index="05"
         label="Services"
         title={[
           'Three ways to',

@@ -20,22 +20,25 @@ interface SectionBgProps {
   side?: 'left' | 'right' | 'center';
 }
 
+// Routes keep to the margins (or the band above a section's heading) so they
+// never run through content.
 const ROUTES = {
-  right: 'M1440 120 H1180 a16 16 0 0 0 -16 16 V420 a16 16 0 0 1 -16 16 H1000 a16 16 0 0 0 -16 16 V780',
-  left: 'M0 160 H220 a16 16 0 0 1 16 16 V460 a16 16 0 0 0 16 16 H420 a16 16 0 0 1 16 16 V820',
-  center: 'M0 640 H420 a16 16 0 0 0 16 -16 V420 a16 16 0 0 1 16 -16 H988 a16 16 0 0 1 16 16 V624 a16 16 0 0 0 16 16 H1440',
+  right: 'M1440 110 H1392 a14 14 0 0 0 -14 14 V430 a14 14 0 0 1 -14 14 H1350 a14 14 0 0 0 -14 14 V860',
+  left: 'M0 150 H48 a14 14 0 0 1 14 14 V470 a14 14 0 0 0 14 14 H90 a14 14 0 0 1 14 14 V860',
+  center: 'M0 60 H520 a14 14 0 0 1 14 14 V96 a14 14 0 0 0 14 14 H892 a14 14 0 0 0 14 -14 V74 a14 14 0 0 1 14 -14 H1440',
 };
 const NODES = {
-  right: [[1164, 136], [1164, 420], [984, 452], [984, 780]],
-  left: [[236, 176], [236, 460], [436, 492], [436, 820]],
-  center: [[436, 624], [452, 404], [1004, 420], [1020, 640]],
+  right: [[1378, 124], [1378, 430], [1336, 458], [1336, 860]],
+  left: [[62, 164], [62, 470], [104, 498], [104, 860]],
+  center: [[534, 74], [548, 110], [906, 96], [920, 60]],
 };
+const ALIGN = { right: 'xMaxYMin meet', left: 'xMinYMin meet', center: 'xMidYMin meet' } as const;
 
 const Trace: React.FC<{ side: 'left' | 'right' | 'center' }> = ({ side }) => {
   const reduce = useReducedMotion();
   const d = ROUTES[side];
   return (
-    <svg className={styles.trace} viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+    <svg className={styles.trace} viewBox="0 0 1440 900" preserveAspectRatio={ALIGN[side]}>
       <motion.path
         d={d}
         className={styles.route}

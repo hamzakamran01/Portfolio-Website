@@ -120,7 +120,7 @@ const HowIWork: React.FC = () => {
       <div className="container">
         <SectionHeader
           id="process-heading"
-          index="05"
+          index="06"
           label="Process"
           title={
             <>

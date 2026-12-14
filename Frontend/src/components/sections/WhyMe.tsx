@@ -25,7 +25,7 @@ const WhyMe: React.FC = () => (
     <div className="container">
       <SectionHeader
         id="why-heading"
-        index="03"
+        index="04"
         label="Why work with me"
         title={['Senior work, without', <>the <span className="em">agency overhead.</span></>]}
         intro="Most AI projects that fail, fail on the same few things. This is how each one is handled."

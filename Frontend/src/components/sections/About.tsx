@@ -15,8 +15,7 @@ const FACTS = [
   { label: 'Based in', value: `${PROFILE.location} · ${PROFILE.hours}` },
   { label: 'Studio', value: 'Zaaric', href: PROFILE.studioUrl },
   { label: 'Education', value: 'FCIT, University of the Punjab' },
-  { label: 'Recognition', value: 'Qimam Fellow 2025 · 1 of 38 from 11,000+' },
-  { label: 'Also', value: 'Punjab delegate, National Youth Summit 2025 · LUMS debate nationals' },
+  { label: 'Recognition', value: 'Harvard HCONF ’27 delegate · Qimam Fellow 2025', href: '#proof' },
 ];
 
 const About: React.FC = () => {
@@ -28,7 +27,7 @@ const About: React.FC = () => {
       <div className="container">
         <SectionHeader
           id="about-heading"
-          index="07"
+          index="08"
           label="About"
           title={
             <>
@@ -41,10 +40,10 @@ const About: React.FC = () => {
           <Reveal className={styles.portraitWrap}>
             <img
               className={styles.portrait}
-              src="/assets/potrait1.jpg"
+              src="/assets/ceo_image.png"
               alt="Hamza Kamran"
-              width={600}
-              height={750}
+              width={575}
+              height={584}
               loading="lazy"
               decoding="async"
             />
@@ -69,8 +68,7 @@ const About: React.FC = () => {
               never met.
             </p>
             <p>
-              Outside the code, I was selected as one of 38 Qimam Fellows from more than 11,000
-              applicants, and I have debated at national level. In practice that means I’m comfortable
+              Outside the code, I have debated at national level. In practice that means I’m comfortable
               explaining technical trade-offs to the people who have to make the call.
             </p>
 
@@ -80,8 +78,8 @@ const About: React.FC = () => {
                   <dt>{f.label}</dt>
                   <dd>
                     {f.href ? (
-                      <a href={f.href} target="_blank" rel="noopener noreferrer">
-                        {f.value} <span aria-hidden="true">&#8599;</span>
+                      <a href={f.href} {...(f.href.startsWith('#') ? {} : { target: '_blank', rel: 'noopener noreferrer' })}>
+                        {f.value} <span aria-hidden="true">{f.href.startsWith('#') ? '\u2193' : '\u2197'}</span>
                       </a>
                     ) : (
                       f.value

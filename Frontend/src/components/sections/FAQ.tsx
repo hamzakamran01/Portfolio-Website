@@ -52,7 +52,7 @@ const FAQ: React.FC = () => (
         <div className={styles.aside}>
           <SectionHeader
             id="faq-heading"
-            index="08"
+            index="09"
             label="FAQ"
             align="stack"
             title={['Questions,', <span className="em">answered.</span>]}

@@ -32,15 +32,19 @@
 .cols a:hover { color: var(--signal); }
 
 .wordmark {
+  display: block;
+  width: 100%;
+  height: auto;
   margin-top: clamp(4rem, 10vw, 8rem);
-  font-size: clamp(3.5rem, 15.5vw, 15rem);
-  font-weight: 500;
-  line-height: 0.85;
-  letter-spacing: -0.055em;
-  white-space: nowrap;
-  color: transparent;
-  -webkit-text-stroke: 1px var(--line-strong);
+  overflow: visible;
   user-select: none;
+}
+.wordmark text {
+  font-family: var(--font-sans);
+  font-size: 176px;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  fill: url(#wm);
 }
 
 .bottom {

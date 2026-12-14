@@ -26,7 +26,7 @@ const Testimonials: React.FC = () => {
       <div className="container">
         <SectionHeader
           id="testimonials-heading"
-          index="06"
+          index="07"
           label="Clients"
           title={
             <>
