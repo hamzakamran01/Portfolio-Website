@@ -24,11 +24,11 @@ const About: React.FC = () => {
 
   return (
     <section id="about" className={styles.section} aria-labelledby="about-heading">
-      <SectionBg variant="contours" side="right" />
+      <SectionBg variant="trace" side="right" />
       <div className="container">
         <SectionHeader
           id="about-heading"
-          index="05"
+          index="07"
           label="About"
           title={
             <>

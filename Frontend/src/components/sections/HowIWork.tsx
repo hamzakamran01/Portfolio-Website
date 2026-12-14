@@ -116,11 +116,11 @@ const HowIWork: React.FC = () => {
 
   return (
     <section id="process" className={styles.section} aria-labelledby="process-heading">
-      <SectionBg variant="contours" side="left" />
+      <SectionBg variant="trace" side="left" />
       <div className="container">
         <SectionHeader
           id="process-heading"
-          index="03"
+          index="05"
           label="Process"
           title={
             <>

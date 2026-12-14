@@ -90,7 +90,7 @@ const Contact: React.FC = () => {
 
   return (
     <section id="contact" className={styles.section} aria-labelledby="contact-heading">
-      <SectionBg variant={['contours', 'grid']} side="center" />
+      <SectionBg variant={['trace', 'grid']} side="center" />
       <div className="container">
         <div className={styles.grid}>
           <Reveal className={styles.left}>

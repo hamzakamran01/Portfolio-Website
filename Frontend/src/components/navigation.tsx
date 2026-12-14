@@ -12,10 +12,11 @@ import styles from './Navbar.module.css';
  */
 
 const NAV_LINKS = [
+  { id: 'agents', label: 'Agents' },
   { id: 'work', label: 'Work' },
+  { id: 'why', label: 'Why me' },
   { id: 'services', label: 'Services' },
   { id: 'process', label: 'Process' },
-  { id: 'about', label: 'About' },
   { id: 'faq', label: 'FAQ' },
 ] as const;
 
@@ -194,11 +195,7 @@ const Navigation: FC<NavigationProps> = ({ variant = 'home' }) => {
           }}
         >
           <span className={styles.logoMark} aria-hidden="true">
-            <svg viewBox="0 0 32 32">
-              <path d="M8 23V9M8 16h9M17 9v14" />
-              <path d="M17 16l6.2-5.4" />
-              <circle cx="24" cy="9" r="2.6" />
-            </svg>
+            HK
           </span>
           <span className={styles.logoName}>Hamza Kamran</span>
         </a>

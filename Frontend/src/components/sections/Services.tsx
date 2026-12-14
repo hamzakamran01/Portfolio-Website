@@ -66,11 +66,11 @@ const ENGAGEMENTS: Engagement[] = [
 
 const Services: React.FC = () => (
   <section id="services" className={styles.section} aria-labelledby="services-heading">
-    <SectionBg variant={['horizon', 'grid']} side="center" />
+    <SectionBg variant={['marks', 'grid']} side="center" />
     <div className="container">
       <SectionHeader
         id="services-heading"
-        index="02"
+        index="04"
         label="Services"
         title={[
           'Three ways to',

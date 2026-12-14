@@ -3,10 +3,9 @@ import { ErrorBoundary } from 'react-error-boundary';
 import { Analytics } from '@vercel/analytics/react';
 import Navigation from './components/navigation';
 import Hero from './components/sections/Hero';
-import Manifesto from './components/sections/Manifesto';
-import Marquee from './components/fx/Marquee';
+import UseCases from './components/sections/UseCases';
+import WhyMe from './components/sections/WhyMe';
 import Backdrop from './components/fx/Backdrop';
-import { useSpotlight } from './hooks/useSpotlight';
 import Work from './components/Projects/Work';
 import Services from './components/sections/Services';
 import HowIWork from './components/sections/HowIWork';
@@ -27,7 +26,6 @@ import { useLenis } from './hooks/useLenis';
  */
 function App() {
   useLenis();
-  useSpotlight();
 
   return (
     <MotionConfig reducedMotion="user">
@@ -39,9 +37,9 @@ function App() {
       <main id="main">
         <Hero />
         <ErrorBoundary FallbackComponent={ErrorFallback}>
-          <Marquee items={['Evals before features', 'Ship every week', 'Cost is a constraint', 'Your code, your cloud']} />
-          <Manifesto />
+          <UseCases />
           <Work />
+          <WhyMe />
           <Services />
           <HowIWork />
           <Testimonials />

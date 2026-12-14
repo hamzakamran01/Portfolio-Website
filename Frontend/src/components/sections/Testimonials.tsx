@@ -22,11 +22,11 @@ const Testimonials: React.FC = () => {
 
   return (
     <section id="testimonials" className={styles.section} aria-labelledby="testimonials-heading">
-      <SectionBg variant="dots" side="right" />
+      <SectionBg variant="grid" side="right" />
       <div className="container">
         <SectionHeader
           id="testimonials-heading"
-          index="04"
+          index="06"
           label="Clients"
           title={
             <>

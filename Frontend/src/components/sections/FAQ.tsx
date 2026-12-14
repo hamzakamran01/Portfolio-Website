@@ -46,13 +46,13 @@ const QUESTIONS = [
 
 const FAQ: React.FC = () => (
   <section id="faq" className={styles.section} aria-labelledby="faq-heading">
-    <SectionBg variant="horizon" side="left" />
+    <SectionBg variant="marks" side="left" />
     <div className="container">
       <div className={styles.layout}>
         <div className={styles.aside}>
           <SectionHeader
             id="faq-heading"
-            index="06"
+            index="08"
             label="FAQ"
             align="stack"
             title={['Questions,', <span className="em">answered.</span>]}

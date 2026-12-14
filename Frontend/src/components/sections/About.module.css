@@ -36,7 +36,7 @@
   gap: var(--space-3);
   padding: 0.4rem 0.8rem;
   border-radius: var(--r-full);
-  background: rgba(3, 24, 21, 0.75);
+  background: rgba(11, 13, 16, 0.85);
   backdrop-filter: blur(8px);
   border: 1px solid var(--line-strong);
   font-family: var(--font-mono);

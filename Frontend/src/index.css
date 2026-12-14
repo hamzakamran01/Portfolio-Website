@@ -15,7 +15,7 @@ html {
   text-rendering: optimizeLegibility;
   background: var(--bg);
   color-scheme: dark;
-  scrollbar-color: #145a4c var(--bg);
+  scrollbar-color: var(--line-strong) var(--bg);
 }
 
 body {
@@ -46,18 +46,6 @@ ul, ol { list-style: none; }
 
 ::selection { background: var(--signal); color: var(--text-on-signal); }
 
-/* Grain gives the colour field some material. */
-body::after {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  pointer-events: none;
-  opacity: 0.04;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-
-/* Content sits above the fixed backdrop. */
 main, footer { position: relative; z-index: 1; }
 
 /* ── Focus ────────────────────────────────────────────────────────────── */
@@ -102,73 +90,68 @@ main, footer { position: relative; z-index: 1; }
   padding-inline: var(--gutter);
 }
 
-/* The one word that matters, lit by the signal gradient. */
+/* The word that matters, lit in saffron. */
 .em {
   font-style: normal;
   background: var(--grad-text);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  padding-right: 0.03em;
+  padding-right: 0.02em;
 }
 
-/* Small annotation voice. */
 .mono {
   font-family: var(--font-mono);
   font-size: var(--fs-mono);
   letter-spacing: var(--tracking-mono);
-  text-transform: uppercase;
   color: var(--text-3);
 }
 
-/* Section eyebrow: a node glyph + spaced caps. */
+/* Section label: a redline tick + sentence-case text. */
 .eyebrow {
   display: inline-flex;
   align-items: center;
-  gap: 0.7rem;
-  font-family: var(--font-mono);
-  font-size: var(--fs-mono);
-  letter-spacing: var(--tracking-mono);
-  text-transform: uppercase;
+  gap: 0.65rem;
+  font-size: var(--fs-sm);
+  font-weight: 500;
   color: var(--text-2);
 }
 .eyebrow::before {
   content: '';
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  border: 2px solid var(--signal);
-  box-shadow: 0 0 12px rgba(52, 227, 172, 0.6);
+  width: 14px;
+  height: 2px;
+  background: var(--signal);
 }
 
-/* ── Glass surface ────────────────────────────────────────────────────── */
+/* ── Panel (class kept as .glass across components) ───────────────────── */
 .glass {
   position: relative;
-  isolation: isolate;
   border-radius: var(--r-lg);
   background: var(--glass-bg);
-  box-shadow: var(--glass-shadow);
-  -webkit-backdrop-filter: var(--glass-blur);
-  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow), 0 30px 60px -40px rgba(0, 3, 15, 0.9);
+  transition: box-shadow var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-out);
 }
+.glass:hover { box-shadow: inset 0 0 0 1px var(--line-strong), inset 0 1px 0 rgba(180, 200, 255, 0.16), 0 30px 60px -36px rgba(0, 3, 15, 0.95); }
 
-/* Cursor spotlight (--mx/--my set by useSpotlight). */
-.glass::before {
+/* Registration marks: four corner ticks that lock onto a panel on hover. */
+.marks { position: relative; }
+.marks::before,
+.marks::after {
   content: '';
   position: absolute;
-  inset: 0;
-  z-index: -1;
-  border-radius: inherit;
-  pointer-events: none;
+  width: 12px;
+  height: 12px;
+  border: 0 solid var(--signal);
   opacity: 0;
-  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(120, 255, 210, 0.12), transparent 60%);
-  transition: opacity var(--dur-base) var(--ease-out);
+  transition: opacity var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-settle);
+  pointer-events: none;
 }
-.glass:hover::before { opacity: 1; }
-
-@supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
-  .glass { background: linear-gradient(150deg, #0a332d, #04201c); }
-}
+.marks::before { top: -5px; left: -5px; border-width: 1.5px 0 0 1.5px; transform: translate(-6px, -6px); }
+.marks::after { bottom: -5px; right: -5px; border-width: 0 1.5px 1.5px 0; transform: translate(6px, 6px); }
+.marks:hover::before,
+.marks:hover::after,
+.marks:focus-within::before,
+.marks:focus-within::after { opacity: 1; transform: none; }
 
 /* ── Buttons ──────────────────────────────────────────────────────────── */
 .btn {
@@ -176,69 +159,54 @@ main, footer { position: relative; z-index: 1; }
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.7em;
-  min-height: 54px;
-  padding: 0 1.6rem;
-  border-radius: var(--r-full);
+  gap: 0.65em;
+  min-height: 50px;
+  padding: 0 1.4rem;
+  border-radius: var(--r-md);
   font-size: var(--fs-sm);
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: -0.005em;
   white-space: nowrap;
   transition:
-    transform 0.7s var(--ease-out),
-    box-shadow 0.5s var(--ease-out),
-    background 0.4s var(--ease-out),
-    color 0.3s;
+    background var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
 }
-.btn:hover { transform: translateY(-2px); }
-.btn:active { transform: translateY(0) scale(0.98); transition-duration: 0.15s; }
+.btn:active { transform: translateY(1px); }
 
 .btn-primary {
   background: var(--grad-signal);
   color: var(--text-on-signal);
-  font-weight: 600;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.6),
-    inset 0 -2px 6px rgba(0, 60, 44, 0.35),
-    0 0 0 1px #13b98b,
-    var(--glow-signal);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), inset 0 -2px 4px rgba(150, 80, 0, 0.25), var(--glow-signal);
 }
 .btn-primary:hover {
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.7),
-    inset 0 -2px 6px rgba(0, 60, 44, 0.35),
-    0 0 0 1px #13b98b,
-    0 26px 60px -12px rgba(52, 227, 172, 0.75);
+  transform: translateY(-1px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65), inset 0 -2px 4px rgba(150, 80, 0, 0.25), 0 18px 44px -12px rgba(255, 181, 71, 0.7);
 }
 
 .btn-ghost {
   color: var(--text);
-  background: rgba(160, 255, 225, 0.04);
-  box-shadow: inset 0 0 0 1px var(--line-strong), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
+  background: rgba(142, 168, 255, 0.05);
+  box-shadow: inset 0 0 0 1px var(--line-strong), inset 0 1px 0 rgba(180, 200, 255, 0.08);
 }
-.btn-ghost:hover {
-  background: rgba(160, 255, 225, 0.09);
-  box-shadow: inset 0 0 0 1px var(--line-focus), inset 0 1px 0 rgba(255, 255, 255, 0.12);
-}
+.btn-ghost:hover { background: rgba(142, 168, 255, 0.1); box-shadow: inset 0 0 0 1px var(--line-focus); }
 
 .btn .arrow {
   display: inline-grid;
   place-items: center;
-  transition: transform 0.6s var(--ease-out);
+  transition: transform var(--dur-base) var(--ease-settle);
 }
-.btn:hover .arrow { transform: translate(3px, -3px); }
+.btn:hover .arrow { transform: translate(2px, -2px); }
 .btn:hover .arrow-right { transform: translateX(4px); }
 
 /* Live status dot. */
 .status-dot {
   position: relative;
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
-  background: var(--signal);
-  box-shadow: 0 0 10px rgba(52, 227, 172, 0.8);
+  background: #3ddc84;
   flex-shrink: 0;
 }
 .status-dot::after {
@@ -246,7 +214,7 @@ main, footer { position: relative; z-index: 1; }
   position: absolute;
   inset: -4px;
   border-radius: 50%;
-  border: 1px solid var(--signal);
+  border: 1px solid #3ddc84;
   opacity: 0;
   animation: ping 2.4s var(--ease-out) infinite;
 }
@@ -269,10 +237,13 @@ main, footer { position: relative; z-index: 1; }
   margin-top: var(--space-5);
   padding: var(--space-3) var(--space-6);
   border: 1px solid var(--line-strong);
-  border-radius: var(--r-full);
+  border-radius: var(--r-md);
 }
 
 [id] { scroll-margin-top: calc(var(--nav-h) + var(--space-4)); }
+
+main > section, main > div > section { position: relative; }
+main section > .container { position: relative; z-index: 1; }
 
 @media (pointer: coarse) {
   button, .btn, [role='button'] { min-height: 44px; }
@@ -286,7 +257,3 @@ main, footer { position: relative; z-index: 1; }
     scroll-behavior: auto !important;
   }
 }
-
-/* Sections host a decorative SectionBg; content stacks above it. */
-main > section, main > div > section { position: relative; }
-main section > .container { position: relative; z-index: 1; }

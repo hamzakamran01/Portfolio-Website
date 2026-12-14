@@ -21,18 +21,13 @@
 .card:hover { transform: translateY(-6px); }
 
 .highlight {
-  background:
-    radial-gradient(120% 70% at 50% 0%, rgba(160, 255, 225, 0.28), transparent 65%),
-    linear-gradient(165deg, rgba(52, 227, 172, 0.34), rgba(18, 150, 115, 0.16) 50%, rgba(4, 50, 42, 0.55));
-  box-shadow:
-    inset 0 0 0 1px rgba(127, 245, 207, 0.45),
-    inset 0 1px 0 rgba(255, 255, 255, 0.3),
-    0 40px 90px -40px rgba(52, 227, 172, 0.55);
+  background: var(--bg-elevated);
+  box-shadow: inset 0 0 0 1px var(--line-strong), inset 0 3px 0 var(--signal);
 }
 
 @media (min-width: 960px) {
-  .highlight { transform: translateY(-14px); }
-  .highlight:hover { transform: translateY(-20px); }
+  .highlight { transform: translateY(-12px); }
+  .highlight:hover { transform: translateY(-16px); }
 }
 
 .cardHead {
@@ -60,7 +55,6 @@
   font-weight: 500;
   letter-spacing: var(--tracking-mono);
   text-transform: uppercase;
-  box-shadow: 0 6px 18px -6px rgba(52, 227, 172, 0.8);
 }
 
 .name {

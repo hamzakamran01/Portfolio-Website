@@ -88,11 +88,11 @@ const Work: React.FC = () => {
 
   return (
     <section id="work" className={styles.section} aria-labelledby="work-heading">
-      <SectionBg variant={['horizon', 'dots']} side="left" />
+      <SectionBg variant={['marks', 'grid']} side="left" />
       <div className="container">
         <SectionHeader
           id="work-heading"
-          index="01"
+          index="02"
           label="Selected work"
           title={[
             'Systems in production,',

@@ -71,7 +71,7 @@
 
 .tabActive .node { border-color: var(--signal); background: var(--signal-dim); }
 .tabActive .nodeNum, .tabDone .nodeNum { color: var(--signal); }
-.tabDone .node { border-color: rgba(52, 227, 172, 0.4); }
+.tabDone .node { border-color: rgba(255, 77, 46, 0.45); }
 
 .tabText { display: grid; gap: 2px; }
 
