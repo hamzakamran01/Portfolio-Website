@@ -1,0 +1,628 @@
+/* ============================================================================
+   Work flight. Two modes share one markup:
+   - default: a calm two-column list of cards with captions (no JS, reduced
+     motion, crawlers)
+   - .on3d: a pinned stage where the camera flies through the projects
+   ========================================================================= */
+
+.flight {
+  position: relative;
+  width: min(var(--container), 100%);
+  margin: clamp(2.5rem, 5vw, 4rem) auto 0;
+  padding-inline: var(--gutter);
+}
+
+/* ── Default: list ──────────────────────────────────────────────────────── */
+.stage { position: relative; }
+.field, .hud, .cursor, .sat, .chip, .fog, .stop { display: none; }
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: clamp(2.5rem, 5vw, 4rem) var(--space-6);
+}
+
+@media (min-width: 900px) {
+  .list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.card { position: relative; }
+
+.frame {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: var(--r-lg);
+  background: var(--bg-raised);
+  box-shadow: inset 0 0 0 1px var(--line-strong), 0 40px 90px -40px rgba(0, 3, 15, 0.95);
+}
+
+.chrome {
+  display: flex;
+  align-items: center;
+  gap: 0.42em;
+  height: 2.5em;
+  padding-inline: 0.95em;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-3);
+  background: linear-gradient(180deg, rgba(22, 38, 84, 0.95), rgba(11, 21, 50, 0.95));
+  box-shadow: inset 0 -1px 0 var(--line);
+}
+
+.chrome i {
+  width: 0.62em;
+  height: 0.62em;
+  border-radius: 50%;
+  background: rgba(142, 168, 255, 0.28);
+}
+
+.chrome i:first-child { background: var(--signal); }
+
+.chrome span {
+  margin-inline: auto;
+  padding: 0.18em 1.1em;
+  border-radius: var(--r-full);
+  background: rgba(5, 10, 26, 0.6);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 60%;
+  transform: translateX(-1.2em);
+}
+
+.shot {
+  display: block;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+}
+
+.shot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top left;
+  transition: transform 1.4s var(--ease-out);
+}
+
+.frame:hover .shot img { transform: scale(1.03); }
+
+.sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(38% 50% at var(--mx, 30%) var(--my, 0%), rgba(255, 214, 150, 0.16), transparent 70%);
+  opacity: 0;
+  transition: opacity var(--dur-base) var(--ease-out);
+}
+
+.frame:hover .sheen { opacity: 1; }
+
+.cap { margin-top: var(--space-5); }
+
+.capNum {
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono);
+  color: var(--signal);
+}
+
+.capNum span { color: var(--text-3); }
+
+.capTitle {
+  margin-top: var(--space-2);
+  font-size: var(--fs-2xl);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: var(--tracking-heading);
+}
+
+.capClient { margin-top: var(--space-1); font-size: var(--fs-sm); color: var(--text-3); }
+.capResult { margin-top: var(--space-3); font-size: var(--fs-base); color: var(--text-2); max-width: 46ch; }
+
+.capStats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+  margin-top: var(--space-4);
+}
+
+.capStats dt {
+  font-size: var(--fs-lg);
+  font-weight: 600;
+  background: var(--grad-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.capStats dd { font-size: 0.75rem; color: var(--text-3); }
+
+/* ── 3D: the flight ─────────────────────────────────────────────────────── */
+.on3d {
+  width: 100%;
+  padding: 0;
+  height: calc((var(--n) - 1) * 92svh + 100svh);
+}
+
+@media (max-width: 699px) {
+  .on3d { height: calc((var(--n) - 1) * 78svh + 100svh); }
+}
+
+/* Touch screens: one stop per project, so a swipe moves one project. */
+:global(html.flight-snap) { scroll-snap-type: y proximity; }
+
+.on3d .stop {
+  display: block;
+  position: absolute;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+.on3d .stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* The light the projects hang in. */
+.on3d .stage::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(46% 42% at 50% 48%, rgba(61, 107, 255, 0.24), rgba(61, 107, 255, 0.07) 55%, transparent 76%),
+    radial-gradient(30% 26% at 50% 52%, rgba(255, 181, 71, 0.07), transparent 70%);
+}
+
+/* Fade the stage into the page above and below. */
+.on3d .stage::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  background: linear-gradient(180deg, var(--bg) 0%, transparent 9%, transparent 91%, var(--bg) 100%);
+  opacity: 0.85;
+}
+
+.on3d .field {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.on3d .scene { position: absolute; inset: 0; }
+
+.on3d .world {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+}
+
+.on3d .list {
+  display: block;
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+
+.on3d .card {
+  position: absolute;
+  left: calc(var(--cw) * -0.5);
+  top: calc(var(--cw) * -0.3125 - 1.25em);
+  width: var(--cw);
+  font-size: clamp(9px, calc(var(--cw) * 0.0128), 13px);
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.on3d .card.current { pointer-events: auto; }
+
+.on3d .frame {
+  border-radius: calc(var(--cw) * 0.018);
+  box-shadow:
+    inset 0 0 0 1px rgba(196, 210, 255, 0.22),
+    0 70px 140px -50px rgba(0, 0, 0, 0.95),
+    0 0 0 1px rgba(5, 10, 26, 0.6);
+  cursor: none;
+}
+
+@media (hover: none) { .on3d .frame { cursor: pointer; } }
+
+.on3d .chrome { font-size: 1em; }
+
+.on3d .fog {
+  display: block;
+  position: absolute;
+  inset: 0;
+  background: var(--bg);
+  opacity: var(--fog, 0);
+  pointer-events: none;
+}
+
+/* Caption stays in the document for screen readers and crawlers. */
+.on3d .cap {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  margin: 0;
+}
+
+/* Numbers pinned to the card's edges, arriving as it comes into focus. */
+.on3d .chip {
+  --show: clamp(0, calc((var(--f, 0) - var(--k) * 0.16) / 0.55), 1);
+  display: flex;
+  flex-direction: column;
+  gap: 0.15em;
+  position: absolute;
+  z-index: 2;
+  padding: 0.85em 1.1em 0.8em;
+  border-radius: 0.9em;
+  font-size: clamp(10px, calc(var(--cw) * 0.0135), 14px);
+  background: linear-gradient(180deg, rgba(22, 38, 84, 0.94), rgba(9, 18, 44, 0.94));
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 181, 71, 0.26),
+    inset 0 1px 0 rgba(255, 230, 190, 0.12),
+    0 24px 50px -18px rgba(0, 0, 0, 0.9);
+  opacity: var(--show);
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.on3d .chip b {
+  font-size: 2em;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  background: var(--grad-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.on3d .chip span {
+  font-family: var(--font-mono);
+  font-size: 0.82em;
+  letter-spacing: 0.02em;
+  color: var(--text-2);
+}
+
+.on3d .chip::before {
+  content: '';
+  position: absolute;
+  top: 1.05em;
+  right: 1em;
+  width: 0.45em;
+  height: 0.45em;
+  border-radius: 50%;
+  background: var(--signal);
+  box-shadow: 0 0 0 0.3em rgba(255, 181, 71, 0.16);
+}
+
+.on3d .chip:nth-of-type(1) {
+  left: -7%;
+  top: 58%;
+  transform: translate3d(calc((1 - var(--show)) * -2.4em), 0, 0);
+}
+
+.on3d .chip:nth-of-type(2) {
+  right: -6%;
+  top: 9%;
+  transform: translate3d(calc((1 - var(--show)) * 2.4em), 0, 0);
+}
+
+.on3d .chip:nth-of-type(3) {
+  right: -9%;
+  top: 50%;
+  transform: translate3d(calc((1 - var(--show)) * 2.4em), 0, 0);
+}
+
+@media (max-width: 699px) {
+  .on3d .chip { font-size: 10.5px; padding: 0.75em 0.95em 0.7em; }
+  .on3d .chip:nth-of-type(1) { left: -2%; top: auto; bottom: -16%; }
+  .on3d .chip:nth-of-type(2) { right: -2%; top: auto; bottom: -16%; }
+  .on3d .chip:nth-of-type(3) { display: none; }
+}
+
+/* The project's own screens, floating at their own depths. */
+.on3d .sat {
+  display: block;
+  position: absolute;
+  left: 0;
+  top: 0;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: 6px;
+  background: var(--bg-raised);
+  box-shadow: inset 0 0 0 1px rgba(196, 210, 255, 0.2), 0 30px 60px -24px rgba(0, 0, 0, 0.9);
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.sat img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top left;
+}
+
+/* ── HUD ────────────────────────────────────────────────────────────────── */
+.on3d .hud {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding:
+    calc(var(--nav-h) + var(--space-4))
+    max(var(--gutter), calc((100% - var(--container)) / 2 + var(--gutter)))
+    clamp(1.25rem, 3.6vh, 2.25rem);
+  pointer-events: none;
+}
+
+/* A scrim so the caption always reads over whatever floats behind it. */
+.on3d .hud::before {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 34%;
+  z-index: -1;
+  background: linear-gradient(0deg, rgba(5, 10, 26, 0.72) 0%, rgba(5, 10, 26, 0.5) 45%, transparent 100%);
+}
+
+.hudTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.hudLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-2);
+}
+
+.hudDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--signal);
+  box-shadow: 0 0 0 4px var(--signal-dim);
+}
+
+.hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: var(--fs-xs);
+  color: var(--text-3);
+}
+
+.hint i {
+  position: relative;
+  width: 1px;
+  height: 26px;
+  background: var(--line-strong);
+  overflow: hidden;
+}
+
+.hint i::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: -40%;
+  width: 1px;
+  height: 40%;
+  background: var(--signal);
+  animation: drop 1.8s var(--ease-in-out) infinite;
+}
+
+@keyframes drop { to { top: 100%; } }
+
+.hudBot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-6);
+}
+
+.now {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-5);
+  min-width: 0;
+  animation: swap 0.7s var(--ease-out) both;
+}
+
+@keyframes swap {
+  from { opacity: 0; transform: translateY(12px); filter: blur(4px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+
+.nowNum {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  font-size: clamp(2.6rem, min(4.6vw, 7.5vh), 4.4rem);
+  font-weight: 700;
+  line-height: 0.82;
+  letter-spacing: -0.05em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.nowNum small {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  color: var(--text-3);
+}
+
+.nowText {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+  padding-left: var(--space-5);
+  border-left: 1px solid var(--line-strong);
+}
+
+.nowClient {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--signal);
+}
+
+.nowTitle {
+  font-size: clamp(1.3rem, 1rem + 0.9vw, 1.9rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: var(--tracking-heading);
+}
+
+.nowResult {
+  max-width: 50ch;
+  font-size: var(--fs-sm);
+  line-height: 1.45;
+  color: var(--text-2);
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+  flex-shrink: 0;
+  pointer-events: auto;
+}
+
+.rail {
+  position: relative;
+  display: flex;
+  gap: 4px;
+}
+
+.tick {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 36px;
+  min-height: 0 !important;
+}
+
+.tick span {
+  width: 3px;
+  height: 14px;
+  border-radius: 2px;
+  background: rgba(142, 168, 255, 0.3);
+  transition: height var(--dur-base) var(--ease-settle), background var(--dur-base) var(--ease-out);
+}
+
+.tick:hover span { height: 22px; background: var(--text-2); }
+.tickOn span { height: 26px; background: var(--signal); box-shadow: 0 0 14px rgba(255, 181, 71, 0.6); }
+
+/* Progress beneath the ticks. */
+.rail::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--signal), var(--signal-soft));
+  transform-origin: 0 50%;
+  transform: scaleX(var(--p, 0));
+}
+
+.ctaShort { display: none; }
+
+/* Cursor badge over the card in focus. */
+.on3d .cursor {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 5;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.cursor > span {
+  display: grid;
+  place-items: center;
+  width: 96px;
+  height: 96px;
+  margin: -48px 0 0 -48px;
+  border-radius: 50%;
+  background: var(--grad-signal);
+  color: var(--text-on-signal);
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.15;
+  text-align: center;
+  box-shadow: var(--glow-signal);
+  transform: scale(0);
+  transition: transform 0.45s var(--ease-settle);
+}
+
+.cursorOn > span { transform: scale(1); }
+
+/* Phones: the story sits under the card; the bottom bar steps aside. */
+@media (max-width: 699px) {
+  .hint { display: none; }
+  .hudBot { flex-direction: column; align-items: stretch; gap: var(--space-4); }
+  .now { gap: var(--space-4); align-items: flex-start; }
+  .nowNum { font-size: 2.6rem; }
+  .nowText { padding-left: var(--space-4); }
+  .nowTitle { font-size: 1.3rem; }
+  .nowResult {
+    font-size: 0.875rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .controls { justify-content: space-between; }
+  .ctaLong { display: none; }
+  .ctaShort { display: inline; }
+  .cta { min-height: 44px; padding-inline: 1.1rem; }
+}
+
+@media (max-height: 640px) and (min-width: 700px) {
+  .nowResult { display: none; }
+}

@@ -34,3 +34,6 @@
 @media (min-width: 900px) {
   .bar { display: none; }
 }
+
+/* Out of the way while the Work flight is pinned: its own story sits there. */
+:global(html[data-flight='on']) .bar { transform: translateY(140%); }
