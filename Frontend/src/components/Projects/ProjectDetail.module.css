@@ -33,6 +33,14 @@
   color: var(--text);
 }
 
+.brief {
+  margin-top: var(--space-5);
+  max-width: 68ch;
+  font-size: var(--fs-lg);
+  line-height: 1.6;
+  color: var(--text-2);
+}
+
 .tldr {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));

@@ -16,13 +16,14 @@ Contact: book a 30-minute call or send a message at https://hamzakamran.tech/#co
 - [RAG development](https://hamzakamran.tech/rag-development): AI that answers accurately from your own documents
 
 ## Case studies
-- [AI HealthDost](https://hamzakamran.tech/work/ai-health-dost): turns scattered paper medical records into one searchable health memory, in Urdu or English
-- [DocSmith](https://hamzakamran.tech/work/docsmith): software delivery assurance and MCP server for coding agents; every statement in the handover report is checked against a deterministic code graph (526/526 planted errors caught)
-- [DigiQMS](https://hamzakamran.tech/work/digiqms): 45% lower average patient wait across 5,000+ daily tokens at 99.99% uptime
-- [CleanPro CRM](https://hamzakamran.tech/work/cleanpro-crm): 80% less time per sales proposal for US cleaning companies
-- [LegalBridge AI](https://hamzakamran.tech/work/legalbridge-ai): multi-agent pipeline that drafts the right legal document from a plain-language problem
-- [MedConnect Rx](https://hamzakamran.tech/work/medconnect-rx): HIPAA-grade pharmacy commerce with encrypted records and audit trails
-- [United by Art](https://hamzakamran.tech/work/united-by-art): 200+ beta users on an MVP built from a US founder's idea
+- [AI HealthDost](https://hamzakamran.tech/work/ai-health-dost): multimodal medical-record intelligence; vision OCR and strict-schema extraction, a human check before saving, five agents per record and cited pgvector RAG in Urdu or English
+- [DocSmith](https://hamzakamran.tech/work/docsmith): deterministic code-graph verification engine and MCP server for AI-written software; every statement in the handover report is checked against the code graph (526/526 planted errors caught)
+- [DigiQMS](https://hamzakamran.tech/work/digiqms): event-driven queue orchestration with geofenced presence; 45% lower average wait across 5,000+ daily tokens at 99.99% uptime
+- [MedConnect Rx](https://hamzakamran.tech/work/medconnect-rx): autonomous multi-agent pharmacy operations for a US client, with a gpt-4o decision agent and human approval above an autonomy threshold
+- [CleanPro CRM](https://hamzakamran.tech/work/cleanpro-crm): AI proposal engine with a rules-based pricing engine and behaviour-triggered follow-ups; 80% less time per proposal
+- [United by Art](https://hamzakamran.tech/work/united-by-art): async FastAPI social graph and talent marketplace; 200+ beta users on an MVP built for a US founder
+- [EarnSight](https://hamzakamran.tech/work/earnsight): six-service platform with statistical anomaly detection across gig workers' income streams
+- [CareerPath AI](https://hamzakamran.tech/work/career-ai): hybrid RIASEC recommender (KMeans + cosine similarity) over 900+ O*NET occupations, 85% match accuracy
 
 ## Profiles
 - [LinkedIn](https://www.linkedin.com/in/hamza-kamran-7b1a85294/)
