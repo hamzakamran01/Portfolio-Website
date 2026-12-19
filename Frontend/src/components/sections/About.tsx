@@ -40,10 +40,10 @@ const About: React.FC = () => {
           <Reveal className={styles.portraitWrap}>
             <img
               className={styles.portrait}
-              src="/assets/ceo_image.png"
+              src="/assets/ceo_image.jpeg"
               alt="Hamza Kamran, AI engineer and AI agent developer"
-              width={575}
-              height={584}
+              width={574}
+              height={976}
               loading="lazy"
               decoding="async"
             />
