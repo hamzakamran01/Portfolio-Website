@@ -17,6 +17,7 @@ Contact: book a 30-minute call or send a message at https://hamzakamran.tech/#co
 
 ## Case studies
 - [AI HealthDost](https://hamzakamran.tech/work/ai-health-dost): turns scattered paper medical records into one searchable health memory, in Urdu or English
+- [DocSmith](https://hamzakamran.tech/work/docsmith): software delivery assurance and MCP server for coding agents; every statement in the handover report is checked against a deterministic code graph (526/526 planted errors caught)
 - [DigiQMS](https://hamzakamran.tech/work/digiqms): 45% lower average patient wait across 5,000+ daily tokens at 99.99% uptime
 - [CleanPro CRM](https://hamzakamran.tech/work/cleanpro-crm): 80% less time per sales proposal for US cleaning companies
 - [LegalBridge AI](https://hamzakamran.tech/work/legalbridge-ai): multi-agent pipeline that drafts the right legal document from a plain-language problem

@@ -119,6 +119,128 @@ export const projects: Project[] = [
   },
 
   {
+    id: 'docsmith',
+    client: 'Own product · Software agencies, freelancers & agent-driven teams',
+    result: 'Every statement in the handover is checked against a deterministic code graph: 526 of 526 planted errors caught, 281 of 281 call relations verified.',
+    title: 'DocSmith',
+    subtitle: 'Software Delivery Assurance for the Age of Coding Agents',
+    tagline: 'From what was promised to what can be proven.',
+    description: 'Local-first delivery assurance platform and MCP server that keeps coding agents on the approved spec and hands over a branded, technically verified report bound to the exact commit delivered.',
+    longDescription: 'DocSmith is a local-first software delivery assurance platform. A deterministic code-intelligence engine (tree-sitter parsing into a typed, provenance-labelled code graph) sits under a claim-level verification pipeline, an MCP server for Claude Code, Codex and Cursor, a pull-request drift guard, and a renderer that turns the evidence into branded PDF, DOCX, HTML and Markdown reports with a signed, commit-bound certificate.',
+    overview: 'DocSmith runs one unbroken chain across seven stages: Scope, Architect, Document, Plan & Build, Guard, Verify and Hand over. It reads statements of work, emails and call notes, flags every phrase nobody can test, drafts the client questions and versions the spec as REQ files with stable acceptance-criteria IDs only after a human approves it. Architecture decisions are recorded as ADRs linked to the requirements they serve and enforced as rules on every commit. Coding agents get their tasks, bounded code context and verification calls over MCP (plan_next, context, check_drift, verify, propose_change), so new scope becomes a change request instead of unbilled work. At hand-over, every acceptance criterion is traced requirement → symbol → test → commit and classified as supported, inferred, failed or unverified. The result is an acceptance, handover or specification report in the agency\'s own brand, with gaps disclosed rather than hidden and a certificate anyone can verify online or offline.',
+    challenge: 'Coding agents made building fast, but proving the work stayed manual and now takes longer than the build. A vague SOW turns into a dispute at sign-off, agents quietly drift from the approved scope across pull requests, and "done" is self-reported. Existing AI documentation tools hand raw source to a model and inherit its habit of inventing functions, parameters and call relationships; they are cloud wikis that need the code uploaded, and nobody on a small team can afford to fact-check them before a client reads the result.',
+    solution: 'I designed DocSmith so the model never owns a fact. Extraction is deterministic: tree-sitter parses Python, JavaScript, TypeScript, JSX and TSX in a parallel process pool with a per-file content-hashed cache, never executes the analysed code and never writes to the repository. Facts are validated into a Pydantic intermediate representation (SIR 2.0) with stable entity IDs, byte-exact spans, SHA-256 source hashes, per-file diagnostics and typed calls/imports/extends/contains edges. Every call edge carries its provenance (same-module, imported, typed, self/super, name-guess or external); Python resolution tracks assignment and alias state per call site and walks C3 MRO, and JS/TS resolution follows tsconfig paths and package.json exports. Tables, diagrams, metrics and the symbol index are computed from that graph. The LLM only writes prose, from extracted facts or from entity snippets admitted by a six-rule AST and call-graph gate, bin-packed against a token budget and drafted in parallel behind a token-bucket TPM/RPM limiter with retry, fallback model and a fact-only fallback, so a run never fails and works fully offline. Every sentence is then parsed into a claim ledger: names, signatures, async-ness, decorators and counts must match exactly, while calls and inheritance count as supported only when a graph edge of a provenance class measured precise against independent oracles (Python ast/symtable, PyCG, Jedi and pyan) backs them. A contradiction gets one bounded repair, otherwise it is removed and visibly marked, and every report ends with an Accuracy Card computed from the ledger.',
+    impact: 'Measured on pinned public repositories (itsdangerous, requests and a fixture), not on demos: 526 of 526 planted errors caught across twelve error classes (async flips, swapped callees, wrong bases, invented classes, wrong counts) with zero false contradictions, and a 1,553-claim ledger for requests built in 0.71 s. Trusted call edges agree with independent oracles at 99.4% precision. Head to head on identical inputs, DocSmith covered 212 of 212 public APIs in requests against 48 for CodeWiki and 8 for DeepWiki-Open, and verified 281 of 281 stated relations where CodeWiki got 0 of 3. The facts-only path costs $0 and sends nothing off the machine. 140+ tests run in CI across Linux and Windows on Python 3.10 to 3.13.',
+    role: 'Product Architect & Lead Engineer',
+    timeline: '4 months (2026)',
+
+    techStack: ['Python', 'tree-sitter', 'Pydantic', 'Model Context Protocol', 'Typst', 'Graphviz', 'GitHub Actions', 'in-toto', 'Jedi · PyCG · pyan', 'OpenAI · Anthropic · Gemini · Ollama'],
+    category: ['Developer Tools', 'AI', 'Enterprise'],
+    tags: ['AI Agents', 'MCP', 'Static Analysis', 'Verification', 'Local-First', 'Developer Tools'],
+
+    images: {
+      thumbnail: {
+        url: '/assets/docsmith/evidence-matrix.webp',
+        alt: 'DocSmith acceptance report: an approved requirement beside the evidence matrix, 27 of 32 requirements supported, signed by the client at commit b4e71d0',
+      },
+      hero: {
+        url: '/assets/docsmith/evidence-matrix.webp',
+        alt: 'DocSmith evidence matrix and signed acceptance for a client milestone',
+        caption: 'Proof: an approved requirement traced to code and tests, and a branded acceptance report the client signs against one commit',
+      },
+      screenshots: [
+        {
+          url: '/assets/docsmith/evidence-matrix.webp',
+          alt: 'Evidence matrix in a branded acceptance report',
+          caption: 'Evidence matrix: each requirement linked to the code and tests that prove it, with gaps disclosed',
+        },
+        {
+          url: '/assets/docsmith/drift-caught.webp',
+          alt: 'Drift guard flagging a failing acceptance criterion in agent-written code',
+          caption: 'Drift guard: the agent\'s change fails AC-1, so the exact fix goes back to the agent before it merges',
+        },
+        {
+          url: '/assets/docsmith/code-graph.webp',
+          alt: 'Bounded code context returned for one symbol',
+          caption: 'Code graph: bounded context for one symbol, with resolved calls, callers, requirements, decisions and tests',
+        },
+        {
+          url: '/assets/docsmith/deliverables.webp',
+          alt: 'Branded acceptance, handover and specification reports',
+          caption: 'Deliverables: acceptance, handover and specification reports in the agency\'s own brand',
+        },
+        {
+          url: '/assets/docsmith/evidence-gaps.webp',
+          alt: 'gaps.md listing supported, inferred, failed and unverified criteria',
+          caption: 'Verify: progress computed from evidence in four states, with the next gaps ranked by sign-off risk',
+        },
+        {
+          url: '/assets/docsmith/drift-resolved.webp',
+          alt: 'Agent fix passing the test with zero drift',
+          caption: 'After the fix: the test passes and the commit is aligned with the spec, with zero drift',
+        },
+        {
+          url: '/assets/docsmith/drift-guard.webp',
+          alt: 'Drift guard report on a pull request',
+          caption: 'Every pull request checked against scope, acceptance criteria, architecture rules and the spec',
+        },
+        {
+          url: '/assets/docsmith/scope.webp',
+          alt: 'An approved requirement with testable acceptance criteria',
+          caption: 'Scope: a vague SOW line becomes an approved requirement with testable acceptance criteria',
+        },
+        {
+          url: '/assets/docsmith/architecture.webp',
+          alt: 'Architecture decision record with rules checked on every commit',
+          caption: 'Architect: decision records linked to requirements, with rules enforced on every commit',
+        },
+        {
+          url: '/assets/docsmith/living-docs.webp',
+          alt: 'AGENTS.md generated from the code graph',
+          caption: 'Living docs: AGENTS.md and technical docs regenerated from the code graph on every commit',
+        },
+        {
+          url: '/assets/docsmith/landing.webp',
+          alt: 'DocSmith landing page',
+          caption: '"From what was promised to what can be proven." MCP server for Claude Code, Codex and Cursor',
+        },
+      ],
+    },
+
+    links: {
+      live: 'https://docsmith-gold.vercel.app',
+      github: undefined, // Private repository
+    },
+
+    stats: [
+      { label: 'Planted errors caught', value: '526/526' },
+      { label: 'Call relations verified', value: '281/281' },
+      { label: 'API coverage vs CodeWiki', value: '4.4×' },
+      { label: 'Call-edge precision vs oracles', value: '99.4%' },
+    ],
+
+    features: [
+      'Deterministic Code Graph: tree-sitter to a Typed SIR for Python, JavaScript & TypeScript',
+      'Provenance-Labelled Call Resolution with Alias Tracking, C3 MRO and tsconfig Paths',
+      'Claim Ledger: Every Statement in the Document Checked Against Extracted Facts',
+      'Oracle-Calibrated Trust per Edge Class (ast, PyCG, Jedi, pyan)',
+      'AST & Call-Graph-Gated Source Context, Packed Within Token Budgets',
+      'MCP Server for Claude Code, Codex & Cursor (plan_next, context, check_drift, verify)',
+      'Drift Guard on Every Pull Request as a GitHub Action or CI Gate',
+      'Requirement → Symbol → Test → Commit Evidence in Four States',
+      'Branded PDF (Typst), DOCX, HTML & Markdown with an Accuracy Card',
+      'Signed, Commit-Bound Certificates Verifiable Online or Offline',
+      'Local-First: Egress Manifest, Secret Exclusion, Offline, BYOK or Ollama Modes',
+    ],
+
+    isFeatured: true,
+    isMajor: true,
+    isNDA: false,
+    order: 1,
+    createdAt: '2026-09-12',
+  },
+
+  {
     id: 'digiqms',
     client: 'Multi-branch service operations',
     result: '45% lower average wait time across 5,000+ daily tokens at 99.99% uptime.',
@@ -217,7 +339,7 @@ export const projects: Project[] = [
     isFeatured: true,
     isMajor: true,
     isNDA: false,
-    order: 1,
+    order: 2,
     createdAt: '2024-08-01',
   },
 
@@ -315,7 +437,7 @@ export const projects: Project[] = [
     isFeatured: true,
     isMajor: true,
     isNDA: false,
-    order: 2,
+    order: 3,
     createdAt: '2024-06-01',
   },
 
@@ -379,7 +501,7 @@ export const projects: Project[] = [
     isFeatured: false,
     isMajor: false,
     isNDA: false,
-    order: 6,
+    order: 7,
     createdAt: '2026-01-01',
   },
 
@@ -442,7 +564,7 @@ export const projects: Project[] = [
     isFeatured: false,
     isMajor: false,
     isNDA: false,
-    order: 5,
+    order: 6,
     createdAt: '2026-02-01',
   },
 
@@ -505,7 +627,7 @@ export const projects: Project[] = [
     isFeatured: false,
     isMajor: false,
     isNDA: false,
-    order: 3,
+    order: 4,
     createdAt: '2025-03-01',
   },
 
@@ -569,7 +691,7 @@ export const projects: Project[] = [
     isFeatured: false,
     isMajor: false,
     isNDA: false,
-    order: 9,
+    order: 10,
     createdAt: '2024-01-01',
   },
 
@@ -637,7 +759,7 @@ export const projects: Project[] = [
     isFeatured: false,
     isMajor: false,
     isNDA: false,
-    order: 4,
+    order: 5,
     createdAt: '2025-06-01',
   },
 
@@ -705,7 +827,7 @@ export const projects: Project[] = [
     isFeatured: false,
     isMajor: false,
     isNDA: false,
-    order: 8,
+    order: 9,
     createdAt: '2025-04-01',
   },
 
@@ -772,7 +894,7 @@ export const projects: Project[] = [
     isFeatured: false,
     isMajor: false,
     isNDA: false,
-    order: 7,
+    order: 8,
     createdAt: '2025-05-01',
   },
 ];
