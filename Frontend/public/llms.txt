@@ -17,6 +17,7 @@ Contact: book a 30-minute call or send a message at https://hamzakamran.tech/#co
 
 ## Case studies
 - [AI HealthDost](https://hamzakamran.tech/work/ai-health-dost): multimodal medical-record intelligence; vision OCR and strict-schema extraction, a human check before saving, five agents per record and cited pgvector RAG in Urdu or English
+- [FaxToFHIR](https://hamzakamran.tech/work/fax-to-fhir): AI referral intake that turns faxed referrals, handwriting included, into verified FHIR R4 records, with evidence on every field, a human approving every write and 0 duplicate resources across 200 forced crashes
 - [DocSmith](https://hamzakamran.tech/work/docsmith): deterministic code-graph verification engine and MCP server for AI-written software; every statement in the handover report is checked against the code graph (526/526 planted errors caught)
 - [CareerPath AI](https://hamzakamran.tech/work/career-ai): hybrid RIASEC recommender (KMeans + cosine similarity) over 900+ O*NET occupations, 85% match accuracy
 - [EarnSight](https://hamzakamran.tech/work/earnsight): six-service platform with statistical anomaly detection across gig workers' income streams
