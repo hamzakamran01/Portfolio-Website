@@ -32,14 +32,16 @@ const pad = (v: number) => String(v).padStart(2, '0');
 
 /** Where a project's screens hang around its card: offsets and width in card widths, depth in project spacings. */
 const SAT_SLOTS = [
-  { x: -0.66, y: -0.24, z: 0.22, w: 0.24, r: -4 },
-  { x: 0.66, y: 0.26, z: 0.1, w: 0.23, r: 3 },
-  { x: 0.6, y: -0.42, z: -0.38, w: 0.2, r: 5 },
-  { x: -0.2, y: -0.56, z: -0.55, w: 0.18, r: -3 },
+  // In the side gutters, close to the card's plane, so they stay on screen beside the larger card.
+  { x: -0.68, y: -0.15, z: 0.04, w: 0.27, r: -4 },
+  { x: 0.68, y: 0.16, z: 0.02, w: 0.27, r: 3 },
+  { x: 0.66, y: -0.27, z: -0.14, w: 0.23, r: 5 },
+  { x: -0.66, y: 0.2, z: -0.12, w: 0.23, r: -3 },
 ];
 
 /** The label in the card's window bar: the live site, unless there is none or it is only a video. */
 const hostOf = (p: Project): string => {
+  if (p.host) return p.host;
   try {
     const host = p.links.live ? new URL(p.links.live).host.replace(/^www\./, '') : '';
     if (host && !/youtu\.?be|youtube|vimeo|loom/.test(host)) return host;

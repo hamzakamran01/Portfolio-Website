@@ -359,6 +359,7 @@ export const projects: Project[] = [
     client: 'US pharmacy company',
     result: 'Four cooperating agents watch stock, reason over supplier quotes and reorder on their own, and hand anything above the autonomy threshold to a person.',
     title: 'RxPilot',
+    host: 'rxpilot.system',
     subtitle: 'Autonomous Multi-Agent Pharmacy Operations with Human Approval Gates',
     brief: 'A monitor agent scans stock and sales velocity every 15 minutes, and a deterministic orchestrator routes each alert to a gpt-4o decision agent that calls typed tools for quotes and past decisions. It reorders on its own below an autonomy threshold and asks a person above it, on top of a full pharmacy commerce platform.',
     tagline: 'Where healthcare meets secure, autonomous commerce.',
