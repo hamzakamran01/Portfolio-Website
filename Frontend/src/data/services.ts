@@ -77,7 +77,7 @@ export const SERVICES: ServicePage[] = [
       { title: 'Multi-agent workflows', body: 'Several specialised agents working together on one job, with checks between every step.' },
       { title: 'Internal assistants', body: 'A private assistant that knows your processes and documents, for your team only.' },
     ],
-    proof: ['rxpilot', 'docsmith', 'ai-health-dost'],
+    proof: ['fax-to-fhir', 'rxpilot', 'docsmith'],
     faqs: [
       {
         q: 'What is an AI agent, in plain terms?',
@@ -114,7 +114,7 @@ export const SERVICES: ServicePage[] = [
       { title: 'Patient questions', body: 'Answers routine questions from your approved information, and passes anything clinical to a person.' },
       { title: 'Pharmacy workflows', body: 'Handles prescriptions and orders with encrypted records and a full audit trail.' },
     ],
-    proof: ['ai-health-dost', 'rxpilot', 'digiqms'],
+    proof: ['fax-to-fhir', 'ai-health-dost', 'rxpilot'],
     faqs: [
       {
         q: 'Can you build HIPAA-compliant AI systems?',

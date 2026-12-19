@@ -123,6 +123,105 @@ export const projects: Project[] = [
   },
 
   {
+    id: 'fax-to-fhir',
+    client: 'Own product · US specialty clinics and referral intake teams',
+    result: 'Faxed referrals, handwriting included, become verified FHIR R4 records with evidence on every field and a named human approving every write: 0 duplicate resources across 200 forced worker crashes.',
+    title: 'FaxToFHIR',
+    subtitle: 'AI Referral Intake: Faxed Referrals to Verified FHIR R4 Records with Human-Approved, Exactly-Once Writes',
+    brief: 'A deterministic pipeline with bounded AI: OCR and a schema-only vision LLM extract every field with its page, box and confidence, deterministic validators check NPI, NPPES and ICD-10-CM, and one idempotent FHIR transaction bundle with Provenance is written only after a coordinator approves.',
+    tagline: 'The AI drafts, a person approves, nothing is written twice.',
+    description: 'AI referral intake system that reads messy faxed referrals, extracts and validates every field with evidence, matches the patient and drafts a complete FHIR R4 referral that a coordinator approves in one click.',
+    longDescription: 'FaxToFHIR turns faxed referral packets (poor scans, handwriting, several documents in one fax) into complete, verified FHIR R4 referrals. A deterministic, stage-per-job pipeline prepares, classifies, OCRs, extracts, validates, matches and routes every page; a review app puts the fax beside the drafted fields with evidence boxes; and an outbox relay writes one idempotent transaction bundle with Provenance to the EHR only after a named human approves.',
+    overview: 'A fax arrives through a signed eFax or email webhook (HMAC with a replay window) or an upload, is hashed with SHA-256 so a resend is never processed twice, and enters a Postgres-backed pipeline. Pages are split, rotated, deskewed and quality-scored; each page is classified into nine document types so a packet with two patients becomes two drafts; OCR produces text with coordinates; and a vision LLM returns a strict schema in which every value carries its page, bounding box, raw text and confidence. Deterministic validators then check the NPI check digit and the NPPES registry, ICD-10-CM codes against the CMS code set, dates, phone, ZIP and state, payer names and OCR-versus-model agreement. The patient is matched against the EHR with precision-first scoring, and the document is routed to "ready" or "needs attention" with reason codes, urgency taken only from what the referrer wrote and an SLA clock. Coordinators work a keyboard-first review app (WCAG 2.1 AA) with the fax and its evidence side by side; on approval, one FHIR transaction writes Patient, Coverage, Practitioner, ServiceRequest, DocumentReference, Task and Provenance together. Missing information produces a letter and a FHIR CommunicationRequest, payer determinations are linked into a prior-auth checklist, and an MCP server lets staff use the same tools from Claude or any MCP client.',
+    challenge: 'US specialty clinics still receive most referrals as faxed PDFs, often poor scans, sometimes handwritten, mixing a referral form with notes and an insurance card. Coordinators re-type each one into the EHR by hand. Automating it is easy to demo and hard to trust: a model that guesses a member ID, links the wrong patient or writes the same referral twice after a retry creates clinical and billing risk, and "95% accurate" means nothing unless it is measured on held-out data.',
+    solution: 'I built it as a deterministic pipeline with bounded AI: models extract and explain, code validates and decides, and no model output can ever trigger a write. Each stage is an idempotent Postgres job (SELECT ... FOR UPDATE SKIP LOCKED, retries with backoff, dead-letter state) keyed by document, stage and stage version, with a tested state machine in which only a human approval reaches WRITING. Extraction uses versioned prompts and schema-only output with no tools, and every value must be grounded in OCR text on a page and box; confidence combines the model score, the validator result and OCR agreement, and it only orders the queue and highlights fields. Approval commits the approved values to a transactional outbox in the same transaction as the state change; a relay leases each row, re-checks a kill switch right before sending, and posts one FHIR transaction bundle in which every entry is a conditional create on a stable identifier and tagged with the approval key, so a replay after any crash creates nothing. Every state change appends to a hash-chained audit log, OpenTelemetry spans leave only through a PHI-masking exporter, and cost per referral is recorded per stage. Medplum and HAPI FHIR sit behind one adapter, OpenAI and Claude on Bedrock behind a provider protocol, and AWS Textract with a local Tesseract fallback behind an OCR port.',
+    impact: 'Every number is measured on synthetic data and published as measured. Across 50 forced worker kills against the test target plus three runs of 50 against live Medplum 5.2.18, the write path produced 0 duplicate resources; on HAPI FHIR 8.6.0, six racing replays created nothing and four overlapping first writes left exactly one copy. Patient matching reached 100% precision at the default threshold on 170 generated patients (94% recall). Log and trace canary tests in CI find no PHI, and the kill switch stops new writes within about a second. The eval harness covers 340 documents across five tiers (clean, fax-degraded, handwritten, multi-document packets and phone captures) with a held-out split that code refuses to tune on, and a zero-tolerance replay gate runs on every pull request. Over 600 tests, 23 architecture decision records, a STRIDE threat model and an operations runbook ship with the code.',
+    role: 'Product Architect & Lead Engineer',
+    timeline: '2026',
+
+    techStack: ['Python 3.12', 'FastAPI', 'Pydantic v2', 'PostgreSQL 16', 'Next.js 16', 'TypeScript', 'FHIR R4 · Medplum · HAPI', 'Model Context Protocol', 'OpenAI · Claude on Bedrock', 'AWS Textract · Tesseract', 'OpenTelemetry', 'Docker · GitHub Actions'],
+    category: ['Healthcare AI', 'Interoperability', 'MCP'],
+    tags: ['AI Agents', 'FHIR', 'Healthcare', 'Document AI', 'Human in the Loop', 'MCP', 'Evals'],
+
+    images: {
+      thumbnail: {
+        url: '/assets/covers/fax-to-fhir.webp',
+        alt: 'FaxToFHIR: a handwritten referral fax, the review app with evidence boxes on every extracted field, and the idempotent FHIR transaction bundle',
+      },
+      hero: {
+        url: '/assets/covers/fax-to-fhir.webp',
+        alt: 'FaxToFHIR: a handwritten referral fax, the review app with evidence boxes on every extracted field, and the idempotent FHIR transaction bundle',
+        caption: 'From a handwritten fax to one idempotent FHIR transaction: evidence on every field, a person approving every write',
+      },
+      screenshots: [
+        {
+          url: '/assets/fax-to-fhir/review.webp',
+          alt: 'Review workspace: the faxed referral beside the extracted fields, the low-confidence member ID highlighted on the page',
+          caption: 'Review: every value linked to its box on the fax; the low-confidence member ID is flagged for a human',
+        },
+        {
+          url: '/assets/fax-to-fhir/patient-match.webp',
+          alt: 'Patient matching: the existing EHR patient at a match score of 97, a weaker candidate, and the option to create a new patient',
+          caption: 'Precision-first patient matching against the EHR, read-only, with a human choosing',
+        },
+        {
+          url: '/assets/fax-to-fhir/queue.webp',
+          alt: 'Review queue sorted by priority and SLA, with STAT and urgent referrals first',
+          caption: 'Queue by priority and SLA; urgency comes only from what the referrer wrote',
+        },
+        {
+          url: '/assets/fax-to-fhir/written.webp',
+          alt: 'Approved referral written to the EHR: seven resources, five new and two already present',
+          caption: 'Approved, sent and written: one transaction bundle with Provenance, safe to replay',
+        },
+        {
+          url: '/assets/fax-to-fhir/dashboard.webp',
+          alt: 'Operations dashboard with turnaround, auto-draft rate, edit rate and cost per referral',
+          caption: 'Operations: turnaround, auto-draft rate, field edit rate and cost per referral by stage',
+        },
+        {
+          url: '/assets/fax-to-fhir/write-operations.webp',
+          alt: 'Write operations console with the kill switch and outbox counts',
+          caption: 'Write operations: the outbox and a kill switch that stops new EHR writes within a second',
+        },
+      ],
+    },
+
+    links: {
+      live: undefined,
+      github: 'https://github.com/hamzakamran01/fax-to-fhir',
+    },
+
+    stats: [
+      { label: 'Duplicate resources in 200 forced crashes', value: '0' },
+      { label: 'Patient-match precision (170 patients)', value: '100%' },
+      { label: 'Synthetic eval documents, 5 tiers', value: '340' },
+      { label: 'Automated tests', value: '600+' },
+    ],
+
+    features: [
+      'Signed eFax and Email Webhooks (HMAC, Replay Window) with SHA-256 Dedupe',
+      'Page Preparation: Split, Rotate, Deskew, Quality Score and "Needs Re-fax" Flags',
+      'Page Classification and Packet Splitting into Separate Referrals',
+      'Schema-Only Vision LLM Extraction with Page, Box and Confidence on Every Value',
+      'Deterministic Validators: NPI Check Digit, NPPES, ICD-10-CM, Dates, Payers, OCR Agreement',
+      'Precision-First Patient Matching Against the EHR (Jaro-Winkler, DOB, Member ID)',
+      'Keyboard-First Review App with a Side-by-Side Evidence Viewer (WCAG 2.1 AA)',
+      'Exactly-Once Write-Back: Transactional Outbox, Conditional Creates, FHIR Provenance',
+      'Hash-Chained Audit Log, Kill Switch and PHI-Masked OpenTelemetry Tracing',
+      'Missing-Information Outreach as FHIR CommunicationRequest; Prior-Auth Checklists',
+      'MCP Server over OAuth with Content-Bound Approval Tokens for the One Write Tool',
+      'Eval Harness: 340 Synthetic Documents, Held-Out Split and a Replay Gate in CI',
+    ],
+
+    isFeatured: true,
+    isMajor: true,
+    isNDA: false,
+    order: 1,
+    createdAt: '2026-12-05',
+  },
+
+  {
     id: 'docsmith',
     client: 'Own product · Software agencies, freelancers & agent-driven teams',
     result: 'Every statement in the handover is checked against a deterministic code graph: 526 of 526 planted errors caught, 281 of 281 call relations verified.',
@@ -241,7 +340,7 @@ export const projects: Project[] = [
     isFeatured: true,
     isMajor: true,
     isNDA: false,
-    order: 1,
+    order: 2,
     createdAt: '2026-09-12',
   },
 
@@ -350,7 +449,7 @@ export const projects: Project[] = [
     isFeatured: true,
     isMajor: true,
     isNDA: false,
-    order: 4,
+    order: 5,
     createdAt: '2024-08-01',
   },
 
@@ -436,7 +535,7 @@ export const projects: Project[] = [
     isFeatured: true,
     isMajor: true,
     isNDA: false,
-    order: 5,
+    order: 6,
     createdAt: '2025-03-01',
   },
 
@@ -520,7 +619,7 @@ export const projects: Project[] = [
     isFeatured: true,
     isMajor: true,
     isNDA: false,
-    order: 6,
+    order: 7,
     createdAt: '2025-06-01',
   },
 
@@ -619,7 +718,7 @@ export const projects: Project[] = [
     isFeatured: true,
     isMajor: true,
     isNDA: false,
-    order: 7,
+    order: 8,
     createdAt: '2024-06-01',
   },
 
@@ -703,7 +802,7 @@ export const projects: Project[] = [
     isFeatured: true,
     isMajor: true,
     isNDA: false,
-    order: 3,
+    order: 4,
     createdAt: '2026-01-01',
   },
 
@@ -786,7 +885,7 @@ export const projects: Project[] = [
     isFeatured: true,
     isMajor: true,
     isNDA: false,
-    order: 2,
+    order: 3,
     createdAt: '2025-05-01',
   },
 ];
