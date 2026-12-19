@@ -33,6 +33,14 @@
   color: var(--text);
 }
 
+.brief {
+  margin-top: var(--space-5);
+  max-width: 68ch;
+  font-size: var(--fs-lg);
+  line-height: 1.6;
+  color: var(--text-2);
+}
+
 .tldr {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
@@ -60,8 +68,11 @@
 /* ── Hero media ── */
 .heroMedia { margin-top: var(--space-10); }
 
+/* Wider than the text column (beats .container's max-width): the cover is the case study's main visual. */
+.heroMedia[class] { max-width: 1520px; }
+
 .frame {
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 16 / 10;
   border: 1px solid var(--line-strong);
   border-radius: var(--r-lg);
   overflow: hidden;

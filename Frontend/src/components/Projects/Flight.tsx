@@ -13,9 +13,9 @@ import styles from './Flight.module.css';
  * forward through the projects, which hang in space along a golden-angle
  * spiral. The project in focus sits in the middle of the screen. Its own
  * screens float around it at different depths, so they drift apart as you
- * move, and its numbers are pinned to the card's edges. Projects you have
- * passed fly by the camera; the next ones wait further back in the haze.
- * Light streaks past in proportion to how fast you scroll.
+ * move. Projects you have passed fly by the camera; the next ones wait
+ * further back in the haze. The HUD says what the system in focus is and how
+ * it works.
  *
  * Everything is rendered as plain markup first: a two-column list of cards
  * with captions, which is also what crawlers, no-JS visitors and anyone with
@@ -32,22 +32,27 @@ const pad = (v: number) => String(v).padStart(2, '0');
 
 /** Where a project's screens hang around its card: offsets and width in card widths, depth in project spacings. */
 const SAT_SLOTS = [
-  { x: -0.74, y: -0.26, z: 0.22, w: 0.27, r: -4 },
-  { x: 0.73, y: 0.3, z: 0.1, w: 0.25, r: 3 },
-  { x: 0.64, y: -0.46, z: -0.38, w: 0.22, r: 5 },
-  { x: -0.18, y: -0.6, z: -0.55, w: 0.2, r: -3 },
+  // In the side gutters, close to the card's plane, so they stay on screen beside the larger card.
+  { x: -0.68, y: -0.15, z: 0.04, w: 0.27, r: -4 },
+  { x: 0.68, y: 0.16, z: 0.02, w: 0.27, r: 3 },
+  { x: 0.66, y: -0.27, z: -0.14, w: 0.23, r: 5 },
+  { x: -0.66, y: 0.2, z: -0.12, w: 0.23, r: -3 },
 ];
 
-/** The address shown in the card's window bar: the live site, unless the live link is only a video. */
+/** The label in the card's window bar: the live site, unless there is none or it is only a video. */
 const hostOf = (p: Project): string => {
+  if (p.host) return p.host;
   try {
     const host = p.links.live ? new URL(p.links.live).host.replace(/^www\./, '') : '';
     if (host && !/youtu\.?be|youtube|vimeo|loom/.test(host)) return host;
   } catch {
     /* fall through */
   }
-  return `${p.id}.app`;
+  return `${p.id}.system`;
 };
+
+/** The stack line under the brief: the first few technologies, which say most about how it is built. */
+const stackOf = (p: Project, k = 6) => p.techStack.slice(0, k).join('  ·  ');
 
 const screensOf = (p: Project) =>
   p.images.screenshots.filter(s => s.url && s.url !== p.images.thumbnail.url).slice(0, SAT_SLOTS.length);
@@ -104,8 +109,6 @@ const Flight: React.FC<FlightProps> = ({ projects }) => {
     const hint = q('[data-hint]') as HTMLElement | null;
     const rail = q('[data-rail]') as HTMLElement | null;
     const cursor = q('[data-cursor]') as HTMLElement | null;
-    const canvas = q('[data-field]') as HTMLCanvasElement;
-    const ctx = canvas.getContext('2d');
     const cards = Array.from(root.querySelectorAll<HTMLElement>('[data-card]'));
     const links = cards.map(c => c.querySelector<HTMLElement>('[data-link]'));
     const stops = Array.from(root.querySelectorAll<HTMLElement>('[data-stop]'));
@@ -122,26 +125,18 @@ const Flight: React.FC<FlightProps> = ({ projects }) => {
     const coarse = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
     if (coarse) html.classList.add('flight-snap');
 
-    // Seeded so the field is the same on every visit.
-    let seed = 11;
-    const rnd = () => {
-      seed = (seed * 16807) % 2147483647;
-      return (seed - 1) / 2147483646;
-    };
-
     let W = 0;
     let H = 0;
     let narrow = false;
     let cw = 0;
     let D = 0;
     let E = 0;
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
 
     const layout = () => {
       W = stage.clientWidth;
       H = stage.clientHeight;
       narrow = W < 700;
-      cw = Math.round(narrow ? Math.min(W * 0.86, 520, H * 0.4 * 1.6) : Math.min(W * 0.54, H * 0.5 * 1.6, 1040));
+      cw = Math.round(narrow ? Math.min(W * 0.9, 560, H * 0.38 * 1.6) : Math.min(W * 0.62, H * 0.54 * 1.6, 1180));
       D = narrow ? Math.max(560, cw * 1.6) : Math.max(760, cw * 1.35);
       E = narrow ? 1000 : Math.round(clamp(W * 0.85, 800, 1400));
       stage.style.setProperty('--cw', `${cw}px`);
@@ -154,18 +149,8 @@ const Flight: React.FC<FlightProps> = ({ projects }) => {
       stops.forEach((el, i) => {
         el.style.top = `${((travel * i) / (n - 1)).toFixed(1)}px`;
       });
-      canvas.width = Math.round(W * dpr);
-      canvas.height = Math.round(H * dpr);
     };
     layout();
-
-    const stars = Array.from({ length: W < 700 ? 90 : 220 }, () => ({
-      x: rnd() * 2 - 1,
-      y: rnd() * 2 - 1,
-      z: rnd(),
-      b: 0.3 + rnd() * 0.7,
-      gold: rnd() < 0.09,
-    }));
 
     /** Camera position in projects: -1.2 (approaching) … n - 1, with a short dwell on each. */
     const target = () => {
@@ -187,41 +172,6 @@ const Flight: React.FC<FlightProps> = ({ projects }) => {
     let t = 0;
     let shownIdx = -1;
     let pinned = false;
-
-    const drawField = (dt: number) => {
-      if (!ctx) return;
-      const cvW = canvas.width;
-      const cvH = canvas.height;
-      ctx.setTransform(1, 0, 0, 1, 0, 0);
-      ctx.clearRect(0, 0, cvW, cvH);
-      const speed = 0.03 + Math.min(Math.abs(vel) * 0.55, 2.4);
-      const streak = Math.min(0.01 + Math.abs(vel) * 0.06, 0.18);
-      const cx = cvW / 2 - mx * 18 * dpr;
-      const cy = cvH * 0.48 - my * 12 * dpr;
-      const span = Math.max(cvW, cvH) * 0.55;
-      const proj = (z: number) => 1 / (0.12 + (1 - z) * 2.6);
-      ctx.lineCap = 'round';
-      for (const s of stars) {
-        s.z += speed * dt;
-        if (s.z >= 1) {
-          s.z -= 1;
-          s.x = rnd() * 2 - 1;
-          s.y = rnd() * 2 - 1;
-        }
-        const k = proj(s.z);
-        const x = cx + s.x * span * k;
-        const y = cy + s.y * span * k;
-        if (x < -20 || x > cvW + 20 || y < -20 || y > cvH + 20) continue;
-        const k0 = proj(Math.max(0, s.z - streak));
-        const a = s.b * clamp(s.z * 4) * clamp((1 - s.z) * 5) * 0.85;
-        ctx.strokeStyle = s.gold ? `rgba(255,190,96,${a.toFixed(3)})` : `rgba(204,216,255,${a.toFixed(3)})`;
-        ctx.lineWidth = Math.min(2.6, 0.55 + k * 0.28) * dpr;
-        ctx.beginPath();
-        ctx.moveTo(cx + s.x * span * k0, cy + s.y * span * k0);
-        ctx.lineTo(x + 0.01, y);
-        ctx.stroke();
-      }
-    };
 
     const place = (el: HTMLElement, x: number, y: number, z: number, rx: number, ry: number, rz: number) => {
       el.style.transform =
@@ -293,26 +243,26 @@ const Flight: React.FC<FlightProps> = ({ projects }) => {
         if (narrow) {
           if (d >= 0) {
             const k = Math.min(d, 1);
-            y = -H * 0.07 - k ** 1.15 * H * 0.58;
+            y = -H * 0.1 - k ** 1.15 * H * 0.58;
             zz = -k * 160;
             rx = k * 26;
             op = 1 - smooth(clamp(k / 0.6));
           } else {
             const e = clamp(1 + d);
-            y = -H * 0.07 + (1 - e) * H * 0.44;
+            y = -H * 0.1 + (1 - e) * H * 0.44;
             zz = -(1 - e) * D * 0.6;
             rx = -(1 - e) * 16;
             op = smooth(clamp(e / 0.55));
             fog = (1 - e) * 0.6;
           }
-          centres.push({ x: 0, y: -H * 0.07 });
+          centres.push({ x: 0, y: -H * 0.1 });
         } else {
           const spread = 0.02 + 0.1 * away;
           const bob = Math.sin(t * 0.7 + i * 1.7) * 6 * (0.35 + 0.65 * away);
           zz = Math.min(z, near);
           const push = Math.max(0, zz) * 2.3;
           const cx = c * W * spread;
-          const cy = s * H * spread * 0.9 - H * 0.05;
+          const cy = s * H * spread * 0.9 - H * 0.1;
           centres.push({ x: cx, y: cy });
           x = cx + c * push;
           y = cy + s * push * 0.7 + bob;
@@ -368,7 +318,6 @@ const Flight: React.FC<FlightProps> = ({ projects }) => {
         else delete html.dataset.flight;
       }
 
-      drawField(dt);
       raf = requestAnimationFrame(frame);
     };
 
@@ -449,7 +398,6 @@ const Flight: React.FC<FlightProps> = ({ projects }) => {
       {on3d && projects.map(p => <i key={p.id} className={styles.stop} data-stop aria-hidden="true" />)}
 
       <div className={styles.stage} data-stage>
-        <canvas className={styles.field} data-field aria-hidden="true" />
 
         <div className={styles.scene} data-scene>
           <div className={styles.world} data-world>
@@ -485,25 +433,15 @@ const Flight: React.FC<FlightProps> = ({ projects }) => {
                     <span className={styles.fog} aria-hidden="true" />
                   </a>
 
-                  {p.stats?.slice(0, 3).map((s, k) => (
-                    <span
-                      key={s.label}
-                      className={styles.chip}
-                      style={{ '--k': k } as React.CSSProperties}
-                      aria-hidden="true"
-                    >
-                      <b>{s.value}</b>
-                      <span>{s.label}</span>
-                    </span>
-                  ))}
-
                   <div className={styles.cap}>
                     <span className={styles.capNum}>
                       {pad(i + 1)} <span>/ {pad(n)}</span>
                     </span>
+                    <p className={styles.capKicker}>{p.category.join(' · ')}</p>
                     <h3 className={styles.capTitle}>{p.title}</h3>
-                    <p className={styles.capClient}>{p.client}</p>
-                    <p className={styles.capResult}>{p.result}</p>
+                    <p className={styles.capSystem}>{p.subtitle}</p>
+                    <p className={styles.capResult}>{p.brief ?? p.result}</p>
+                    <p className={styles.capStack}>{stackOf(p)}</p>
                     {p.stats && p.stats.length > 0 && (
                       <dl className={styles.capStats}>
                         {p.stats.slice(0, 3).map(s => (
@@ -535,7 +473,7 @@ const Flight: React.FC<FlightProps> = ({ projects }) => {
             <div className={styles.hudTop} data-hint aria-hidden="true">
               <span className={styles.hudLabel}>
                 <span className={styles.hudDot} />
-                {n} systems in production
+                {n} systems · architecture, stack and results
               </span>
               <span className={styles.hint}>
                 Scroll to fly through
@@ -550,9 +488,11 @@ const Flight: React.FC<FlightProps> = ({ projects }) => {
                   <small>/ {pad(n)}</small>
                 </span>
                 <span className={styles.nowText}>
-                  <span className={styles.nowClient}>{cur.client}</span>
+                  <span className={styles.nowClient}>{cur.category.join(' · ')}</span>
                   <strong className={styles.nowTitle}>{cur.title}</strong>
-                  <span className={styles.nowResult}>{cur.result}</span>
+                  <span className={styles.nowSystem}>{cur.subtitle}</span>
+                  <span className={styles.nowResult}>{cur.brief ?? cur.result}</span>
+                  <span className={styles.nowStack}>{stackOf(cur)}</span>
                 </span>
               </div>
 

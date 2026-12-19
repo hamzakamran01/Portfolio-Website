@@ -16,8 +16,6 @@ $quality = @{ lg = 82L; sm = 76L }
 
 $sources = @(
   Get-ChildItem -Path (Join-Path $root 'united-by-art') -Filter *.png
-  Get-Item (Join-Path $root 'zaaric.png')
-  Get-Item (Join-Path $root '3d-padel-racket.png')
 )
 
 $codec = [System.Drawing.Imaging.ImageCodecInfo]::GetImageEncoders() | Where-Object { $_.MimeType -eq 'image/jpeg' }

@@ -36,6 +36,10 @@ export interface Project {
   client?: string;
   /** One-sentence outcome, used on cards and the case-study TL;DR. */
   result?: string;
+  /** Two-sentence technical summary: what the system is and how it works. Shown on the Work showcase. */
+  brief?: string;
+  /** Overrides the window-bar label in the showcase (e.g. when the live domain carries a client's own brand). */
+  host?: string;
   tagline?: string;
   description: string;
   longDescription: string;

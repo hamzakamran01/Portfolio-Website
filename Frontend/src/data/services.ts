@@ -77,7 +77,7 @@ export const SERVICES: ServicePage[] = [
       { title: 'Multi-agent workflows', body: 'Several specialised agents working together on one job, with checks between every step.' },
       { title: 'Internal assistants', body: 'A private assistant that knows your processes and documents, for your team only.' },
     ],
-    proof: ['legalbridge-ai', 'cleanpro-crm', 'ai-health-dost'],
+    proof: ['rxpilot', 'docsmith', 'ai-health-dost'],
     faqs: [
       {
         q: 'What is an AI agent, in plain terms?',
@@ -114,11 +114,11 @@ export const SERVICES: ServicePage[] = [
       { title: 'Patient questions', body: 'Answers routine questions from your approved information, and passes anything clinical to a person.' },
       { title: 'Pharmacy workflows', body: 'Handles prescriptions and orders with encrypted records and a full audit trail.' },
     ],
-    proof: ['ai-health-dost', 'medconnect-rx', 'digiqms'],
+    proof: ['ai-health-dost', 'rxpilot', 'digiqms'],
     faqs: [
       {
         q: 'Can you build HIPAA-compliant AI systems?',
-        a: 'I build to HIPAA-grade practices: encrypted records, access controls, audit trails and data kept in your own environment, as on the MedConnect Rx pharmacy platform. Formal compliance also depends on your organisation’s policies and agreements, which we plan together.',
+        a: 'I build to HIPAA-grade practices: encrypted records, access controls, audit trails and data kept in your own environment, as on the RxPilot pharmacy platform. Formal compliance also depends on your organisation’s policies and agreements, which we plan together.',
       },
       {
         q: 'Does the AI make medical decisions?',
@@ -184,11 +184,11 @@ export const SERVICES: ServicePage[] = [
       { title: 'Knowledge assistant', body: 'Answers questions from your firm’s own precedents and documents.' },
       { title: 'Deadline tracking', body: 'Pulls dates from documents and keeps the team ahead of them.' },
     ],
-    proof: ['legalbridge-ai', 'ai-health-dost'],
+    proof: ['docsmith', 'ai-health-dost'],
     faqs: [
       {
         q: 'Can legal AI be trusted?',
-        a: 'Only with the right design. LegalBridge AI uses a multi-agent pipeline that classifies the issue, retrieves the statutes that apply and drafts from them, so every document is grounded in real law. For a firm, a lawyer approves anything before it is used.',
+        a: 'Only with the right design. The agent classifies the issue, retrieves the statutes and rulings that apply and drafts from them with citations, and every claim it makes is checked against its sources, the way DocSmith checks every sentence against the code. A lawyer approves anything before it is used.',
       },
       {
         q: 'Is client information kept confidential?',
@@ -217,7 +217,7 @@ export const SERVICES: ServicePage[] = [
       { title: 'Matching and recommendations', body: 'Match people, products or cases against large catalogues of profiles.' },
       { title: 'Measured accuracy', body: 'Every system ships with tests on real questions, so you know how often it is right.' },
     ],
-    proof: ['ai-health-dost', 'legalbridge-ai', 'career-ai'],
+    proof: ['ai-health-dost', 'docsmith', 'career-ai'],
     faqs: [
       {
         q: 'What is RAG, in plain terms?',

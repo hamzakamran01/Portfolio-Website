@@ -25,7 +25,7 @@ const CASES = [
     today: 'Customers wait hours for answers your team has given a hundred times, or that sit in long documents.',
     agent: 'The agent answers in seconds from your own documents, shows where each answer came from, and drafts the paperwork.',
     human: 'Anything sensitive, unclear or high-stakes.',
-    built: { id: 'legalbridge-ai', name: 'LegalBridge AI', what: 'turns a legal problem into the right document' },
+    built: { id: 'rxpilot', name: 'RxPilot', what: 'answers stock questions from live inventory' },
   },
   {
     id: 'sales',

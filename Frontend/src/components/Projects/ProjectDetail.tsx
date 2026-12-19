@@ -107,6 +107,7 @@ const ProjectDetail: React.FC<{ slug?: string }> = ({ slug }) => {
           <p className={styles.subtitle}>{project.subtitle}</p>
 
           {project.result && <p className={styles.result}>{project.result}</p>}
+          {project.brief && <p className={styles.brief}>{project.brief}</p>}
 
           <dl className={styles.tldr}>
             {project.client && (
@@ -121,12 +122,10 @@ const ProjectDetail: React.FC<{ slug?: string }> = ({ slug }) => {
                 <dd>{project.role}</dd>
               </div>
             )}
-            {project.timeline && (
-              <div>
-                <dt>Timeline</dt>
-                <dd>{project.timeline}</dd>
-              </div>
-            )}
+            <div>
+              <dt>Domain</dt>
+              <dd>{project.category.join(' · ')}</dd>
+            </div>
             <div>
               <dt>Links</dt>
               <dd className={styles.links}>
