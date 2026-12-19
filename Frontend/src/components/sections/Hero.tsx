@@ -33,7 +33,7 @@ const Hero: React.FC = () => {
           onMount
           delay={0.05}
           lines={[
-            'AI agents your business',
+            'AI solutions your business',
             <>
               can <span className="em">actually rely on.</span>
             </>,
