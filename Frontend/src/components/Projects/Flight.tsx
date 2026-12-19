@@ -32,10 +32,10 @@ const pad = (v: number) => String(v).padStart(2, '0');
 
 /** Where a project's screens hang around its card: offsets and width in card widths, depth in project spacings. */
 const SAT_SLOTS = [
-  { x: -0.74, y: -0.26, z: 0.22, w: 0.27, r: -4 },
-  { x: 0.73, y: 0.3, z: 0.1, w: 0.25, r: 3 },
-  { x: 0.64, y: -0.46, z: -0.38, w: 0.22, r: 5 },
-  { x: -0.18, y: -0.6, z: -0.55, w: 0.2, r: -3 },
+  { x: -0.66, y: -0.24, z: 0.22, w: 0.24, r: -4 },
+  { x: 0.66, y: 0.26, z: 0.1, w: 0.23, r: 3 },
+  { x: 0.6, y: -0.42, z: -0.38, w: 0.2, r: 5 },
+  { x: -0.2, y: -0.56, z: -0.55, w: 0.18, r: -3 },
 ];
 
 /** The label in the card's window bar: the live site, unless there is none or it is only a video. */
@@ -134,7 +134,7 @@ const Flight: React.FC<FlightProps> = ({ projects }) => {
       W = stage.clientWidth;
       H = stage.clientHeight;
       narrow = W < 700;
-      cw = Math.round(narrow ? Math.min(W * 0.86, 520, H * 0.36 * 1.6) : Math.min(W * 0.52, H * 0.44 * 1.6, 1000));
+      cw = Math.round(narrow ? Math.min(W * 0.9, 560, H * 0.38 * 1.6) : Math.min(W * 0.62, H * 0.54 * 1.6, 1180));
       D = narrow ? Math.max(560, cw * 1.6) : Math.max(760, cw * 1.35);
       E = narrow ? 1000 : Math.round(clamp(W * 0.85, 800, 1400));
       stage.style.setProperty('--cw', `${cw}px`);
@@ -241,19 +241,19 @@ const Flight: React.FC<FlightProps> = ({ projects }) => {
         if (narrow) {
           if (d >= 0) {
             const k = Math.min(d, 1);
-            y = -H * 0.12 - k ** 1.15 * H * 0.58;
+            y = -H * 0.1 - k ** 1.15 * H * 0.58;
             zz = -k * 160;
             rx = k * 26;
             op = 1 - smooth(clamp(k / 0.6));
           } else {
             const e = clamp(1 + d);
-            y = -H * 0.12 + (1 - e) * H * 0.44;
+            y = -H * 0.1 + (1 - e) * H * 0.44;
             zz = -(1 - e) * D * 0.6;
             rx = -(1 - e) * 16;
             op = smooth(clamp(e / 0.55));
             fog = (1 - e) * 0.6;
           }
-          centres.push({ x: 0, y: -H * 0.12 });
+          centres.push({ x: 0, y: -H * 0.1 });
         } else {
           const spread = 0.02 + 0.1 * away;
           const bob = Math.sin(t * 0.7 + i * 1.7) * 6 * (0.35 + 0.65 * away);

@@ -37,11 +37,11 @@ export const projects: Project[] = [
     images: {
       thumbnail: {
         url: '/assets/covers/ai-health-dost.webp',
-        alt: 'AI HealthDost: a phone scans a lab report, the values are confirmed one by one, an HbA1c trend is plotted and an Urdu question is answered with citations',
+        alt: 'AI HealthDost: the health dashboard, a cited answer to “What has changed since my last lab report?” and the HbA1c trend',
       },
       hero: {
         url: '/assets/covers/ai-health-dost.webp',
-        alt: 'AI HealthDost: a phone scans a lab report, the values are confirmed one by one, an HbA1c trend is plotted and an Urdu question is answered with citations',
+        alt: 'AI HealthDost: the health dashboard, a cited answer to “What has changed since my last lab report?” and the HbA1c trend',
         caption: 'From a photo of a report to a cited answer: every stage, and the rules that keep it safe',
       },
       screenshots: [
@@ -146,11 +146,11 @@ export const projects: Project[] = [
     images: {
       thumbnail: {
         url: '/assets/covers/docsmith.webp',
-        alt: 'DocSmith: a provenance-labelled code graph linked to a handover report whose claims are marked supported or contradicted, sealed with a commit-bound certificate',
+        alt: 'DocSmith: the evidence matrix of an acceptance report, with a drift-guard test failing and then passing in Claude Code',
       },
       hero: {
         url: '/assets/covers/docsmith.webp',
-        alt: 'DocSmith: a provenance-labelled code graph linked to a handover report whose claims are marked supported or contradicted, sealed with a commit-bound certificate',
+        alt: 'DocSmith: the evidence matrix of an acceptance report, with a drift-guard test failing and then passing in Claude Code',
         caption: 'The model writes prose; the code graph owns every fact, and every sentence is checked against it',
       },
       screenshots: [
@@ -269,11 +269,11 @@ export const projects: Project[] = [
     images: {
       thumbnail: {
         url: '/assets/covers/digiqms.webp',
-        alt: 'DigiQMS: a branch geofence with visitors in and out of range, a live token on a phone and peak-hour analytics',
+        alt: 'DigiQMS: the admin analytics dashboard, a live queue token and the peak-hours heatmap',
       },
       hero: {
         url: '/assets/covers/digiqms.webp',
-        alt: 'DigiQMS: a branch geofence with visitors in and out of range, a live token on a phone and peak-hour analytics',
+        alt: 'DigiQMS: the admin analytics dashboard, a live queue token and the peak-hours heatmap',
         caption: 'Every token transition is a job or a broadcast: presence is checked, not trusted',
       },
       screenshots: [
@@ -350,20 +350,20 @@ export const projects: Project[] = [
     isFeatured: true,
     isMajor: true,
     isNDA: false,
-    order: 2,
+    order: 4,
     createdAt: '2024-08-01',
   },
 
   {
-    id: 'medconnect-rx',
+    id: 'rxpilot',
     client: 'US pharmacy company',
     result: 'Four cooperating agents watch stock, reason over supplier quotes and reorder on their own, and hand anything above the autonomy threshold to a person.',
-    title: 'MedConnect Rx',
+    title: 'RxPilot',
     subtitle: 'Autonomous Multi-Agent Pharmacy Operations with Human Approval Gates',
     brief: 'A monitor agent scans stock and sales velocity every 15 minutes, and a deterministic orchestrator routes each alert to a gpt-4o decision agent that calls typed tools for quotes and past decisions. It reorders on its own below an autonomy threshold and asks a person above it, on top of a full pharmacy commerce platform.',
     tagline: 'Where healthcare meets secure, autonomous commerce.',
     description: 'Compounding-pharmacy platform for a US client: prescription pad forms, e-commerce with Stripe, e-signed provider onboarding, and an agentic operations layer that monitors inventory, decides on reorders and asks for approval when it should.',
-    longDescription: 'MedConnect Rx is a full-stack pharmaceutical e-commerce and prescription management system built with Next.js 15, Supabase, Stripe and DocuSeal, with an agentic AI layer for pharmacy operations. Providers sign up, sign their terms electronically and submit prescription pad forms; patients and providers order through a full cart and checkout; and a team of AI agents keeps the shelves stocked.',
+    longDescription: 'RxPilot is a full-stack pharmaceutical e-commerce and prescription management system built with Next.js 15, Supabase, Stripe and DocuSeal, with an agentic AI layer for pharmacy operations. Providers sign up, sign their terms electronically and submit prescription pad forms; patients and providers order through a full cart and checkout; and a team of AI agents keeps the shelves stocked.',
     overview: 'The agent layer is built on one reusable loop: system prompt, user message, tool calls, results appended, repeat until a final answer or the iteration cap, with every run logged. A monitor agent runs on a 15-minute cron, reads stock levels and sales velocity and raises alerts. An orchestrator with no LLM in it routes each alert to the decision agent, which uses gpt-4o and seven typed tools (stock levels, sales velocity, supplier quotes, past decisions, reorder execution, availability, alternatives) to decide AUTO_REORDER, NEEDS_APPROVAL or NO_ACTION against a configurable autonomy threshold. Agents share a long-term memory table of past decisions and supplier outcomes, and a customer agent on gpt-4o-mini answers availability questions from live inventory and suggests alternatives. Everything is visible in an agent console.',
     challenge: 'A compounding pharmacy has to sell regulated products to verified providers, keep every record private, and never run out of what patients depend on, while a small team manages forms, signatures, orders and suppliers by hand.',
     solution: 'I split the platform into a commerce core and an agentic operations layer. The core runs on 22 Next.js route handlers over Supabase with row-level security on every table, Stripe checkout, DocuSeal e-signatures whose webhooks are verified with HMAC-SHA256, and transactional email. The agent layer separates cheap and expensive thinking: deterministic code routes events, a fast model handles monitoring and customer questions, and the reasoning model is reserved for financial decisions, which are bounded by an autonomy threshold so a person approves anything that matters.',
@@ -377,15 +377,36 @@ export const projects: Project[] = [
 
     images: {
       thumbnail: {
-        url: '/assets/covers/medconnect-rx.webp',
-        alt: 'MedConnect Rx: monitor, decision, customer and memory agents around a deterministic orchestrator, with live inventory and a reorder awaiting approval',
+        url: '/assets/covers/rxpilot.webp',
+        alt: 'RxPilot: the agent console, a $2,340 reorder awaiting approval and the decision’s tool-call trace',
       },
       hero: {
-        url: '/assets/covers/medconnect-rx.webp',
-        alt: 'MedConnect Rx: monitor, decision, customer and memory agents around a deterministic orchestrator, with live inventory and a reorder awaiting approval',
+        url: '/assets/covers/rxpilot.webp',
+        alt: 'RxPilot: the agent console, a $2,340 reorder awaiting approval and the decision’s tool-call trace',
         caption: 'Deterministic routing, a reasoning model for money decisions, and a person above the autonomy threshold',
       },
-      screenshots: [],
+      screenshots: [
+        {
+          url: '/assets/rxpilot/console.webp',
+          alt: 'Agent console: decision feed, approval card and autonomy threshold',
+          caption: 'Every agent run with its reasoning; orders above the threshold wait for a pharmacist',
+        },
+        {
+          url: '/assets/rxpilot/trace.webp',
+          alt: 'Decision trace: monitor alert, four typed tool calls and the gpt-4o decision',
+          caption: 'One decision, step by step: the tools the agent called and why it asked for approval',
+        },
+        {
+          url: '/assets/rxpilot/inventory.webp',
+          alt: 'Live stock with sales velocity and days of cover',
+          caption: 'Stock, velocity and days of cover, re-checked every 15 minutes',
+        },
+        {
+          url: '/assets/rxpilot/prescription.webp',
+          alt: 'Prescription order with e-signed provider agreement and Stripe checkout',
+          caption: 'Prescription pad for verified providers, paid through Stripe',
+        },
+      ],
     },
 
     links: {
@@ -414,7 +435,7 @@ export const projects: Project[] = [
     isFeatured: true,
     isMajor: true,
     isNDA: false,
-    order: 3,
+    order: 5,
     createdAt: '2025-03-01',
   },
 
@@ -442,14 +463,35 @@ export const projects: Project[] = [
     images: {
       thumbnail: {
         url: '/assets/covers/cleanpro-crm.webp',
-        alt: 'CleanPro CRM: a facility floor plan priced by the rules engine, a Claude-written proposal, a hot-lead alert and the behaviour-triggered follow-up timeline',
+        alt: 'CleanPro CRM: the sales pipeline, an AI-written proposal priced by the rules engine and a hot-lead next step',
       },
       hero: {
         url: '/assets/covers/cleanpro-crm.webp',
-        alt: 'CleanPro CRM: a facility floor plan priced by the rules engine, a Claude-written proposal, a hot-lead alert and the behaviour-triggered follow-up timeline',
+        alt: 'CleanPro CRM: the sales pipeline, an AI-written proposal priced by the rules engine and a hot-lead next step',
         caption: 'Prices from rules, copy from Claude, and follow-ups from what the prospect actually does',
       },
-      screenshots: [],
+      screenshots: [
+        {
+          url: '/assets/cleanpro-crm/pipeline.webp',
+          alt: 'Pipeline kanban with hot-lead and sequence signals on each deal',
+          caption: 'The pipeline: every deal shows what the prospect last did',
+        },
+        {
+          url: '/assets/cleanpro-crm/builder.webp',
+          alt: 'Proposal builder: facility intake, rules-based pricing engine and the AI-written proposal',
+          caption: 'Prices from your rules, copy from the AI, previewed side by side',
+        },
+        {
+          url: '/assets/cleanpro-crm/activity.webp',
+          alt: 'Deal activity: opens, pricing views and a hot-lead alert',
+          caption: 'Tracked engagement that triggers the right follow-up',
+        },
+        {
+          url: '/assets/cleanpro-crm/sequences.webp',
+          alt: 'Four behaviour-triggered follow-up sequences with reply rates',
+          caption: 'Four sequences, each triggered by what the prospect does',
+        },
+      ],
     },
 
     links: {
@@ -477,7 +519,7 @@ export const projects: Project[] = [
     isFeatured: true,
     isMajor: true,
     isNDA: false,
-    order: 4,
+    order: 6,
     createdAt: '2025-06-01',
   },
 
@@ -505,11 +547,11 @@ export const projects: Project[] = [
     images: {
       thumbnail: {
         url: '/assets/covers/united-by-art.webp',
-        alt: 'United by Art: an artist feed, community graph, realtime messages, a marketplace commission and the async backend stack',
+        alt: 'United by Art: the landing page, feature overview and onboarding screens',
       },
       hero: {
         url: '/assets/covers/united-by-art.webp',
-        alt: 'United by Art: an artist feed, community graph, realtime messages, a marketplace commission and the async backend stack',
+        alt: 'United by Art: the landing page, feature overview and onboarding screens',
         caption: 'An async backend built for read-heavy social traffic',
       },
       screenshots: [
@@ -576,7 +618,7 @@ export const projects: Project[] = [
     isFeatured: true,
     isMajor: true,
     isNDA: false,
-    order: 5,
+    order: 7,
     createdAt: '2024-06-01',
   },
 
@@ -604,14 +646,35 @@ export const projects: Project[] = [
     images: {
       thumbnail: {
         url: '/assets/covers/earnsight.webp',
-        alt: 'EarnSight: three platform income streams merged into one ledger, a deduction spike flagged at 2.6σ and a plain-language alert',
+        alt: 'EarnSight: the worker overview, a verifiable income certificate and a deduction spike flagged at 2.6σ',
       },
       hero: {
         url: '/assets/covers/earnsight.webp',
-        alt: 'EarnSight: three platform income streams merged into one ledger, a deduction spike flagged at 2.6σ and a plain-language alert',
+        alt: 'EarnSight: the worker overview, a verifiable income certificate and a deduction spike flagged at 2.6σ',
         caption: 'Six services, three explainable detectors, one ledger',
       },
-      screenshots: [],
+      screenshots: [
+        {
+          url: '/assets/earnsight/overview.webp',
+          alt: 'Worker overview: net earnings by platform and flagged anomalies',
+          caption: 'One ledger across every platform, with anomalies flagged',
+        },
+        {
+          url: '/assets/earnsight/anomaly.webp',
+          alt: 'Deduction spike at 2.6σ against the worker’s own history',
+          caption: 'Each flag compares the worker against their own history and explains why',
+        },
+        {
+          url: '/assets/earnsight/certificate.webp',
+          alt: 'Verifiable income certificate with QR verification',
+          caption: 'Income certificates that banks and landlords can verify',
+        },
+        {
+          url: '/assets/earnsight/analytics.webp',
+          alt: 'Advocate analytics: commission trends and flags by platform',
+          caption: 'Aggregated, anonymised data for workers’ advocates',
+        },
+      ],
     },
 
     links: {
@@ -639,7 +702,7 @@ export const projects: Project[] = [
     isFeatured: true,
     isMajor: true,
     isNDA: false,
-    order: 6,
+    order: 3,
     createdAt: '2026-01-01',
   },
 
@@ -667,14 +730,35 @@ export const projects: Project[] = [
     images: {
       thumbnail: {
         url: '/assets/covers/career-ai.webp',
-        alt: 'CareerPath AI: a RIASEC interest radar matched by cosine similarity into KMeans clusters of O*NET occupations, with ranked careers',
+        alt: 'CareerPath AI: ranked career matches with the RIASEC profile, the KMeans career map and a match explanation',
       },
       hero: {
         url: '/assets/covers/career-ai.webp',
-        alt: 'CareerPath AI: a RIASEC interest radar matched by cosine similarity into KMeans clusters of O*NET occupations, with ranked careers',
+        alt: 'CareerPath AI: ranked career matches with the RIASEC profile, the KMeans career map and a match explanation',
         caption: 'Clustering narrows the space, similarity ranks within it',
       },
-      screenshots: [],
+      screenshots: [
+        {
+          url: '/assets/career-ai/results.webp',
+          alt: 'RIASEC profile and ranked career matches',
+          caption: 'Matches ranked by cosine similarity to the user’s interest profile',
+        },
+        {
+          url: '/assets/career-ai/explore.webp',
+          alt: 'KMeans career map of 923 O*NET occupations',
+          caption: 'KMeans clusters of occupations; the user’s nearest neighbours highlighted',
+        },
+        {
+          url: '/assets/career-ai/career.webp',
+          alt: 'Career profile with match explanation, skills, pay and growth',
+          caption: 'Every match explained against the user’s own profile',
+        },
+        {
+          url: '/assets/career-ai/assessment.webp',
+          alt: 'Interest assessment question with live profile',
+          caption: 'The assessment builds the RIASEC vector as the user answers',
+        },
+      ],
     },
 
     links: {
@@ -701,7 +785,7 @@ export const projects: Project[] = [
     isFeatured: true,
     isMajor: true,
     isNDA: false,
-    order: 7,
+    order: 2,
     createdAt: '2025-05-01',
   },
 ];
@@ -723,7 +807,8 @@ export const getFeaturedProjects = (): Project[] => {
 /** Old ids still resolve, so links already shared keep working. */
 const LEGACY_IDS: Record<string, string> = {
   gigledger: 'earnsight',
-  rxflow: 'medconnect-rx',
+  rxflow: 'rxpilot',
+  'medconnect-rx': 'rxpilot',
 };
 
 /**

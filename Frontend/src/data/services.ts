@@ -77,7 +77,7 @@ export const SERVICES: ServicePage[] = [
       { title: 'Multi-agent workflows', body: 'Several specialised agents working together on one job, with checks between every step.' },
       { title: 'Internal assistants', body: 'A private assistant that knows your processes and documents, for your team only.' },
     ],
-    proof: ['medconnect-rx', 'docsmith', 'ai-health-dost'],
+    proof: ['rxpilot', 'docsmith', 'ai-health-dost'],
     faqs: [
       {
         q: 'What is an AI agent, in plain terms?',
@@ -114,11 +114,11 @@ export const SERVICES: ServicePage[] = [
       { title: 'Patient questions', body: 'Answers routine questions from your approved information, and passes anything clinical to a person.' },
       { title: 'Pharmacy workflows', body: 'Handles prescriptions and orders with encrypted records and a full audit trail.' },
     ],
-    proof: ['ai-health-dost', 'medconnect-rx', 'digiqms'],
+    proof: ['ai-health-dost', 'rxpilot', 'digiqms'],
     faqs: [
       {
         q: 'Can you build HIPAA-compliant AI systems?',
-        a: 'I build to HIPAA-grade practices: encrypted records, access controls, audit trails and data kept in your own environment, as on the MedConnect Rx pharmacy platform. Formal compliance also depends on your organisation’s policies and agreements, which we plan together.',
+        a: 'I build to HIPAA-grade practices: encrypted records, access controls, audit trails and data kept in your own environment, as on the RxPilot pharmacy platform. Formal compliance also depends on your organisation’s policies and agreements, which we plan together.',
       },
       {
         q: 'Does the AI make medical decisions?',

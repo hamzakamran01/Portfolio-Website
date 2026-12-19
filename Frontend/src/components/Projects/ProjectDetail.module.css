@@ -68,8 +68,11 @@
 /* ── Hero media ── */
 .heroMedia { margin-top: var(--space-10); }
 
+/* Wider than the text column (beats .container's max-width): the cover is the case study's main visual. */
+.heroMedia[class] { max-width: 1520px; }
+
 .frame {
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 16 / 10;
   border: 1px solid var(--line-strong);
   border-radius: var(--r-lg);
   overflow: hidden;
