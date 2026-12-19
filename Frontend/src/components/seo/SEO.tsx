@@ -22,7 +22,7 @@ interface SEOProps {
 }
 
 const SITE_URL = 'https://hamzakamran.tech';
-const DEFAULT_OG_IMAGE = `${SITE_URL}/assets/ceo_image.png`;
+const DEFAULT_OG_IMAGE = `${SITE_URL}/og.png`;
 
 const SEO: React.FC<SEOProps> = ({
   title,

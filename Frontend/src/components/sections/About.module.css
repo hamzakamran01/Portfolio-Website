@@ -17,7 +17,8 @@
 
 .portrait {
   width: 100%;
-  aspect-ratio: 575 / 584;
+  height: auto;
+  aspect-ratio: 3 / 4;
   object-fit: cover;
   object-position: center top;
   border-radius: var(--r-lg);
